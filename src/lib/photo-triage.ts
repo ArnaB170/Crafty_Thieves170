@@ -2,6 +2,7 @@ import { readTokenUsage } from "./ai-audit";
 import { GeminiCallError, callGemini, geminiApiKey, type GeminiInteraction } from "./gemini";
 import {
   ISSUE_CATEGORIES,
+  type AiAttemptNote,
   type AiOutcome,
   type AiTokenUsage,
   type IssueCategory,
@@ -42,6 +43,8 @@ export interface TriageAttempt {
   tokens?: AiTokenUsage;
   attempts: number;
   usedFallback: boolean;
+  /** Which models were asked and how each request ended. */
+  tried?: AiAttemptNote[];
 }
 
 const SCHEMA = {
@@ -139,6 +142,7 @@ export async function triagePhoto(photo: {
   let model: string;
   let attempts: number;
   let usedFallback: boolean;
+  let tried: AiAttemptNote[];
   try {
     const result = await callGemini(
       {
@@ -152,7 +156,7 @@ export async function triagePhoto(photo: {
       },
       { timeoutMs: TRIAGE_BUDGET_MS, apiKey }
     );
-    ({ interaction, attempts, usedFallback } = result);
+    ({ interaction, attempts, usedFallback, tried } = result);
     model = result.modelUsed;
   } catch (error) {
     console.warn("Photo triage unavailable:", error instanceof Error ? error.message : error);
@@ -160,7 +164,7 @@ export async function triagePhoto(photo: {
       assessment: null,
       outcome: "rules_model_error",
       ...(error instanceof GeminiCallError
-        ? { model: error.lastModel, attempts: error.attempts, usedFallback: error.usedFallback }
+        ? { model: error.lastModel, attempts: error.attempts, usedFallback: error.usedFallback, tried: error.tried }
         : { attempts: 0, usedFallback: false }),
     };
   }
@@ -179,5 +183,6 @@ export async function triagePhoto(photo: {
     tokens,
     attempts,
     usedFallback,
+    tried,
   };
 }

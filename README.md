@@ -28,16 +28,19 @@ deterministic rules engine, and the UI labels which engine produced each answer.
 
 ### Gemini models and the backup model
 
-All AI calls go through `src/lib/gemini.ts`. If the main model is busy (HTTP 503/429, "high demand"),
-CityTrace retries up to twice (about 1 s, then 2 s), then asks a backup model with the same API key,
-and only then falls back to the rules engine. Bad requests and bad keys are not retried. The model
-that actually answered, the number of attempts and whether the backup was used are shown in the
-AI transparency log.
+All AI calls go through `src/lib/gemini.ts`. The main model is asked first. If it fails (HTTP 503/429,
+"high demand") or has not answered after about a third of the time limit, CityTrace also asks a backup
+model with the same API key. The main model is not cancelled: both keep working and the first answer
+wins. Each model retries a busy error up to twice (about 1 s, then 2 s). Only when neither answers in
+time does the rules engine write the text. A model that refuses a request (400, 403, 404) does not stop
+the other one. The model that actually answered, the number of requests and whether the backup was used
+are shown in the AI transparency log, which also lists how each request ended (`tried`: answered, slow,
+timeout, busy, not_found, bad_request or auth) so a failure can be diagnosed from the public log.
 
 | Variable | Default | Notes |
 | --- | --- | --- |
 | `GEMINI_MODEL` | `gemini-4-hydrogen` | Main model |
-| `GEMINI_FALLBACK_MODEL` | `gemini-3.8-flash` | Backup model; `none` disables it |
+| `GEMINI_FALLBACK_MODEL` | `gemini-3.5-flash-lite` | Backup model; `none` disables it |
 
 ### Persistence (required for any hosted deployment)
 

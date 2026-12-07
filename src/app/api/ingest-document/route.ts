@@ -7,6 +7,7 @@ import {
   callGemini,
   geminiApiKey,
   geminiModels,
+  triedForLog,
   type GeminiInteraction,
 } from "@/lib/gemini";
 import {
@@ -147,7 +148,7 @@ export async function POST(request: Request) {
     extraction: DocumentExtraction,
     source: DocumentAuditResponse["source"],
     fields: Pick<AiCallRecord, "outcome" | "engine" | "model"> &
-      Partial<Pick<AiCallRecord, "tokens" | "attempts" | "usedFallback">>,
+      Partial<Pick<AiCallRecord, "tokens" | "attempts" | "usedFallback" | "tried">>,
     fixtureReason?: DocumentAuditResponse["fixtureReason"]
   ) => {
     const reconciliation = reconcileDocument(extraction, selectedProjectId);
@@ -179,7 +180,7 @@ export async function POST(request: Request) {
     status: number,
     error: string,
     fields: Pick<AiCallRecord, "outcome" | "engine" | "model"> &
-      Partial<Pick<AiCallRecord, "tokens" | "attempts" | "usedFallback">>
+      Partial<Pick<AiCallRecord, "tokens" | "attempts" | "usedFallback" | "tried">>
   ) => {
     const record = createAiCallRecord({ route: "/api/ingest-document", ...fields }, startedAt);
     after(() => recordAiCall(record));
@@ -209,8 +210,9 @@ export async function POST(request: Request) {
   let modelUsed: string;
   let attempts: number;
   let usedFallback: boolean;
+  let tried: AiCallRecord["tried"];
   try {
-    ({ interaction, modelUsed, attempts, usedFallback } = await callGemini(
+    ({ interaction, modelUsed, attempts, usedFallback, tried } = await callGemini(
       {
         system_instruction: SYSTEM_INSTRUCTION,
         input: [
@@ -229,8 +231,9 @@ export async function POST(request: Request) {
           schema: EXTRACTION_SCHEMA,
         },
       },
-      // Transcription only (the rules do the auditing), so the faster model goes first.
-      { timeoutMs: GEMINI_BUDGET_MS, apiKey, preferFast: true }
+      // Transcription only (the rules do the auditing), so a short think is enough (the default).
+      // The main model goes first: it reads figures more reliably; the backup joins if it is slow.
+      { timeoutMs: GEMINI_BUDGET_MS, apiKey }
     ));
   } catch (error) {
     console.warn("Gemini document reading unavailable:", error);
@@ -245,7 +248,7 @@ export async function POST(request: Request) {
           engine: "rules-engine",
           model: FIXTURE_MODEL,
           ...(error instanceof GeminiCallError
-            ? { attempts: error.attempts, usedFallback: error.usedFallback }
+            ? { attempts: error.attempts, usedFallback: error.usedFallback, ...triedForLog(error.tried) }
             : { attempts: 0 }),
         },
         "model_unavailable"
@@ -262,7 +265,7 @@ export async function POST(request: Request) {
         engine: "rules-engine",
         model: error instanceof GeminiCallError ? error.lastModel : geminiModels().primary,
         ...(error instanceof GeminiCallError
-          ? { attempts: error.attempts, usedFallback: error.usedFallback }
+          ? { attempts: error.attempts, usedFallback: error.usedFallback, ...triedForLog(error.tried) }
           : {}),
       }
     );
@@ -279,7 +282,15 @@ export async function POST(request: Request) {
     return failLogged(
       422,
       "No invoice, bill or inspection figures could be read from this document. Try a clearer scan or photo.",
-      { outcome: "rules_invalid_output", engine: "gemini", model: modelUsed, tokens, attempts, usedFallback }
+      {
+        outcome: "rules_invalid_output",
+        engine: "gemini",
+        model: modelUsed,
+        tokens,
+        attempts,
+        usedFallback,
+        ...triedForLog(tried),
+      }
     );
   }
 
@@ -290,5 +301,6 @@ export async function POST(request: Request) {
     tokens,
     attempts,
     usedFallback,
+    ...triedForLog(tried),
   });
 }

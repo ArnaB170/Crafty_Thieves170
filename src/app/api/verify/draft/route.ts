@@ -9,7 +9,7 @@ import { buildProofPack } from "@/lib/verify-queue";
 import type { DraftLanguage } from "@/lib/work-drafts";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 30;
+export const maxDuration = 45;
 
 const BANGLA_FALLBACK_NOTICE =
   "এই মুহূর্তে এআই খসড়া পাওয়া যাচ্ছে না, তাই নিয়মভিত্তিক খসড়াটি ইংরেজিতে দেওয়া হলো।";

@@ -1,35 +1,48 @@
 import { GoogleGenAI } from "@google/genai";
+import type { AiAttemptNote } from "@/types/citytrace";
 
 /**
- * One place for every Gemini call: model choice, retries and backup model.
+ * One place for every Gemini call: model choice, retries and the backup model.
  *
- * Order for each call:
- *   1. main model (GEMINI_MODEL) — retried up to 2 times on "busy" errors,
- *      waiting ~1 s then ~2 s (plus a little jitter);
- *   2. backup model (GEMINI_FALLBACK_MODEL) — same retries;
- *   3. throw GeminiCallError, and the route falls back to the rules engine.
+ * How one call runs:
+ *   1. The main model (GEMINI_MODEL) is asked first.
+ *   2. The backup model (GEMINI_FALLBACK_MODEL) is asked as soon as the main
+ *      model shows trouble: a request that failed, or no answer yet after 35 %
+ *      of the time budget. The main model is NOT cancelled. Both keep working
+ *      and the first answer wins. (Before, a slow main model was abandoned at
+ *      half the budget, so one slow answer plus a backup that never answers
+ *      meant no AI answer at all.)
+ *   3. Each model retries "busy" errors (HTTP 429/5xx, network drops) up to
+ *      2 times, waiting ~1 s then ~2 s (plus a little jitter).
+ *   4. When no model answers in time, the call throws GeminiCallError and the
+ *      route falls back to the rules engine.
  *
- * Only "busy" errors are retried (HTTP 503/429, UNAVAILABLE, RESOURCE_EXHAUSTED,
- * "overloaded"/"high demand", network errors, timeouts). A bad request (400) or
- * bad key (401/403) fails at once. A main model that doesn't exist (404) goes
- * straight to the backup. Everything stays within the caller's time budget:
- * while a backup is available, a main-model attempt may use at most half of
- * the remaining time, and a main model that times out (slow under load) is not
- * retried — the backup is asked instead.
+ * A model that refuses the request (400, 401/403, 404) does not stop the other
+ * one: the refusal may be about that model only (it does not exist for this
+ * key, it rejects one setting). If both refuse, the call fails.
  *
- * Same API key and SDK for both models; the model that actually answered is
- * returned so responses and the transparency log can say so honestly.
+ * Same API key and SDK for both models. The model that actually answered is
+ * returned, together with a note of every request sent, so responses and the
+ * public transparency log can say honestly what happened.
  */
 
 export const DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen";
-/** No shutdown date announced at the time of writing (Gemini API deprecations page, Nov 2026). */
-export const DEFAULT_GEMINI_FALLBACK_MODEL = "gemini-3.8-flash";
+/**
+ * The backup is chosen for speed: it only matters when the main model is
+ * slow or busy. (gemini-3.8-flash was the backup until 8 Dec 2026; on this
+ * project's log it never answered within 35 s, and Google's forum has the same
+ * reports. Set GEMINI_FALLBACK_MODEL to use another model.)
+ */
+export const DEFAULT_GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite";
 
 const RETRIES_PER_MODEL = 2;
 const RETRY_DELAYS_MS = [1_000, 2_000];
 const MAX_JITTER_MS = 300;
 /** Don't start an attempt with less time than this left in the budget. */
 const MIN_ATTEMPT_MS = 1_500;
+/** The backup is also asked when the main model has been silent this long (share of the budget). */
+const HEDGE_SHARE = 0.35;
+const MIN_HEDGE_MS = 2_500;
 
 type InteractionRequest = Parameters<GoogleGenAI["interactions"]["create"]>[0];
 export type GeminiInteraction = Exclude<
@@ -104,7 +117,10 @@ export interface GeminiCallResult {
   modelUsed: string;
   /** Total requests sent, across both models. */
   attempts: number;
+  /** True when the backup model (not the main one) produced the answer. */
   usedFallback: boolean;
+  /** Every request this call sent and how it ended; the one that answered is marked "answered". */
+  tried: AiAttemptNote[];
 }
 
 export class GeminiCallError extends Error {
@@ -112,12 +128,25 @@ export class GeminiCallError extends Error {
     message: string,
     readonly kind: GeminiErrorKind,
     readonly attempts: number,
+    /** True when the backup model was asked as well. */
     readonly usedFallback: boolean,
-    readonly lastModel: string
+    readonly lastModel: string,
+    /** Every request this call sent and how it ended. */
+    readonly tried: AiAttemptNote[] = []
   ) {
     super(message);
     this.name = "GeminiCallError";
   }
+}
+
+/**
+ * What to add to a log entry: the per-request notes, but only when something
+ * other than one clean answer happened (a failure, a slow model, a backup).
+ */
+export function triedForLog(tried: AiAttemptNote[] | undefined): { tried?: AiAttemptNote[] } {
+  if (!tried || tried.length === 0) return {};
+  if (tried.length === 1 && tried[0].result === "answered") return {};
+  return { tried: tried.slice(0, 6) };
 }
 
 export function geminiApiKey(): string | undefined {
@@ -142,6 +171,18 @@ export function geminiModels(): { primary: string; fallback: string | null } {
 /* ------------------------------------------------------------------ */
 
 class AttemptTimeout extends Error {}
+
+/** One model that could not answer: which one, why, and the underlying error. */
+class ModelFailure extends Error {
+  constructor(
+    readonly model: string,
+    readonly kind: GeminiErrorKind,
+    readonly reason: unknown
+  ) {
+    super(reason instanceof Error ? reason.message : String(reason));
+    this.name = "ModelFailure";
+  }
+}
 
 function statusOf(error: unknown): number | undefined {
   if (!error || typeof error !== "object") return undefined;
@@ -178,6 +219,13 @@ export function classifyGeminiError(error: unknown): GeminiErrorKind {
   // Network failures (fetch failed, ECONNRESET, ETIMEDOUT, socket hang up …) are worth retrying.
   if (/fetch failed|network|ECONN|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|socket hang up|aborted/i.test(text)) return "busy";
   return "unknown";
+}
+
+/** The short label that goes in the public log for a failed request. */
+function noteResult(error: unknown, kind: GeminiErrorKind): Exclude<AiAttemptNote["result"], "answered" | "slow"> {
+  if (error instanceof AttemptTimeout) return "timeout";
+  if (kind === "busy" || kind === "not_found" || kind === "auth" || kind === "bad_request") return kind;
+  return "error";
 }
 
 /* ------------------------------------------------------------------ */
@@ -234,16 +282,21 @@ export function suggestedApiVersion(
   return null;
 }
 
+/** Sends one request to one model. Replaced in tests; the default uses the SDK. */
+export type GeminiSend = (model: string, request: GeminiRequest) => Promise<GeminiInteraction>;
+
 /**
  * Calls Gemini with retries and the backup model, never exceeding `timeoutMs`
  * in total. Throws GeminiCallError when no model produced an answer.
  *
- * `preferFast`: try the faster backup model first and keep the main model as
- * the second choice. For jobs that need speed more than depth — transcribing
- * a document, summarising facts that are already computed.
+ * `preferFast`: ask the backup model first and keep the main model as the
+ * second choice (the roles of the two models swap).
  *
  * `thinkingLevel`: how long the model thinks before it answers (see
  * resolveThinkingLevel; "low" unless GEMINI_THINKING_LEVEL says otherwise).
+ *
+ * `hedgeAfterMs`: how long the first model may stay silent before the second
+ * is also asked. Default: 35 % of `timeoutMs` (at least 2.5 s).
  */
 export async function callGemini(
   request: GeminiRequest,
@@ -254,6 +307,9 @@ export async function callGemini(
     preferFast?: boolean;
     /** Thinking time for this call; omit to use the default ("low"). */
     thinkingLevel?: ThinkingLevel;
+    hedgeAfterMs?: number;
+    /** For tests only: replaces the real API request. */
+    send?: GeminiSend;
   }
 ): Promise<GeminiCallResult> {
   const apiKey = options.apiKey ?? geminiApiKey();
@@ -271,105 +327,195 @@ export async function callGemini(
     (hasNonTextInput(request.input) || thinkingLevel ? "v1beta" : undefined);
   const getClient = (version: string | undefined) =>
     new GoogleGenAI(version ? { apiKey, apiVersion: version } : { apiKey });
-  let ai = getClient(activeApiVersion);
-  let switchedVersion = false;
+  // Created on first use, and again after a switch of API version.
+  let client: ReturnType<typeof getClient> | null = null;
+  const send: GeminiSend =
+    options.send ??
+    ((model, req) => {
+      client ??= getClient(activeApiVersion);
+      return client.interactions.create({ ...req, model } as unknown as InteractionRequest) as Promise<GeminiInteraction>;
+    });
 
   const deadline = Date.now() + options.timeoutMs;
   const models = fallback ? (options.preferFast ? [fallback, primary] : [primary, fallback]) : [primary];
-  // Share of the remaining time the first model may use while a second one waits.
-  const firstShare = options.preferFast ? 0.7 : 0.5;
-  let attempts = 0;
-  let lastError: unknown = null;
-  let lastKind: GeminiErrorKind = "unknown";
-  let lastModel = models[0];
-  let triedFallback = false;
+  const hedgeAfterMs =
+    options.hedgeAfterMs ?? Math.max(MIN_HEDGE_MS, Math.floor(options.timeoutMs * HEDGE_SHARE));
 
-  for (const [index, model] of models.entries()) {
-    const isFallback = index > 0;
+  let attempts = 0;
+  let settled = false;
+  let sequence = 0;
+  const finished: Array<AiAttemptNote & { startedAt: number }> = [];
+  const inFlight = new Map<number, { model: string; startedAt: number }>();
+
+  /** Every request so far, oldest first; a request still running is shown as "slow". */
+  const triedNow = (): AiAttemptNote[] => {
+    const now = Date.now();
+    const running: Array<AiAttemptNote & { startedAt: number }> = [...inFlight.values()].map((a) => ({
+      model: a.model,
+      result: "slow",
+      ms: now - a.startedAt,
+      startedAt: a.startedAt,
+    }));
+    return [...finished, ...running]
+      .sort((a, b) => a.startedAt - b.startedAt)
+      .map((n) => ({
+        model: n.model,
+        result: n.result,
+        ...(n.status !== undefined ? { status: n.status } : {}),
+        ms: n.ms,
+      }));
+  };
+
+  /**
+   * One request, plus the two fix-ups the API sometimes asks for: a different
+   * API version ("available in v1beta"), and a model that rejects the thinking
+   * level (asked again without it). Each is tried once.
+   */
+  const sendOnce = async (model: string): Promise<GeminiInteraction> => {
+    let req = request;
+    for (let fixes = 0; ; fixes += 1) {
+      const versionUsed = activeApiVersion;
+      try {
+        return await withTimeout(send(model, req), deadline - Date.now());
+      } catch (error) {
+        if (error instanceof AttemptTimeout || fixes >= 2) throw error;
+        const version = explicitApiVersion ? null : suggestedApiVersion(error, versionUsed);
+        const thinking = req.generation_config && "thinking_level" in req.generation_config;
+        if (version) {
+          activeApiVersion = version;
+          client = null;
+        } else if (
+          thinking &&
+          classifyGeminiError(error) === "bad_request" &&
+          /thinking/i.test(error instanceof Error ? error.message : String(error))
+        ) {
+          const { thinking_level: _unsupported, ...rest } = req.generation_config ?? {};
+          void _unsupported;
+          req = { ...req, generation_config: rest };
+        } else {
+          throw error;
+        }
+        if (deadline - Date.now() < MIN_ATTEMPT_MS) throw error;
+        attempts += 1;
+      }
+    }
+  };
+
+  /** Asks one model, retrying "busy" errors; throws a ModelFailure when it cannot answer. */
+  const runModel = async (
+    model: string,
+    onTrouble: () => void
+  ): Promise<{ interaction: GeminiInteraction; model: string }> => {
+    let failure: ModelFailure | null = null;
     for (let retry = 0; retry <= RETRIES_PER_MODEL; retry += 1) {
       if (retry > 0) {
         const wait = RETRY_DELAYS_MS[retry - 1] + Math.floor(Math.random() * MAX_JITTER_MS);
-        // Not enough time to wait and try again: move on (to the backup, or give up).
+        // Not enough time to wait and try again.
         if (deadline - Date.now() < wait + MIN_ATTEMPT_MS) break;
         await sleep(wait);
       }
-      const remaining = deadline - Date.now();
-      if (remaining < MIN_ATTEMPT_MS) {
-        throw new GeminiCallError(
-          `Time budget used up after ${attempts} attempt(s)`,
-          attempts > 0 ? lastKind : "budget",
-          attempts,
-          triedFallback,
-          lastModel
-        );
-      }
+      // Another model already answered: no more requests.
+      if (settled || deadline - Date.now() < MIN_ATTEMPT_MS) break;
 
       attempts += 1;
-      lastModel = model;
-      if (isFallback) triedFallback = true;
-      // Keep part of the remaining time for the second model.
-      const backupWaiting = !isFallback && models.length > 1;
-      const budgetFor = (ms: number) =>
-        backupWaiting ? Math.max(MIN_ATTEMPT_MS, Math.floor(ms * firstShare)) : ms;
-      const sendAttempt = () =>
-        withTimeout(
-          ai.interactions.create({ ...request, model } as unknown as InteractionRequest),
-          budgetFor(deadline - Date.now())
-        ) as Promise<GeminiInteraction>;
-
+      const id = (sequence += 1);
+      const startedAt = Date.now();
+      inFlight.set(id, { model, startedAt });
       try {
-        let interaction: GeminiInteraction;
-        try {
-          interaction = await sendAttempt();
-        } catch (error) {
-          const nextVersion =
-            !explicitApiVersion && !switchedVersion
-              ? suggestedApiVersion(error, activeApiVersion)
-              : null;
-          if (!nextVersion || deadline - Date.now() < MIN_ATTEMPT_MS) throw error;
-          switchedVersion = true;
-          activeApiVersion = nextVersion;
-          ai = getClient(activeApiVersion);
-          attempts += 1;
-          interaction = await sendAttempt();
-        }
-        return {
-          interaction,
-          modelUsed: reportedModel(interaction, model),
-          attempts,
-          usedFallback: isFallback,
-        };
+        const interaction = await sendOnce(model);
+        inFlight.delete(id);
+        finished.push({ model, result: "answered", ms: Date.now() - startedAt, startedAt });
+        return { interaction, model };
       } catch (error) {
-        lastError = error;
-        lastKind = classifyGeminiError(error);
-        console.warn(
-          `Gemini ${model} attempt ${attempts} failed (${lastKind}):`,
-          error instanceof Error ? error.message : error
-        );
-        // A bad request or bad key won't be fixed by retrying or by another model.
-        if (lastKind === "auth" || lastKind === "bad_request") {
-          throw new GeminiCallError(
-            error instanceof Error ? error.message : String(error),
-            lastKind,
-            attempts,
-            triedFallback,
-            model
+        inFlight.delete(id);
+        const kind = classifyGeminiError(error);
+        const status = statusOf(error);
+        finished.push({
+          model,
+          result: noteResult(error, kind),
+          ...(status !== undefined ? { status } : {}),
+          ms: Date.now() - startedAt,
+          startedAt,
+        });
+        // A request that fails after another model already answered is not news.
+        if (!settled) {
+          console.warn(
+            `Gemini ${model} attempt ${attempts} failed (${kind}):`,
+            error instanceof Error ? error.message : error
           );
         }
-        // This model doesn't exist for this key: no point retrying it.
-        if (lastKind === "not_found") break;
-        // The main model is too slow right now: ask the backup instead of waiting again.
-        if (error instanceof AttemptTimeout && backupWaiting) break;
-        if (lastKind !== "busy") break;
+        failure = new ModelFailure(model, kind, error);
+        onTrouble();
+        // Only a busy model is worth asking again, and not after it ran out of time.
+        if (kind !== "busy" || error instanceof AttemptTimeout) break;
       }
     }
-  }
+    throw failure ?? new ModelFailure(model, "budget", new Error(`No time left to ask ${model}`));
+  };
 
-  throw new GeminiCallError(
-    lastError instanceof Error ? lastError.message : String(lastError ?? "Gemini unavailable"),
-    lastKind,
-    attempts,
-    triedFallback,
-    lastModel
-  );
+  return new Promise<GeminiCallResult>((resolve, reject) => {
+    let active = 0;
+    let secondStarted = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const failures: ModelFailure[] = [];
+
+    const settle = () => {
+      settled = true;
+      if (timer) clearTimeout(timer);
+    };
+
+    const failAll = () => {
+      const last = failures[failures.length - 1];
+      // If any model was merely slow or busy, that is the honest reason to report.
+      const kind: GeminiErrorKind = failures.some((f) => f.kind === "busy") ? "busy" : last.kind;
+      reject(
+        new GeminiCallError(
+          last.message,
+          kind,
+          attempts,
+          failures.some((f) => f.model !== primary),
+          last.model,
+          triedNow()
+        )
+      );
+    };
+
+    const start = (model: string) => {
+      active += 1;
+      runModel(model, model === models[0] ? askSecond : () => undefined).then(
+        (answer) => {
+          active -= 1;
+          if (settled) return;
+          settle();
+          resolve({
+            interaction: answer.interaction,
+            modelUsed: reportedModel(answer.interaction, answer.model),
+            attempts,
+            usedFallback: answer.model !== primary,
+            tried: triedNow(),
+          });
+        },
+        (failure: ModelFailure) => {
+          active -= 1;
+          failures.push(failure);
+          if (settled) return;
+          askSecond();
+          if (active === 0) {
+            settle();
+            failAll();
+          }
+        }
+      );
+    };
+
+    /** Starts the second model, once, when there is one. */
+    function askSecond() {
+      if (settled || secondStarted || models.length < 2) return;
+      secondStarted = true;
+      start(models[1]);
+    }
+
+    start(models[0]);
+    if (models.length > 1) timer = setTimeout(askSecond, hedgeAfterMs);
+  });
 }

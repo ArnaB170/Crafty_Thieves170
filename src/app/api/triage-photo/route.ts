@@ -4,6 +4,7 @@ import { canUserPerform } from "@/lib/permissions";
 import { PhotoError, parsePhoto } from "@/lib/photos";
 import { triagePhoto } from "@/lib/photo-triage";
 import { createAiCallRecord, recordAiCall } from "@/lib/ai-audit";
+import { triedForLog } from "@/lib/gemini";
 
 /**
  * AI pre-assessment of a photo attached to a report that is still being written.
@@ -66,6 +67,7 @@ export async function POST(request: Request) {
       outcome: attempt.outcome,
       attempts: attempt.attempts,
       ...(attempt.usedFallback ? { usedFallback: true } : {}),
+      ...triedForLog(attempt.tried),
       ...(attempt.tokens ? { tokens: attempt.tokens } : {}),
     },
     startedAt

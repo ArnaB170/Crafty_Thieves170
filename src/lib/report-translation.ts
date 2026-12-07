@@ -7,6 +7,7 @@ import {
 } from "./gemini";
 import {
   ISSUE_CATEGORIES,
+  type AiAttemptNote,
   type AiOutcome,
   type AiTokenUsage,
   type IssueCategory,
@@ -47,6 +48,8 @@ export interface TranslationAttempt {
   model?: string;
   attempts: number;
   usedFallback: boolean;
+  /** Which models were asked and how each request ended. */
+  tried?: AiAttemptNote[];
 }
 
 const SCHEMA = {
@@ -92,6 +95,7 @@ export async function translateReport(input: {
   let model: string;
   let attempts: number;
   let usedFallback: boolean;
+  let tried: AiAttemptNote[];
   try {
     const result = await callGemini(
       {
@@ -102,7 +106,7 @@ export async function translateReport(input: {
       },
       { timeoutMs: TIMEOUT_MS, apiKey }
     );
-    ({ interaction, attempts, usedFallback } = result);
+    ({ interaction, attempts, usedFallback, tried } = result);
     model = result.modelUsed;
   } catch (error) {
     console.warn("Report translation unavailable; filing the report as written:", error);
@@ -110,7 +114,7 @@ export async function translateReport(input: {
       translation: null,
       outcome: "rules_model_error",
       ...(error instanceof GeminiCallError
-        ? { model: error.lastModel, attempts: error.attempts, usedFallback: error.usedFallback }
+        ? { model: error.lastModel, attempts: error.attempts, usedFallback: error.usedFallback, tried: error.tried }
         : { attempts: 0, usedFallback: false }),
     };
   }
@@ -136,7 +140,7 @@ export async function translateReport(input: {
     description.length < 10 ||
     bengaliShare(title + description) > 0.2
   ) {
-    return { translation: null, outcome: "rules_invalid_output", tokens, model, attempts, usedFallback };
+    return { translation: null, outcome: "rules_invalid_output", tokens, model, attempts, usedFallback, tried };
   }
 
   // Accept the redacted Bangla only if it is still Bangla and about as long as
@@ -171,5 +175,6 @@ export async function translateReport(input: {
     model,
     attempts,
     usedFallback,
+    tried,
   };
 }

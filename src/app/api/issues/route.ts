@@ -5,6 +5,7 @@ import { createIssue } from "@/lib/issue-store";
 import { canUserPerform } from "@/lib/permissions";
 import { PhotoError, parsePhoto, storePhoto } from "@/lib/photos";
 import { createAiCallRecord, recordAiCall } from "@/lib/ai-audit";
+import { triedForLog } from "@/lib/gemini";
 import { detectLanguage, scrubContactDetails } from "@/lib/bangla";
 import { translateReport } from "@/lib/report-translation";
 import {
@@ -175,6 +176,7 @@ export async function POST(request: Request) {
         language: "bn",
         attempts: attempt.attempts,
         ...(attempt.usedFallback ? { usedFallback: true } : {}),
+        ...triedForLog(attempt.tried),
         ...(attempt.tokens ? { tokens: attempt.tokens } : {}),
       },
       startedAt

@@ -610,6 +610,25 @@ export interface AiTokenUsage {
   total?: number;
 }
 
+/**
+ * One request CityTrace sent to a Gemini model, and how it ended. Short labels
+ * only (never the API's own error text), so it is safe in the public log.
+ */
+export interface AiAttemptNote {
+  model: string;
+  /**
+   * answered — this request produced the answer.
+   * slow — still running when another model answered first.
+   * timeout — ran out of time. busy — 429/5xx or a network error.
+   * not_found / bad_request / auth — the API refused the request.
+   */
+  result: "answered" | "slow" | "timeout" | "busy" | "not_found" | "bad_request" | "auth" | "error";
+  /** HTTP status when the API sent one. */
+  status?: number;
+  /** How long the request ran, in milliseconds. */
+  ms: number;
+}
+
 export interface AiCallRecord {
   id: string;
   /** ISO timestamp. */
@@ -630,6 +649,8 @@ export interface AiCallRecord {
   attempts?: number;
   /** True when the main model was busy and the backup model was tried. */
   usedFallback?: boolean;
+  /** Which models were asked and how each request ended (only when something other than one clean answer happened). */
+  tried?: AiAttemptNote[];
 }
 
 export interface InvestigationReport {

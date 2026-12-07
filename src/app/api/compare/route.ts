@@ -2,7 +2,7 @@ import { NextResponse, after } from "next/server";
 import { getProject } from "@/data";
 import { listAllEvidence, listIssues } from "@/lib/issue-store";
 import { createAiCallRecord, readTokenUsage, recordAiCall } from "@/lib/ai-audit";
-import { GeminiCallError, callGemini, geminiApiKey, type GeminiInteraction } from "@/lib/gemini";
+import { GeminiCallError, callGemini, geminiApiKey, triedForLog, type GeminiInteraction } from "@/lib/gemini";
 import {
   checkBullets,
   compareStandings,
@@ -11,7 +11,7 @@ import {
   projectStanding,
   type ComparisonResponse,
 } from "@/lib/comparison";
-import type { AiOutcome, AiTokenUsage } from "@/types/citytrace";
+import type { AiCallRecord, AiOutcome, AiTokenUsage } from "@/types/citytrace";
 
 /**
  * AI comparative reasoning: "why did one project perform better than the other?"
@@ -97,7 +97,14 @@ export async function POST(request: Request) {
 
   const respond = (
     result: Omit<ComparisonResponse, "a" | "b" | "verdict" | "aiCall">,
-    log: { outcome: AiOutcome; model: string; tokens?: AiTokenUsage; attempts: number; usedFallback: boolean }
+    log: {
+      outcome: AiOutcome;
+      model: string;
+      tokens?: AiTokenUsage;
+      attempts: number;
+      usedFallback: boolean;
+      tried?: AiCallRecord["tried"];
+    }
   ) => {
     const aiCall = createAiCallRecord(
       {
@@ -108,6 +115,7 @@ export async function POST(request: Request) {
         projectId: `${aId} vs ${bId}`,
         attempts: log.attempts,
         ...(log.usedFallback ? { usedFallback: true } : {}),
+        ...triedForLog(log.tried),
         ...(log.tokens ? { tokens: log.tokens } : {}),
         ...(result.citationCheck
           ? {
@@ -149,6 +157,7 @@ export async function POST(request: Request) {
   let modelUsed: string;
   let attempts: number;
   let usedFallback: boolean;
+  let tried: AiCallRecord["tried"];
   try {
     const result = await callGemini(
       {
@@ -167,10 +176,11 @@ export async function POST(request: Request) {
         store: false,
         response_format: { type: "text", mime_type: "application/json", schema: SCHEMA },
       },
-      // The verdict and figures are already computed; writing 3 bullets needs speed, not depth.
-      { timeoutMs: GEMINI_BUDGET_MS, apiKey, preferFast: true }
+      // The verdict and figures are already computed; writing 3 bullets needs speed, not depth
+      // (low thinking is the default). The main model goes first; the backup joins if it is slow.
+      { timeoutMs: GEMINI_BUDGET_MS, apiKey }
     );
-    ({ interaction, attempts, usedFallback } = result);
+    ({ interaction, attempts, usedFallback, tried } = result);
     modelUsed = result.modelUsed;
   } catch (error) {
     console.warn("Comparison model unavailable:", error instanceof Error ? error.message : error);
@@ -189,6 +199,7 @@ export async function POST(request: Request) {
         model: error instanceof GeminiCallError ? error.lastModel : "Gemini (unavailable)",
         attempts: error instanceof GeminiCallError ? error.attempts : 0,
         usedFallback: error instanceof GeminiCallError ? error.usedFallback : false,
+        ...(error instanceof GeminiCallError ? { tried: error.tried } : {}),
       }
     );
   }
@@ -210,7 +221,7 @@ export async function POST(request: Request) {
         model: "CityTrace rules engine",
         notice: "The AI answer did not pass CityTrace's checks — explanation written by the rules engine instead.",
       },
-      { outcome: "rules_invalid_output", model: modelUsed, tokens, attempts, usedFallback }
+      { outcome: "rules_invalid_output", model: modelUsed, tokens, attempts, usedFallback, tried }
     );
   }
 
@@ -222,6 +233,6 @@ export async function POST(request: Request) {
       ...(usedFallback ? { usedFallback: true } : {}),
       citationCheck: { refsCited: checked.refsCited, refsRemoved: checked.refsRemoved },
     },
-    { outcome: "model", model: modelUsed, tokens, attempts, usedFallback }
+    { outcome: "model", model: modelUsed, tokens, attempts, usedFallback, tried }
   );
 }

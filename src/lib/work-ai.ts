@@ -2,7 +2,7 @@ import type { AiCallRecord, AiRoute, Issue, PublicUser } from "@/types/citytrace
 import { formatDate } from "@/utils/formatters";
 import { createAiCallRecord, readTokenUsage } from "./ai-audit";
 import { createPeopleRedactor } from "./ai-privacy";
-import { GeminiCallError, callGemini, geminiApiKey } from "./gemini";
+import { GeminiCallError, callGemini, geminiApiKey, triedForLog } from "./gemini";
 import { departmentForUser, suggestedRepairDate, type WorkBrief } from "./work-brief";
 import {
   numbersGrounded,
@@ -28,7 +28,13 @@ export { numbersGrounded, rulesBriefSummary, rulesReply, type DraftLanguage, typ
  */
 
 const RULES_MODEL = "CITYTRACE Rules Engine v1";
-const BUDGET_MS = 18_000;
+/**
+ * Time allowed for one draft. A person is waiting, but a draft that arrives in
+ * 12 s is far better than the plain rules text; on 7 Dec the old 18 s limit
+ * (9 s per model) failed three drafts in four, because Hydrogen needs 6-12 s.
+ * The backup model is started alongside it after ~10 s, so this is a ceiling.
+ */
+const BUDGET_MS = 28_000;
 
 export interface ModelRun<T> {
   value: T;
@@ -57,7 +63,7 @@ export async function runJsonDraft<T>(options: {
   const startedAt = Date.now();
   const rules = (
     outcome: "rules_no_key" | "rules_invalid_output" | "rules_model_error",
-    extra: Partial<Pick<AiCallRecord, "tokens" | "attempts" | "usedFallback">> = {}
+    extra: Partial<Pick<AiCallRecord, "tokens" | "attempts" | "usedFallback" | "tried">> = {}
   ): ModelRun<T> => ({
     value: options.fallback(),
     source: "rules",
@@ -100,7 +106,7 @@ export async function runJsonDraft<T>(options: {
     return rules(
       "rules_model_error",
       error instanceof GeminiCallError
-        ? { attempts: error.attempts, usedFallback: error.usedFallback }
+        ? { attempts: error.attempts, usedFallback: error.usedFallback, ...triedForLog(error.tried) }
         : {}
     );
   }
@@ -118,6 +124,7 @@ export async function runJsonDraft<T>(options: {
       tokens,
       attempts: result.attempts,
       usedFallback: result.usedFallback,
+      ...triedForLog(result.tried),
     });
   }
 
@@ -137,6 +144,7 @@ export async function runJsonDraft<T>(options: {
         tokens,
         attempts: result.attempts,
         usedFallback: result.usedFallback,
+        ...triedForLog(result.tried),
       },
       startedAt
     ),

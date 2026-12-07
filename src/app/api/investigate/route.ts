@@ -7,7 +7,7 @@ import {
 } from "@/lib/analysis";
 import { listAllEvidence, listIssues } from "@/lib/issue-store";
 import { createAiCallRecord, readTokenUsage, recordAiCall } from "@/lib/ai-audit";
-import { GeminiCallError, callGemini, geminiApiKey, type GeminiInteraction } from "@/lib/gemini";
+import { GeminiCallError, callGemini, geminiApiKey, triedForLog, type GeminiInteraction } from "@/lib/gemini";
 import type { AiCallRecord, InvestigationReport } from "@/types/citytrace";
 
 /**
@@ -111,7 +111,7 @@ export async function POST(request: Request) {
   const respond = (
     report: InvestigationReport,
     fields: Pick<AiCallRecord, "outcome"> &
-      Partial<Pick<AiCallRecord, "tokens" | "citations" | "attempts" | "usedFallback">>
+      Partial<Pick<AiCallRecord, "tokens" | "citations" | "attempts" | "usedFallback" | "tried">>
   ) => {
     const record = createAiCallRecord(
       {
@@ -141,8 +141,9 @@ export async function POST(request: Request) {
   let modelUsed: string;
   let attempts: number;
   let usedFallback: boolean;
+  let tried: AiCallRecord["tried"];
   try {
-    ({ interaction, modelUsed, attempts, usedFallback } = await callGemini(
+    ({ interaction, modelUsed, attempts, usedFallback, tried } = await callGemini(
       {
         system_instruction: SYSTEM_INSTRUCTION,
         input: `Analyse this simulated Dhaka civic infrastructure record and return the structured investigation JSON.\n\n${JSON.stringify(
@@ -166,7 +167,7 @@ export async function POST(request: Request) {
     return respond(baseline, {
       outcome: "rules_model_error",
       ...(error instanceof GeminiCallError
-        ? { attempts: error.attempts, usedFallback: error.usedFallback }
+        ? { attempts: error.attempts, usedFallback: error.usedFallback, ...triedForLog(error.tried) }
         : {}),
     });
   }
@@ -189,7 +190,13 @@ export async function POST(request: Request) {
     !parsed.executiveSummary ||
     !Array.isArray(parsed.evidenceCitations)
   ) {
-    return respond(baseline, { outcome: "rules_invalid_output", tokens, attempts, usedFallback });
+    return respond(baseline, {
+      outcome: "rules_invalid_output",
+      tokens,
+      attempts,
+      usedFallback,
+      ...triedForLog(tried),
+    });
   }
 
   // Keep only record ids that were in the context Gemini was shown.
@@ -249,5 +256,6 @@ export async function POST(request: Request) {
     citations: { refsCited: check.refsCited, refsRemoved: check.refsRemoved },
     attempts,
     usedFallback,
+    ...triedForLog(tried),
   });
 }

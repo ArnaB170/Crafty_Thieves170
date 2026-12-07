@@ -9,7 +9,7 @@ import { buildProjectDossier, rulesReportSummary } from "@/lib/work-dossier";
 import { departmentForUser, projectsForDepartment } from "@/lib/work-brief";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 30;
+export const maxDuration = 45;
 
 const BANGLA_FALLBACK_NOTICE =
   "এই মুহূর্তে এআই খসড়া পাওয়া যাচ্ছে না, তাই নিয়মভিত্তিক সারাংশটি ইংরেজিতে দেওয়া হলো।";

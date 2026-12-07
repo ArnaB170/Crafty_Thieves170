@@ -7,7 +7,7 @@ import { buildWorkBrief } from "@/lib/work-brief";
 
 export const dynamic = "force-dynamic";
 /** Gemini retries and the backup model need more than the default function time. */
-export const maxDuration = 30;
+export const maxDuration = 45;
 
 const BANGLA_FALLBACK_NOTICE =
   "এই মুহূর্তে এআই সারাংশ পাওয়া যাচ্ছে না, তাই নিয়মভিত্তিক সারাংশটি ইংরেজিতে দেওয়া হলো।";

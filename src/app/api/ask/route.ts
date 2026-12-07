@@ -8,7 +8,7 @@ import {
 } from "@/lib/ask";
 import { listAllEvidence, listIssues } from "@/lib/issue-store";
 import { createAiCallRecord, readTokenUsage, recordAiCall } from "@/lib/ai-audit";
-import { GeminiCallError, callGemini, geminiApiKey, type GeminiInteraction } from "@/lib/gemini";
+import { GeminiCallError, callGemini, geminiApiKey, triedForLog, type GeminiInteraction } from "@/lib/gemini";
 import type { AiCallRecord } from "@/types/citytrace";
 import { detectLanguage, normalizeBanglaQuestion } from "@/lib/bangla";
 
@@ -29,8 +29,8 @@ import { detectLanguage, normalizeBanglaQuestion } from "@/lib/bangla";
  */
 
 /** Gemini retries and the backup model need more than the default function time. */
-export const maxDuration = 30;
-const GEMINI_BUDGET_MS = 20_000;
+export const maxDuration = 40;
+const GEMINI_BUDGET_MS = 25_000;
 const RULES_MODEL = "CITYTRACE Rules Engine v1";
 
 const ASK_SCHEMA = {
@@ -95,7 +95,7 @@ export async function POST(request: Request) {
   const respond = (
     answer: AskAnswer,
     fields: Pick<AiCallRecord, "outcome"> &
-      Partial<Pick<AiCallRecord, "tokens" | "citations" | "attempts" | "usedFallback">>
+      Partial<Pick<AiCallRecord, "tokens" | "citations" | "attempts" | "usedFallback" | "tried">>
   ) => {
     const record = createAiCallRecord(
       {
@@ -120,9 +120,10 @@ export async function POST(request: Request) {
   let modelUsed: string;
   let attempts: number;
   let usedFallback: boolean;
+  let tried: AiCallRecord["tried"];
   try {
     const digest = buildAskDigest(issues, allEvidence);
-    ({ interaction, modelUsed, attempts, usedFallback } = await callGemini(
+    ({ interaction, modelUsed, attempts, usedFallback, tried } = await callGemini(
       {
         system_instruction: SYSTEM_INSTRUCTION,
         input: `Question: ${question}\n\nDataset:\n${JSON.stringify(digest)}`,
@@ -140,7 +141,7 @@ export async function POST(request: Request) {
     return respond(baseline, {
       outcome: "rules_model_error",
       ...(error instanceof GeminiCallError
-        ? { attempts: error.attempts, usedFallback: error.usedFallback }
+        ? { attempts: error.attempts, usedFallback: error.usedFallback, ...triedForLog(error.tried) }
         : {}),
     });
   }
@@ -156,7 +157,13 @@ export async function POST(request: Request) {
     parsed = null;
   }
   if (!parsed || typeof parsed.answer !== "string" || parsed.answer.trim().length === 0) {
-    return respond(baseline, { outcome: "rules_invalid_output", tokens, attempts, usedFallback });
+    return respond(baseline, {
+      outcome: "rules_invalid_output",
+      tokens,
+      attempts,
+      usedFallback,
+      ...triedForLog(tried),
+    });
   }
 
   const citationAudit = auditRefs(parsed.recordRefs, issues, allEvidence);
@@ -178,5 +185,6 @@ export async function POST(request: Request) {
     citations: citationAudit,
     attempts,
     usedFallback,
+    ...triedForLog(tried),
   });
 }
