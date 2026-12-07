@@ -1,60 +1,50 @@
-// Checks whether your Gemini key answers, how fast, and whether "thinking" is the slow part.
-// Run:  PowerShell:  $env:GEMINI_API_KEY="your-key"; node scripts/gemini-check.mjs
-//       Mac/Linux:   GEMINI_API_KEY="your-key" node scripts/gemini-check.mjs
+// Checks which Gemini models answer on your key, and how fast, using the same kind of request the app sends.
+//
+// Run from the project folder:
+//   PowerShell:  $env:GEMINI_API_KEY="your-key"; node scripts/gemini-check.mjs
+//   Mac/Linux:   GEMINI_API_KEY="your-key" node scripts/gemini-check.mjs
+// To test other models:  $env:GEMINI_CHECK_MODELS="gemini-3.5-flash-lite,gemini-3.6-flash"
 // Needs Node 18 or newer. The key is never printed.
 
 const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
 if (!key) {
-  console.error('No key found. Set GEMINI_API_KEY first (see the top of this file).');
+  console.error("No key found. Set GEMINI_API_KEY first (see the top of this file).");
   process.exit(1);
 }
 const BASE = process.env.GEMINI_BASE_URL || "https://generativelanguage.googleapis.com";
-const LIMIT_MS = 60_000;
+const LIMIT_MS = Number(process.env.GEMINI_CHECK_LIMIT_MS || 30_000);
+const MODELS = (process.env.GEMINI_CHECK_MODELS || "gemini-4-hydrogen,gemini-3.8-flash,gemini-3.5-flash-lite,gemini-3.6-flash")
+  .split(",").map((m) => m.trim()).filter(Boolean);
+const REPLY_RUNS = 3;
 
-const MODELS = ["gemini-4-hydrogen", "gemini-3.8-flash"];
-const VERSIONS = ["v1", "v1beta"]; // v1 is what the SDK may use by default; v1beta is what Google's examples show
+// The same shape as the official's "Draft a reply" request: short facts in, a short JSON letter out.
+const REPLY_SYSTEM =
+  "You help a city official write a short, kind reply to citizens about a problem they reported. " +
+  "Write in plain English, in words a 12-year-old can read. 70 to 120 words, in short paragraphs. " +
+  "Say thank you, that the team has looked at it, what happens next, and the repair date to promise. " +
+  "Use only the facts supplied. Never say the problem is already fixed. End with the signOffLine exactly as given.";
+const REPLY_FACTS = JSON.stringify({
+  reportCode: "CT-ISS-020", title: "Unlit pedestrian underpass", place: "North Gate pedestrian underpass",
+  howManyPeopleReported: 10, cameBackAfterRepair: true, team: "Roads & Safety",
+  repairDateToPromise: "29 Jul 2025", signOffLine: "— Engr. Example, Executive Engineer",
+  citizenReportText: "The underpass lights are off again after the rain. It is dark and people feel unsafe.",
+});
+const REPLY_SCHEMA = { type: "object", properties: { reply: { type: "string" } }, required: ["reply"] };
 
-const schema = {
-  type: "object",
-  properties: { headline: { type: "string" }, points: { type: "array", items: { type: "string" } } },
-  required: ["headline", "points"],
-};
-
-function jobs() {
-  const list = [];
-  for (const version of VERSIONS) {
-    for (const model of MODELS) {
-      for (const thinking of ["default", "low"]) {
-        list.push({ version, model, thinking, kind: "tiny" });
-      }
-    }
+async function call(model, kind) {
+  const body = { model, store: false, generation_config: { thinking_level: "low" } };
+  if (kind === "tiny") {
+    body.input = "Reply with the single word: ready";
+  } else {
+    body.system_instruction = REPLY_SYSTEM;
+    body.input = REPLY_FACTS;
+    body.response_format = { type: "text", mime_type: "application/json", schema: REPLY_SCHEMA };
   }
-  // The shape /api/investigate sends: a system instruction plus a JSON schema.
-  for (const version of VERSIONS) {
-    list.push({ version, model: MODELS[0], thinking: "low", kind: "json" });
-  }
-  return list;
-}
-
-async function run(job) {
-  const body = {
-    model: job.model,
-    input: job.kind === "tiny"
-      ? "Reply with the single word: ready"
-      : "Write a headline and three short points about a road repair that was reported finished but is still cracked.",
-    store: false,
-  };
-  if (job.kind === "json") {
-    body.system_instruction = "You write short plain-English summaries.";
-    body.response_format = { type: "text", mime_type: "application/json", schema };
-  }
-  if (job.thinking !== "default") body.generation_config = { thinking_level: job.thinking };
-
   const started = Date.now();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), LIMIT_MS);
   try {
-    const res = await fetch(`${BASE}/${job.version}/interactions`, {
+    const res = await fetch(`${BASE}/v1beta/interactions`, {
       method: "POST",
       headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -65,24 +55,41 @@ async function run(job) {
     if (!res.ok) {
       let msg = text;
       try { msg = JSON.parse(text).error?.message ?? text; } catch {}
-      return { ...job, result: `ERROR ${res.status}`, seconds, note: String(msg).replace(/\s+/g, " ").slice(0, 110) };
+      return { ok: false, seconds, note: `ERROR ${res.status}: ${String(msg).replace(/\s+/g, " ").slice(0, 100)}` };
     }
-    let answer = "";
-    try { const j = JSON.parse(text); answer = j.output_text ?? j.outputs?.at?.(-1)?.text ?? ""; } catch {}
-    return { ...job, result: "ANSWERED", seconds, note: String(answer).replace(/\s+/g, " ").slice(0, 60) || "(answer arrived, text not shown)" };
+    return { ok: true, seconds };
   } catch (error) {
     const seconds = (Date.now() - started) / 1000;
-    const timedOut = error?.name === "AbortError";
-    return { ...job, result: timedOut ? "NO ANSWER" : "FAILED", seconds, note: timedOut ? `nothing after ${LIMIT_MS / 1000}s` : String(error?.cause?.code || error?.message).slice(0, 110) };
+    return { ok: false, seconds, note: error?.name === "AbortError" ? `no answer after ${LIMIT_MS / 1000}s` : `FAILED: ${String(error?.cause?.code || error?.message).slice(0, 80)}` };
   } finally {
     clearTimeout(timer);
   }
 }
 
-console.log(`Testing ${jobs().length} calls at once (waits up to ${LIMIT_MS / 1000}s)...\n`);
-const results = await Promise.all(jobs().map(run));
+async function testModel(model) {
+  const tiny = await call(model, "tiny");
+  const replies = [];
+  for (let i = 0; i < REPLY_RUNS; i += 1) replies.push(await call(model, "reply"));
+  return { model, tiny, replies };
+}
+
+console.log(`Testing ${MODELS.length} models (thinking level low, ${REPLY_RUNS} reply-style requests each, waits up to ${LIMIT_MS / 1000}s per call)...\n`);
+const results = await Promise.all(MODELS.map(testModel));
 const pad = (s, n) => String(s).padEnd(n);
-console.log(pad("API", 7) + pad("MODEL", 19) + pad("THINKING", 9) + pad("TEST", 6) + pad("RESULT", 11) + pad("SECONDS", 8) + "NOTE");
+console.log(pad("MODEL", 22) + pad("TINY TEST", 18) + pad("REPLY-STYLE ANSWERED", 22) + "SECONDS (each try)   VERDICT");
 for (const r of results) {
-  console.log(pad(r.version, 7) + pad(r.model, 19) + pad(r.thinking, 9) + pad(r.kind, 6) + pad(r.result, 11) + pad(r.seconds.toFixed(1), 8) + r.note);
+  const answered = r.replies.filter((x) => x.ok);
+  const tiny = r.tiny.ok ? `ok ${r.tiny.seconds.toFixed(1)}s` : "FAILED";
+  const times = r.replies.map((x) => (x.ok ? x.seconds.toFixed(1) : "x")).join(" / ");
+  const slowest = Math.max(...answered.map((x) => x.seconds), 0);
+  let verdict = "good";
+  if (answered.length === 0) verdict = "DOES NOT ANSWER";
+  else if (answered.length < REPLY_RUNS) verdict = "unreliable";
+  else if (slowest > 9) verdict = "too slow for a 9s slot";
+  console.log(pad(r.model, 22) + pad(tiny, 18) + pad(`${answered.length} of ${REPLY_RUNS}`, 22) + pad(times, 21) + verdict);
+}
+const problems = results.flatMap((r) => [r.tiny, ...r.replies].filter((x) => !x.ok).map((x) => `${r.model}: ${x.note}`));
+if (problems.length) {
+  console.log("\nWhat went wrong:");
+  for (const p of [...new Set(problems)]) console.log("  " + p);
 }
