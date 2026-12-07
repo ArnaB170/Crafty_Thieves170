@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classifyGeminiError, hasNonTextInput, suggestedApiVersion } from "@/lib/gemini";
+import { classifyGeminiError, hasNonTextInput, suggestedApiVersion, withThinkingLevel } from "@/lib/gemini";
 
 describe("hasNonTextInput", () => {
   it("returns false for plain strings and text-only arrays", () => {
@@ -62,5 +62,35 @@ describe("classifyGeminiError", () => {
   it("treats 400 and 503 as bad_request and busy respectively", () => {
     expect(classifyGeminiError(Object.assign(new Error("400 Bad Request"), { status: 400 }))).toBe("bad_request");
     expect(classifyGeminiError(Object.assign(new Error("503 Service Unavailable"), { status: 503 }))).toBe("busy");
+  });
+});
+
+describe("withThinkingLevel", () => {
+  const request = {
+    system_instruction: "Write it up.",
+    input: "Facts.",
+    store: false,
+    response_format: { type: "text", mime_type: "application/json" },
+  };
+
+  it("leaves the request alone when no level is given", () => {
+    expect(withThinkingLevel(request, undefined)).toBe(request);
+    expect("generation_config" in withThinkingLevel(request, undefined)).toBe(false);
+  });
+
+  it("sets generation_config.thinking_level and keeps everything else", () => {
+    const low = withThinkingLevel(request, "low");
+    expect(low.generation_config).toEqual({ thinking_level: "low" });
+    expect(low.system_instruction).toBe(request.system_instruction);
+    expect(low.input).toBe(request.input);
+    expect(low.response_format).toEqual(request.response_format);
+    expect(low.store).toBe(false);
+  });
+
+  it("does not change the original request and keeps other generation_config fields", () => {
+    withThinkingLevel(request, "low");
+    expect("generation_config" in request).toBe(false);
+    const merged = withThinkingLevel({ ...request, generation_config: { max_output_tokens: 2048 } }, "medium");
+    expect(merged.generation_config).toEqual({ max_output_tokens: 2048, thinking_level: "medium" });
   });
 });

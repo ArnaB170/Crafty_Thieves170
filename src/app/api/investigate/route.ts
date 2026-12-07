@@ -157,7 +157,9 @@ export async function POST(request: Request) {
           schema: INVESTIGATION_SCHEMA,
         },
       },
-      { timeoutMs: GEMINI_BUDGET_MS, apiKey }
+      // The facts and the risk score are already computed; the model only writes
+      // them up, so a short think is enough (the default is slow enough to time out).
+      { timeoutMs: GEMINI_BUDGET_MS, apiKey, thinkingLevel: "low" }
     ));
   } catch (error) {
     console.warn("Gemini investigation unavailable, serving rules-engine report:", error);

@@ -47,6 +47,22 @@ export interface GeminiRequest {
   input: string | Array<Record<string, unknown>>;
   store?: boolean;
   response_format?: Record<string, unknown>;
+  generation_config?: Record<string, unknown>;
+}
+
+/**
+ * How long the model may "think" before it starts writing. Gemini 4 Hydrogen
+ * defaults to "high" and Gemini 3.8 Flash to "medium"; the call is not
+ * streamed, so nothing comes back until the model has finished, and a long
+ * think looks exactly like a hang.
+ * (Both models accept low / medium / high; "minimal" is rejected by Hydrogen.)
+ */
+export type ThinkingLevel = "low" | "medium" | "high";
+
+/** Returns the request with `generation_config.thinking_level` set; unchanged when no level is given. */
+export function withThinkingLevel(request: GeminiRequest, level: ThinkingLevel | undefined): GeminiRequest {
+  if (!level) return request;
+  return { ...request, generation_config: { ...request.generation_config, thinking_level: level } };
 }
 
 export type GeminiErrorKind =
@@ -200,20 +216,33 @@ export function suggestedApiVersion(
  * `preferFast`: try the faster backup model first and keep the main model as
  * the second choice. For jobs that need speed more than depth — transcribing
  * a document, summarising facts that are already computed.
+ *
+ * `thinkingLevel`: limit how long the model thinks before it answers. Use "low"
+ * when the facts are already computed and the model only has to write them up.
  */
 export async function callGemini(
   request: GeminiRequest,
-  options: { timeoutMs: number; apiKey?: string; apiVersion?: string; preferFast?: boolean }
+  options: {
+    timeoutMs: number;
+    apiKey?: string;
+    apiVersion?: string;
+    preferFast?: boolean;
+    /** Cap the model's thinking time for jobs where speed matters more than depth. */
+    thinkingLevel?: ThinkingLevel;
+  }
 ): Promise<GeminiCallResult> {
   const apiKey = options.apiKey ?? geminiApiKey();
   const { primary, fallback } = geminiModels();
+  request = withThinkingLevel(request, options.thinkingLevel);
   if (!apiKey) throw new GeminiCallError("No Gemini API key configured", "auth", 0, false, primary);
 
   const explicitApiVersion =
     options.apiVersion ?? (process.env.GOOGLE_GENAI_API_VERSION?.trim() || undefined);
   // SDK v3.6+ defaults Interactions API to `v1`, where `document` and `image` input blocks require `v1beta`.
+  // Google documents `generation_config.thinking_level` on `v1beta`, so a request that sets it uses `v1beta` too.
   let activeApiVersion =
-    explicitApiVersion ?? (hasNonTextInput(request.input) ? "v1beta" : undefined);
+    explicitApiVersion ??
+    (hasNonTextInput(request.input) || options.thinkingLevel ? "v1beta" : undefined);
   const getClient = (version: string | undefined) =>
     new GoogleGenAI(version ? { apiKey, apiVersion: version } : { apiKey });
   let ai = getClient(activeApiVersion);
