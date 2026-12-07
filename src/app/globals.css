@@ -2,6 +2,44 @@
 
 @theme inline {
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), var(--font-bengali), system-ui, sans-serif;
+
+  /* CityTrace design system (see src/components/ds). Headlines: Newsreader. Everything else: Public Sans. */
+  --font-display: var(--font-newsreader), var(--font-serif-bengali), Georgia, "Times New Roman", serif;
+  --font-ui: var(--font-public-sans), var(--font-bengali), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-paper: var(--ct-paper);
+  --color-paper-2: var(--ct-paper-2);
+  --color-surface: var(--ct-surface);
+  --color-ink: var(--ct-ink);
+  --color-ink-2: var(--ct-ink-2);
+  --color-ink-3: var(--ct-ink-3);
+  --color-rule: var(--ct-rule);
+  --color-gap: var(--ct-gap);
+  --color-gap-soft: var(--ct-gap-soft);
+  --color-st-open: var(--ct-st-open);
+  --color-st-progress: var(--ct-st-progress);
+  --color-st-fixed: var(--ct-st-fixed);
+}
+
+/* Six type sizes, no more. Line heights follow the size: tighter for headlines, looser for reading. */
+@theme {
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.45;
+  --text-ui: 0.9375rem;
+  --text-ui--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.3125rem;
+  --text-lead--line-height: 1.45;
+  --text-title: clamp(1.625rem, 1.2rem + 1.3vw, 2.25rem);
+  --text-title--line-height: 1.12;
+  --text-title--letter-spacing: -0.01em;
+  --text-display: clamp(2.5rem, 1.5rem + 3.9vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.02em;
+
+  --radius-ctl: 4px;
+  --radius-card: 6px;
 }
 
 :root {
@@ -19,6 +57,21 @@
   --border-subtle: rgba(0, 0, 0, 0.06);
   --border-medium: rgba(0, 0, 0, 0.11);
   --in-oklab: ;
+
+  /* Design system colours. Colour means something: red is only for gaps, problems and lateness. */
+  --ct-paper: #F7F5F0;
+  --ct-paper-2: #ECE8DF;
+  --ct-surface: #FFFFFF;
+  --ct-ink: #15140F;
+  --ct-ink-2: #4F4B42;
+  --ct-ink-3: #6B665C;
+  --ct-rule: #D8D2C4;
+  --ct-gap: #A3141C;
+  --ct-gap-soft: #F6E3E1;
+  /* Status set, used the same way everywhere (badges, map, charts). "Problem" uses --ct-gap. */
+  --ct-st-open: #8A4B00;
+  --ct-st-progress: #1E4F8F;
+  --ct-st-fixed: #2D6A39;
   scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
   scrollbar-width: thin;
 }
@@ -443,5 +496,72 @@ h2 {
   tr {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+}
+
+
+/* ------------------------------------------------------------------ */
+/* CityTrace design system: page wrappers                              */
+/* ------------------------------------------------------------------ */
+
+/* Public pages: newspaper. Warm paper, ink, serif headlines. */
+.paper {
+  background-color: var(--ct-paper);
+  color: var(--ct-ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Forms, reporting and role workspaces: plain public service. White, high contrast, big targets. */
+.plain {
+  background-color: var(--ct-surface);
+  color: var(--ct-ink);
+  font-family: var(--font-ui);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(.paper, .plain) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--ct-st-progress);
+  outline-offset: 2px;
+}
+
+:where(.paper, .plain) ::selection {
+  background: var(--ct-gap-soft);
+  color: var(--ct-ink);
+}
+
+/* Links read like a newspaper: underlined, never an arrow. */
+.ct-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.ct-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.ct-measure {
+  max-width: 64ch;
+}
+
+details.ct-details > summary {
+  list-style: none;
+}
+
+details.ct-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.paper, .plain) * {
+    transition: none !important;
+    animation: none !important;
   }
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_Bengali } from "next/font/google";
+import { Inter, Newsreader, Noto_Sans_Bengali, Noto_Serif_Bengali, Public_Sans } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -15,6 +15,29 @@ const notoBengali = Noto_Sans_Bengali({
   display: "swap",
 });
 
+/** Design system headlines: a serif made for reading news, with optical sizes. */
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
+/** Design system interface and body text: an open typeface designed for public-service websites. */
+const publicSans = Public_Sans({
+  subsets: ["latin"],
+  variable: "--font-public-sans",
+  display: "swap",
+});
+
+/** Bangla headlines, to match Newsreader. */
+const notoSerifBengali = Noto_Serif_Bengali({
+  subsets: ["bengali"],
+  variable: "--font-serif-bengali",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "CityTrace — The Truth Behind Every Street",
   description:
@@ -27,7 +50,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${notoBengali.variable}`}>
+    <html lang="en" className={`${inter.variable} ${notoBengali.variable} ${newsreader.variable} ${publicSans.variable} ${notoSerifBengali.variable}`}>
       <head>
         <meta name="color-scheme" content="light" />
       </head>
