@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
-  ArrowDown,
   ArrowRight,
   CalendarClock,
   Camera,
@@ -16,7 +15,6 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { CountUp } from "@/components/overview/CountUp";
-import { getMilestoneTotals, getProjectOverdueDays } from "@/lib/stats";
 import { ISSUE_STATUS_LABELS, type Issue, type Project } from "@/types/citytrace";
 import {
   formatBdtCompact,
@@ -26,15 +24,12 @@ import {
 } from "@/utils/formatters";
 
 /**
- * The first thing a visitor sees on the Overview.
+ * The Overview is deliberately tiny: the problem, one picture of it, one action
+ * (OverviewHero). The longer story pieces below (ProofStrip, RoadStory,
+ * HowItWorks) are kept for reuse but are not on the page.
  *
- * Goal: in about ten seconds a stranger should understand
- *   1. what CityTrace is,
- *   2. what problem it exposes, and
- *   3. what to click next.
- *
- * Everything shown here is computed from the same records as the dashboard
- * further down the page. Nothing is typed in.
+ * Everything shown is computed from the same records as the rest of the app.
+ * Nothing is typed in.
  */
 
 export interface RoadCase {
@@ -70,6 +65,11 @@ function spentPercent(project: Project): number {
 /* 1 · Hero                                                            */
 /* ------------------------------------------------------------------ */
 
+/**
+ * The whole Overview page: the problem in one line, one sentence on what
+ * CityTrace is, one picture of the problem, and one action. Everything else
+ * lives on its own page (Dashboard, Civic Issues, Money Tracker, ...).
+ */
 export function OverviewHero({ road }: { road: RoadCase | null }) {
   const cycles = road ? repairCycles(road) : 0;
   const latest = road ? road.issues[road.issues.length - 1] : undefined;
@@ -78,47 +78,24 @@ export function OverviewHero({ road }: { road: RoadCase | null }) {
   return (
     <section
       aria-labelledby="overview-hero-title"
-      className="relative isolate overflow-hidden rounded-[28px] bg-[#0B1220] text-white shadow-[0_30px_60px_-30px_rgba(11,18,32,0.7)]"
+      className="relative isolate flex flex-col overflow-hidden rounded-[28px] bg-[#0B1220] text-white shadow-[0_30px_60px_-30px_rgba(11,18,32,0.7)] lg:min-h-[clamp(520px,calc(100dvh_-_15rem),780px)]"
     >
-      {/* Atmosphere: soft glows and a faint street grid */}
+      {/* Atmosphere: two soft glows, nothing else */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           backgroundImage:
-            "radial-gradient(60% 80% at 85% 10%, rgba(255,59,48,0.28) 0%, rgba(255,59,48,0) 60%), radial-gradient(55% 70% at 5% 100%, rgba(0,122,255,0.30) 0%, rgba(0,122,255,0) 60%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.13]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.7) 1px, transparent 1px)",
-          backgroundSize: "44px 44px",
-          maskImage: "radial-gradient(ellipse at 70% 40%, black 0%, transparent 75%)",
-          WebkitMaskImage: "radial-gradient(ellipse at 70% 40%, black 0%, transparent 75%)",
+            "radial-gradient(60% 80% at 85% 10%, rgba(255,59,48,0.26) 0%, rgba(255,59,48,0) 60%), radial-gradient(55% 70% at 5% 100%, rgba(0,122,255,0.28) 0%, rgba(0,122,255,0) 60%)",
         }}
       />
 
-      <div className="grid gap-10 px-6 py-9 sm:px-10 sm:py-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12 lg:px-12 lg:py-14">
-        {/* Left: the promise */}
-        <div className="flex flex-col items-start gap-5">
-          <span
-            className="ct-rise inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 py-1 text-[12px] font-medium text-white/80"
-            style={{ animationDelay: "0ms" }}
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="ct-pulse absolute inline-flex h-full w-full rounded-full bg-[#34C759]/70" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34C759]" />
-            </span>
-            Civic transparency for Dhaka · Fictional demo data
-          </span>
-
+      <div className="grid flex-1 gap-10 px-6 py-12 sm:px-10 sm:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14 lg:px-14">
+        {/* The problem, in one line and one sentence */}
+        <div className="flex flex-col items-start gap-6">
           <h1
             id="overview-hero-title"
-            className="ct-rise text-[36px] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-[50px] lg:text-[58px]"
-            style={{ animationDelay: "80ms" }}
+            className="ct-rise text-[38px] leading-[1.04] font-semibold tracking-[-0.035em] sm:text-[52px] lg:text-[60px]"
           >
             {cycles >= 2 ? (
               <>
@@ -137,94 +114,52 @@ export function OverviewHero({ road }: { road: RoadCase | null }) {
           </h1>
 
           <p
-            className="ct-rise max-w-[560px] text-[16px] leading-relaxed text-white/80 sm:text-[17.5px]"
-            style={{ animationDelay: "160ms" }}
+            className="ct-rise max-w-[520px] text-[16px] leading-relaxed text-white/75 sm:text-[17.5px]"
+            style={{ animationDelay: "100ms" }}
           >
             <strong className="font-semibold text-white">CityTrace</strong> is a public record
-            of every street problem citizens report and every taka the government says it spent
-            fixing it, so anyone can see exactly where the two don’t match.
+            of street problems and the money spent fixing them, so anyone can see where the two
+            don’t match.
           </p>
 
-          <div
-            className="ct-rise flex flex-wrap items-center gap-3 pt-1"
-            style={{ animationDelay: "240ms" }}
+          <Link
+            href="/civic-issues/report"
+            className="ct-rise inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[14.5px] font-semibold text-[#0B1220] shadow-[0_10px_30px_-10px_rgba(255,255,255,0.45)] transition-all hover:-translate-y-px hover:bg-[#F2F5FA] active:scale-[0.98]"
+            style={{ animationDelay: "180ms" }}
           >
-            <a
-              href="#road-story"
-              className="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[14.5px] font-semibold text-[#0B1220] shadow-[0_10px_30px_-10px_rgba(255,255,255,0.45)] transition-all hover:-translate-y-px hover:bg-[#F2F5FA] active:scale-[0.98]"
-            >
-              Follow the money on this road
-              <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-            </a>
-            <Link
-              href="/civic-issues/report"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-5 py-3 text-[14.5px] font-semibold text-white transition-all hover:bg-white/[0.12] active:scale-[0.98]"
-            >
-              <Camera className="h-4 w-4" />
-              Report a problem
-            </Link>
-          </div>
-
-          <p
-            className="ct-rise flex flex-wrap items-center gap-x-5 gap-y-1 text-[12.5px] text-white/60"
-            style={{ animationDelay: "320ms" }}
-          >
-            <span>No sign-up needed to explore</span>
-            <Link
-              href="/city-explorer"
-              className="inline-flex items-center gap-1 font-medium text-white/80 underline-offset-4 hover:text-white hover:underline"
-            >
-              Explore the 3D city <ArrowRight className="h-3 w-3" />
-            </Link>
-            <a
-              href="#dashboard"
-              className="inline-flex items-center gap-1 font-medium text-white/80 underline-offset-4 hover:text-white hover:underline"
-            >
-              Skip to the live dashboard <ArrowDown className="h-3 w-3" />
-            </a>
-          </p>
+            <Camera className="h-4 w-4" />
+            Report a problem
+          </Link>
         </div>
 
-        {/* Right: the evidence, at a glance */}
+        {/* The picture of the problem */}
         {road ? <ReceiptCard road={road} /> : null}
       </div>
     </section>
   );
 }
 
-/** "The receipt": what was said vs. what was built. */
+/** "The receipt": what was said vs. what was built. Two bars and one sentence. */
 function ReceiptCard({ road }: { road: RoadCase }) {
   const { project } = road;
   const spent = spentPercent(project);
   const built = project.verifiedProgressPercent;
   const gap = Math.max(0, Math.round(spent - built));
-  const milestones = getMilestoneTotals(project);
-  const overdue = getProjectOverdueDays(project);
 
   return (
     <div
-      className="ct-rise relative rounded-[22px] bg-white p-5 text-[#1D1D1F] shadow-[0_30px_70px_-20px_rgba(0,0,0,0.6)] sm:p-6"
+      className="ct-rise relative rounded-[22px] bg-white p-6 text-[#1D1D1F] shadow-[0_30px_70px_-20px_rgba(0,0,0,0.6)] sm:p-7"
       style={{ animationDelay: "200ms" }}
     >
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-[11px] font-semibold tracking-[0.08em] text-[#86868B] uppercase">
-          Case file · {project.code}
-        </p>
-        <Badge tone="danger" dot>
-          Delayed
-        </Badge>
-      </div>
-
-      <h2 className="mt-2 text-[17px] leading-snug font-semibold tracking-[-0.015em]">
+      <h2 className="text-[19px] leading-snug font-semibold tracking-[-0.015em]">
         {project.location.split(",")[0]}
       </h2>
-      <p className="mt-0.5 text-[12.5px] text-[#6E6E73]">{project.name}</p>
 
-      <div className="mt-5 space-y-4">
+      <div className="mt-6 space-y-5">
         <div>
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-[12.5px] font-medium text-[#48484A]">Budget reported as spent</p>
-            <p className="text-[22px] font-semibold tracking-[-0.03em] text-[#C93400] tabular-nums">
+            <p className="text-[13px] font-medium text-[#48484A]">Reported as spent</p>
+            <p className="text-[24px] font-semibold tracking-[-0.03em] text-[#C93400] tabular-nums">
               {formatPercent(spent)}
             </p>
           </div>
@@ -242,10 +177,8 @@ function ReceiptCard({ road }: { road: RoadCase }) {
 
         <div>
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-[12.5px] font-medium text-[#48484A]">
-              Work independently verified as built
-            </p>
-            <p className="text-[22px] font-semibold tracking-[-0.03em] text-[#1A7F37] tabular-nums">
+            <p className="text-[13px] font-medium text-[#48484A]">Verified as built</p>
+            <p className="text-[24px] font-semibold tracking-[-0.03em] text-[#1A7F37] tabular-nums">
               {formatPercent(built, 0)}
             </p>
           </div>
@@ -263,35 +196,21 @@ function ReceiptCard({ road }: { road: RoadCase }) {
       </div>
 
       {gap > 0 ? (
-        <div className="mt-5 flex items-start gap-2.5 rounded-[14px] bg-[#FF3B30]/[0.07] px-3.5 py-3 ring-1 ring-[#FF3B30]/15">
+        <div className="mt-6 flex items-start gap-2.5 rounded-[14px] bg-[#FF3B30]/[0.07] px-3.5 py-3 ring-1 ring-[#FF3B30]/15">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#D70015]" />
-          <p className="text-[13px] leading-snug text-[#7A0A12]">
+          <p className="text-[13.5px] leading-snug text-[#7A0A12]">
             <strong className="font-semibold">A {gap}-point gap</strong> between what was
             reported and what can be proven.
           </p>
         </div>
       ) : null}
 
-      <ul className="mt-4 flex flex-wrap gap-2 text-[12px] text-[#48484A]">
-        <li className="rounded-full bg-[#F5F5F7] px-2.5 py-1">
-          {milestones.missed} of {milestones.total} milestones missed
-        </li>
-        {overdue > 0 ? (
-          <li className="rounded-full bg-[#F5F5F7] px-2.5 py-1 tabular-nums">
-            {overdue} days overdue
-          </li>
-        ) : null}
-        <li className="rounded-full bg-[#F5F5F7] px-2.5 py-1">
-          {road.issues.length} separate complaints
-        </li>
-      </ul>
-
-      <a
-        href="#road-story"
-        className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[#007AFF] hover:underline"
+      <Link
+        href={`/public-projects/${project.id}`}
+        className="mt-5 inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#007AFF] hover:underline"
       >
-        See how this happened <ArrowRight className="h-3.5 w-3.5" />
-      </a>
+        Open the record <ArrowRight className="h-3.5 w-3.5" />
+      </Link>
     </div>
   );
 }

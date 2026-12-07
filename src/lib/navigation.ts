@@ -4,6 +4,7 @@ import {
   FolderKanban,
   HardHat,
   Heart,
+  House,
   LayoutDashboard,
   Map,
   Sparkles,
@@ -25,7 +26,13 @@ export const NAV_ITEMS: NavItem[] = [
   {
     href: "/",
     label: "Overview",
-    description: "District civic health at a glance",
+    description: "The problem CityTrace solves",
+    icon: House,
+  },
+  {
+    href: "/dashboard",
+    label: "Dashboard",
+    description: "District civic health: numbers, charts, trends",
     icon: LayoutDashboard,
   },
   {

@@ -65,8 +65,9 @@ and stored under random file names.
 
 ## The demo journey
 
-1. **Overview** — district health, spending split by evidence strength, recurring
-   failure sites, live civic trend.
+1. **Overview** — the problem in one line (this road was fixed three times and is still
+   broken), one picture of it (96.9% reported spent, 35% verified built) and one action.
+   The numbers live on the **Dashboard** page.
 2. **City Explorer** — click the red beacon on Begum Rokeya Sarani Link Road.
 3. **Issue file** — the road has been reported **3 separate times** since 2023; the
    latest is reopened. Its permanent history is intact.
@@ -131,7 +132,8 @@ The AI Investigation page shows, for every report, how it was produced and check
 
 | Route | What it does |
 | --- | --- |
-| `/` | Transparency dashboard: KPIs, trend, category and sector comparison, money split, evidence coverage, AI insights |
+| `/` | Overview: the problem, one picture of it, one action |
+| `/dashboard` | Transparency dashboard: neighbourhood summary, KPIs, trend, category and sector comparison, money split, evidence coverage, AI insights |
 | `/city-explorer` | Interactive 3D sector with marker filters, sector framing and evidence previews |
 | `/civic-issues` | Permanent issue register with status/category/sector filters |
 | `/civic-issues/[id]` | Full issue file: history, evidence, related project, prior reports at the location, status management |
