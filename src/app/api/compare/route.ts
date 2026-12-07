@@ -181,7 +181,7 @@ export async function POST(request: Request) {
         source: "rules-engine",
         model: "CityTrace rules engine",
         notice: busy
-          ? "The AI model is busy right now — explanation written by the rules engine from the same records."
+          ? "The AI model was too slow or busy to answer — explanation written by the rules engine from the same records."
           : "The AI model could not be reached — explanation written by the rules engine from the same records.",
       },
       {

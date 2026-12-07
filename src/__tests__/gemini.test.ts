@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { classifyGeminiError, hasNonTextInput, suggestedApiVersion, withThinkingLevel } from "@/lib/gemini";
+import {
+  DEFAULT_THINKING_LEVEL,
+  classifyGeminiError,
+  hasNonTextInput,
+  resolveThinkingLevel,
+  suggestedApiVersion,
+  withThinkingLevel,
+} from "@/lib/gemini";
 
 describe("hasNonTextInput", () => {
   it("returns false for plain strings and text-only arrays", () => {
@@ -92,5 +99,35 @@ describe("withThinkingLevel", () => {
     expect("generation_config" in request).toBe(false);
     const merged = withThinkingLevel({ ...request, generation_config: { max_output_tokens: 2048 } }, "medium");
     expect(merged.generation_config).toEqual({ max_output_tokens: 2048, thinking_level: "medium" });
+  });
+});
+
+describe("resolveThinkingLevel", () => {
+  it("is low unless something else is asked for", () => {
+    expect(DEFAULT_THINKING_LEVEL).toBe("low");
+    expect(resolveThinkingLevel(undefined, undefined)).toBe("low");
+    expect(resolveThinkingLevel(undefined, "")).toBe("low");
+  });
+
+  it("lets a call ask for its own level", () => {
+    expect(resolveThinkingLevel("medium", undefined)).toBe("medium");
+    expect(resolveThinkingLevel("high", undefined)).toBe("high");
+  });
+
+  it("lets GEMINI_THINKING_LEVEL change every call, ignoring case and spaces", () => {
+    expect(resolveThinkingLevel("low", "high")).toBe("high");
+    expect(resolveThinkingLevel(undefined, " Medium ")).toBe("medium");
+    expect(resolveThinkingLevel("high", "LOW")).toBe("low");
+  });
+
+  it("removes the cap when the variable says default", () => {
+    expect(resolveThinkingLevel("low", "default")).toBeUndefined();
+    expect(resolveThinkingLevel(undefined, "DEFAULT")).toBeUndefined();
+  });
+
+  it("never passes an unknown value on to the API", () => {
+    expect(resolveThinkingLevel(undefined, "minimal")).toBe("low");
+    expect(resolveThinkingLevel("medium", "xhigh")).toBe("medium");
+    expect(resolveThinkingLevel(undefined, "fast please")).toBe("low");
   });
 });

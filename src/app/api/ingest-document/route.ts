@@ -255,7 +255,7 @@ export async function POST(request: Request) {
     return failLogged(
       busy ? 503 : 502,
       busy
-        ? "The AI document reader is very busy right now. Please try again in a minute."
+        ? "The AI document reader was too slow or busy to answer. Please try again in a minute."
         : "The document reader is unavailable right now. Please try again in a moment.",
       {
         outcome: "rules_model_error",

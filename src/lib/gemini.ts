@@ -59,6 +59,31 @@ export interface GeminiRequest {
  */
 export type ThinkingLevel = "low" | "medium" | "high";
 
+/**
+ * Used when a call doesn't ask for a level. Every CityTrace job writes up,
+ * translates or transcribes facts that the app already computed, so a short
+ * think is enough, and it keeps answers inside the time limits (on 7 Dec the
+ * default level timed out on most calls; "low" answered in about 11 s).
+ */
+export const DEFAULT_THINKING_LEVEL: ThinkingLevel = "low";
+
+/**
+ * Picks the level for one call. `GEMINI_THINKING_LEVEL` (low | medium | high)
+ * changes it for every call without a code change; "default" removes the cap
+ * and lets the model choose, which is slow. Anything else in the variable is
+ * ignored (Hydrogen rejects "minimal", so it must never be passed through).
+ * Otherwise the call's own request wins, then DEFAULT_THINKING_LEVEL.
+ */
+export function resolveThinkingLevel(
+  requested: ThinkingLevel | undefined,
+  env: string | undefined = process.env.GEMINI_THINKING_LEVEL
+): ThinkingLevel | undefined {
+  const value = env?.trim().toLowerCase();
+  if (value === "default") return undefined;
+  if (value === "low" || value === "medium" || value === "high") return value;
+  return requested ?? DEFAULT_THINKING_LEVEL;
+}
+
 /** Returns the request with `generation_config.thinking_level` set; unchanged when no level is given. */
 export function withThinkingLevel(request: GeminiRequest, level: ThinkingLevel | undefined): GeminiRequest {
   if (!level) return request;
@@ -217,8 +242,8 @@ export function suggestedApiVersion(
  * the second choice. For jobs that need speed more than depth — transcribing
  * a document, summarising facts that are already computed.
  *
- * `thinkingLevel`: limit how long the model thinks before it answers. Use "low"
- * when the facts are already computed and the model only has to write them up.
+ * `thinkingLevel`: how long the model thinks before it answers (see
+ * resolveThinkingLevel; "low" unless GEMINI_THINKING_LEVEL says otherwise).
  */
 export async function callGemini(
   request: GeminiRequest,
@@ -227,13 +252,14 @@ export async function callGemini(
     apiKey?: string;
     apiVersion?: string;
     preferFast?: boolean;
-    /** Cap the model's thinking time for jobs where speed matters more than depth. */
+    /** Thinking time for this call; omit to use the default ("low"). */
     thinkingLevel?: ThinkingLevel;
   }
 ): Promise<GeminiCallResult> {
   const apiKey = options.apiKey ?? geminiApiKey();
   const { primary, fallback } = geminiModels();
-  request = withThinkingLevel(request, options.thinkingLevel);
+  const thinkingLevel = resolveThinkingLevel(options.thinkingLevel);
+  request = withThinkingLevel(request, thinkingLevel);
   if (!apiKey) throw new GeminiCallError("No Gemini API key configured", "auth", 0, false, primary);
 
   const explicitApiVersion =
@@ -242,7 +268,7 @@ export async function callGemini(
   // Google documents `generation_config.thinking_level` on `v1beta`, so a request that sets it uses `v1beta` too.
   let activeApiVersion =
     explicitApiVersion ??
-    (hasNonTextInput(request.input) || options.thinkingLevel ? "v1beta" : undefined);
+    (hasNonTextInput(request.input) || thinkingLevel ? "v1beta" : undefined);
   const getClient = (version: string | undefined) =>
     new GoogleGenAI(version ? { apiKey, apiVersion: version } : { apiKey });
   let ai = getClient(activeApiVersion);
