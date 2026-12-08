@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Panel, PanelHeader } from "@/components/ui/Panel";
+import { Reveal } from "@/components/ds/Reveal";
 import { Badge } from "@/components/ui/Badge";
 import { EmptyState, ProgressBar, SpendBar, StatCard } from "@/components/ui/Data";
 import { getSector, PROJECTS, SECTORS } from "@/data";
@@ -68,6 +69,8 @@ export default async function PublicProjectsPage({
   const viewParam = asString(params.view);
   const focus = asString(params.focus);
   const query = asString(params.q);
+  // Someone looking for something specific (a filter, a search, the table view) sees the list straight away.
+  const lookingForSomething = Boolean(statusParam || sectorParam || viewParam || focus || query);
   const needle = query?.toLowerCase();
 
   const view: "cards" | "table" = viewParam === "table" ? "table" : "cards";
@@ -98,9 +101,8 @@ export default async function PublicProjectsPage({
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        eyebrow="Public Projects"
-        title="Sanctioned Civic Works"
-        description={`${PROJECTS.length} publicly funded works across ${SECTORS.length} sectors, tracking responsible authorities, budgets, and delivery milestones.`}
+        title="Public projects"
+        description={`${PROJECTS.length} projects paid for with public money, across ${SECTORS.length} neighbourhoods. Each one shows what was reported as spent and what an independent check confirmed was built.`}
         actions={
           <Link
             href="/money-tracker"
@@ -113,35 +115,41 @@ export default async function PublicProjectsPage({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Sanctioned projects"
+          label="Projects"
           value={String(PROJECTS.length)}
           hint={`${completed} completed · ${delayed} delayed or stalled`}
           icon={<FolderKanban className="h-4 w-4" />}
           tone="info"
         />
         <StatCard
-          label="Total allocation"
+          label="Budget"
           value={formatBdtCompact(totals.allocatedBdt)}
-          hint="Combined sanctioned ceiling"
+          hint="Total money set aside"
           icon={<Wallet className="h-4 w-4" />}
           tone="neutral"
         />
         <StatCard
-          label="Reported expenditure"
+          label="Reported as spent"
           value={formatBdtCompact(totals.reportedBdt)}
-          hint={`${formatPercent(totals.reportedUtilisationPercent)} of allocation`}
+          hint={`${formatPercent(totals.reportedUtilisationPercent)} of the budget`}
           icon={<CalendarClock className="h-4 w-4" />}
           tone="warn"
         />
         <StatCard
-          label="Verified expenditure"
+          label="Spending checked"
           value={formatBdtCompact(totals.verifiedBdt)}
-          hint={`${formatBdtCompact(totals.unverifiedBdt)} unverified`}
+          hint={`${formatBdtCompact(totals.unverifiedBdt)} not checked yet`}
           icon={<ShieldCheck className="h-4 w-4" />}
           tone="ok"
         />
       </div>
 
+      <Reveal
+        id="all-projects"
+        label={`Show all ${PROJECTS.length} projects`}
+        openLabel={lookingForSomething ? `Hide the list (${filtered.length} shown)` : "Hide the list"}
+        defaultOpen={lookingForSomething}
+      >
       <Panel className="flex flex-col gap-4 p-5">
         <PanelHeader
           title="Filter & Search"
@@ -542,6 +550,7 @@ export default async function PublicProjectsPage({
           </div>
         </Panel>
       )}
+      </Reveal>
     </div>
   );
 }

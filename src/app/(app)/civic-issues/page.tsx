@@ -4,7 +4,8 @@ import { AlertTriangle, ArrowRight, Filter, MapPin, Plus, Wrench } from "lucide-
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Panel, PanelHeader } from "@/components/ui/Panel";
 import { Badge } from "@/components/ui/Badge";
-import { EmptyState } from "@/components/ui/Data";
+import { EmptyState, StatCard } from "@/components/ui/Data";
+import { Reveal } from "@/components/ds/Reveal";
 import { UserAvatar } from "@/components/ui/UserAvatar";
 import { SECTORS, getProject, getSector } from "@/data";
 import { getCurrentUser } from "@/lib/auth-store";
@@ -112,6 +113,13 @@ export default async function CivicIssuesPage({
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 
   const openCount = allIssues.filter((issue) => issue.status !== "resolved").length;
+  const lateCount = allIssues.filter(
+    (issue) => issue.status !== "resolved" && deriveIssueSla(issue).state === "overdue"
+  ).length;
+  // Someone looking for something specific sees the list straight away.
+  const lookingForSomething = Boolean(
+    statusParam || categoryParam || sectorParam || deptParam || slaParam || followedParam || focus
+  );
 
   const statusCounts = (value: IssueStatus) =>
     allIssues.filter((issue) => issue.status === value).length;
@@ -121,24 +129,48 @@ export default async function CivicIssuesPage({
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        eyebrow="Civic Intelligence"
-        title="Permanent Civic Issue Register"
-        description={`${allIssues.length} issue records (${openCount} open). Resolved issues remain permanently visible so citizens can track whether problems return.`}
+        title="Problems people reported"
+        description={`${allIssues.length} reports, ${openCount} still open. Fixed problems stay on the record, so anyone can see if they come back.`}
         actions={
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full border border-black/[0.07] bg-white px-3 py-1.5 text-[12px] font-medium text-ink-3 tabular-nums">
-              {filtered.length} shown
-            </span>
-            <Link
-              href="/civic-issues/report"
-              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white transition-all hover:bg-ink-2 active:scale-[0.98]"
-            >
-              <Plus className="h-4 w-4" /> Report an issue
-            </Link>
-          </div>
+          <Link
+            href="/civic-issues/report"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-ctl bg-ink px-5 text-[15px] font-semibold text-paper transition-colors hover:bg-ink-2"
+          >
+            <Plus className="h-4 w-4" /> Report a problem
+          </Link>
         }
       />
 
+      <div className="grid grid-cols-2 gap-x-6 gap-y-6 xl:grid-cols-4">
+        <StatCard label="Still open" value={String(openCount)} hint="Reported and not fixed yet" />
+        <StatCard
+          label="Late"
+          value={String(lateCount)}
+          hint="Past the date the city promised"
+          tone={lateCount > 0 ? "danger" : "neutral"}
+          href="/civic-issues?sla=overdue"
+        />
+        <StatCard
+          label="Broke again"
+          value={String(statusCounts("reopened"))}
+          hint="Came back after a repair"
+          tone={statusCounts("reopened") > 0 ? "danger" : "neutral"}
+          href="/civic-issues?status=reopened"
+        />
+        <StatCard
+          label="Fixed"
+          value={String(statusCounts("resolved"))}
+          hint="Still on the record"
+          href="/civic-issues?status=resolved"
+        />
+      </div>
+
+      <Reveal
+        id="all-problems"
+        label={`Show all ${allIssues.length} problems`}
+        openLabel={lookingForSomething ? `Hide the list (${filtered.length} shown)` : "Hide the list"}
+        defaultOpen={lookingForSomething}
+      >
       <Panel className="flex flex-col gap-3.5 p-5">
         <PanelHeader
           title="Filters"
@@ -429,6 +461,7 @@ export default async function CivicIssuesPage({
           })}
         </div>
       )}
+      </Reveal>
     </div>
   );
 }

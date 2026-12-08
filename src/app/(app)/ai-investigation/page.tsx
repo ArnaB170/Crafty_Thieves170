@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { AlertTriangle, FolderKanban, RefreshCw, ShieldAlert } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Reveal } from "@/components/ds/Reveal";
 import { StatCard } from "@/components/ui/Data";
-import { Badge } from "@/components/ui/Badge";
 import InvestigationWorkbench from "@/components/ai/InvestigationWorkbench";
 import ProjectComparison from "@/components/ai/ProjectComparison";
 import CivicAsk from "@/components/ai/CivicAsk";
@@ -42,42 +42,38 @@ export default async function AiInvestigationPage({
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
-        eyebrow="AI Investigation Engine"
-        title="Evidence-bound Civic Analysis"
-        description="Cross-examines projects, budgets, milestones, and citizen reports to highlight discrepancies traced back to source records."
-        actions={
-          <Badge tone="neutral">Observations only · Not allegations</Badge>
-        }
+        title="What CityTrace noticed"
+        description="CityTrace compares spending, deadlines and citizen reports, and points out where they don’t add up. Each finding links to its records. It is something to check, not an accusation."
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Findings raised"
+          label="Things noticed"
           value={String(summary.total)}
-          hint="Across spending, schedule, milestones & recurrence"
+          hint="In spending, deadlines and repeat problems"
           tone="info"
           icon={<AlertTriangle className="h-4 w-4" />}
         />
         <StatCard
-          label="Critical & high alerts"
+          label="Serious"
           value={String(summary.critical + summary.high)}
           hint={`${summary.critical} critical · ${summary.high} high severity`}
           tone="danger"
           icon={<ShieldAlert className="h-4 w-4" />}
         />
         <StatCard
-          label="Projects implicated"
+          label="Projects involved"
           value={String(summary.projects)}
-          hint="Works carrying at least one finding"
+          hint="With at least one finding"
           tone="warn"
           icon={<FolderKanban className="h-4 w-4" />}
         />
         <StatCard
-          label="Recurring locations"
+          label="Problems that keep coming back"
           value={String(
             findings.filter((finding) => finding.kind === "recurrence").length
           )}
-          hint="Sites reported multiple times and still open"
+          hint="Places reported again and again"
           tone="warn"
           icon={<RefreshCw className="h-4 w-4" />}
         />
@@ -85,24 +81,30 @@ export default async function AiInvestigationPage({
 
       <CivicAsk initialQuestion={initialQuestion} />
 
-      <FindingsFeed findings={findings} limit={10} />
+      <Reveal id="all-findings" label={`Show all ${findings.length} findings`}>
+        <FindingsFeed findings={findings} limit={findings.length} />
+      </Reveal>
 
-      <div className="pt-2">
-        <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
-          Deep-dive Investigation
-        </h2>
-        <p className="mt-1 text-[13.5px] text-ink-3">
-          Pick a featured case or any sanctioned work for a full evidence trail and verification checklist.
-        </p>
-      </div>
-
-      <InvestigationWorkbench
-        initialProjectId={initialProjectId}
-        initialReport={initialReport}
-        findings={findings}
-      />
-
-      <ProjectComparison issues={issues} />
+      {/* Opens by itself when someone arrives from a project's "Investigate" link. */}
+      <Reveal
+        id="investigation-tools"
+        label="Open the investigation tools"
+        openLabel="Hide the investigation tools"
+        defaultOpen={Boolean(initialProjectId)}
+      >
+        <div>
+          <h2 className="text-[1.75rem] leading-tight text-ink">Look into one project</h2>
+          <p className="mt-1 max-w-[60ch] text-[15px] text-ink-2">
+            Pick a project to see its full trail of records and what an inspector should check.
+          </p>
+        </div>
+        <InvestigationWorkbench
+          initialProjectId={initialProjectId}
+          initialReport={initialReport}
+          findings={findings}
+        />
+        <ProjectComparison issues={issues} />
+      </Reveal>
     </div>
   );
 }

@@ -64,8 +64,8 @@ export default function FindingsFeed({
   return (
     <Panel className="flex flex-col gap-4 p-5">
       <PanelHeader
-        title="City-wide Accountability Findings"
-        description="Deterministic rule-based observations requiring verification — never allegations."
+        title="Everything CityTrace noticed"
+        description="Each finding comes from the records by a fixed rule. It is something to check, not an accusation."
         icon={<AlertTriangle className="h-4 w-4" />}
         actions={
           <span className="text-[12px] font-medium text-ink-3 tabular-nums">
