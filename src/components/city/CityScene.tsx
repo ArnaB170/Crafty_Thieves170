@@ -588,16 +588,16 @@ function RadarMiniMap({
   const toSvg = (v: number) => ((v + mapExtent) / (mapExtent * 2)) * 120;
 
   return (
-    <div className="ct-glass-pill rounded-2xl p-2">
-      <div className="mb-1 flex items-center justify-between gap-2 px-0.5 text-[10px] font-medium text-[#6E6E73]">
-        <span className="inline-flex items-center gap-1 text-[#1D1D1F]">
-          <Navigation className="h-2.5 w-2.5 text-[#007AFF]" /> Overview
+    <div className="ct-glass-pill rounded-card p-2">
+      <div className="mb-1 flex items-center justify-between gap-2 px-0.5 text-[10px] font-medium text-ink-3">
+        <span className="inline-flex items-center gap-1 text-ink">
+          <Navigation className="h-2.5 w-2.5 text-ink" /> Overview
         </span>
         <span>Click to pan</span>
       </div>
       <svg
         viewBox="0 0 120 120"
-        className="h-[98px] w-[98px] cursor-crosshair rounded-xl border border-black/[0.06] bg-[#EEF2F6]"
+        className="h-[98px] w-[98px] cursor-crosshair rounded-card border border-black/[0.06] bg-paper-2"
         role="img"
         aria-label="District overview mini-map. Click anywhere to pan the 3D camera."
         onClick={(event) => {
@@ -842,7 +842,7 @@ export default function CityScene({
 
       {/* Hover corridor caption */}
       {hoveredCorridorLabel ? (
-        <div className="ct-glass-pill pointer-events-none absolute top-16 left-3 z-20 rounded-full px-3 py-1 text-[11.5px] font-medium text-[#1D1D1F]">
+        <div className="ct-glass-pill pointer-events-none absolute top-16 left-3 z-20 rounded-full px-3 py-1 text-[11.5px] font-medium text-ink">
           {hoveredCorridorLabel}
         </div>
       ) : null}
@@ -857,7 +857,7 @@ export default function CityScene({
             type="button"
             onClick={() => onSelect(activeFeature.id)}
             style={{ opacity: 0 }}
-            className={`absolute top-0 left-0 flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap backdrop-blur-md tabular-nums ${
+            className={`absolute top-0 left-0 flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap tabular-nums ${
               TONES[mapPinTone(activeFeature)].ring
             }`}
           >

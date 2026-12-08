@@ -71,7 +71,7 @@ export default async function VerifyDecisionsPage() {
                 action={
                   <Link
                     href="/verify"
-                    className="inline-flex min-h-[44px] items-center rounded-full bg-[#7C3AED] px-5 text-[14px] font-semibold text-white hover:bg-[#6D28D9]"
+                    className="inline-flex min-h-[44px] items-center rounded-full bg-st-progress px-5 text-[14px] font-semibold text-white hover:bg-st-progress"
                   >
                     See what is waiting
                   </Link>
@@ -90,15 +90,15 @@ export default async function VerifyDecisionsPage() {
                       <Badge tone={KIND[entry.kind].tone} dot>
                         {KIND[entry.kind].label}
                       </Badge>
-                      <span className="text-[12.5px] tabular-nums text-[#6E6E73]">
+                      <span className="text-[12.5px] tabular-nums text-ink-3">
                         {formatDate(entry.at.slice(0, 10))}
                       </span>
                     </div>
-                    <p className="flex items-center gap-1 text-[14.5px] font-medium text-[#1D1D1F] group-hover:text-[#7C3AED]">
+                    <p className="flex items-center gap-1 text-[14.5px] font-medium text-ink group-hover:text-st-progress">
                       {entry.issueCode} · {entry.issueTitle}
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#86868B]" aria-hidden="true" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-ink-3" aria-hidden="true" />
                     </p>
-                    <p className="text-[13.5px] leading-relaxed text-[#48484A]">{entry.text}</p>
+                    <p className="text-[13.5px] leading-relaxed text-ink-2">{entry.text}</p>
                   </Link>
                 </li>
               ))}
@@ -113,8 +113,8 @@ export default async function VerifyDecisionsPage() {
           />
           <ul className="mt-3 flex flex-col gap-2.5">
             {HONESTY.map((line) => (
-              <li key={line} className="flex items-start gap-2.5 text-[14px] leading-relaxed text-[#48484A]">
-                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#7C3AED]" />
+              <li key={line} className="flex items-start gap-2.5 text-[14px] leading-relaxed text-ink-2">
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-st-progress" />
                 {line}
               </li>
             ))}

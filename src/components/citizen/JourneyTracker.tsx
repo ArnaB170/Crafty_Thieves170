@@ -4,12 +4,12 @@ import type { Journey } from "@/lib/citizen-home";
 import type { Tone } from "@/utils/formatters";
 
 const CURRENT_RING: Record<Tone, string> = {
-  info: "border-[#007AFF] bg-[#007AFF]/[0.10] text-[#0055CC]",
-  warn: "border-[#FF9500] bg-[#FF9500]/[0.12] text-[#B26200]",
-  danger: "border-[#FF3B30] bg-[#FF3B30]/[0.10] text-[#C9241B]",
-  ok: "border-[#34C759] bg-[#34C759]/[0.12] text-[#1F8A3E]",
-  purple: "border-[#AF52DE] bg-[#AF52DE]/[0.10] text-[#7C3AED]",
-  neutral: "border-black/20 bg-white text-[#48484A]",
+  info: "border-ink bg-ink/[0.10] text-ink",
+  warn: "border-st-open bg-st-open/[0.12] text-st-open",
+  danger: "border-gap bg-gap/[0.10] text-gap",
+  ok: "border-st-fixed bg-st-fixed/[0.12] text-st-fixed",
+  purple: "border-st-progress bg-st-progress/[0.10] text-st-progress",
+  neutral: "border-black/20 bg-white text-ink-2",
 };
 
 /**
@@ -31,7 +31,7 @@ export default function JourneyTracker({ journey, lang = "en" }: { journey: Jour
             className={`relative flex min-w-0 flex-1 flex-col items-center gap-1.5 text-center ${
               index > 0
                 ? `before:absolute before:top-[13px] before:right-1/2 before:left-[-50%] before:h-[3px] before:rounded-full ${
-                    done || current ? "before:bg-[#34C759]" : "before:bg-black/[0.10]"
+                    done || current ? "before:bg-st-fixed" : "before:bg-black/[0.10]"
                   }`
                 : ""
             }`}
@@ -40,17 +40,17 @@ export default function JourneyTracker({ journey, lang = "en" }: { journey: Jour
               aria-hidden="true"
               className={`relative z-10 flex h-[28px] w-[28px] items-center justify-center rounded-full border-2 text-[12px] font-semibold ${
                 done
-                  ? "border-[#34C759] bg-[#34C759] text-white"
+                  ? "border-st-fixed bg-st-fixed text-white"
                   : current
                     ? CURRENT_RING[journey.tone]
-                    : "border-black/[0.14] bg-white text-[#86868B]"
+                    : "border-black/[0.14] bg-white text-ink-3"
               }`}
             >
               {done ? <Check className="h-4 w-4" /> : num(index + 1, lang)}
             </span>
             <span
               className={`px-0.5 text-[12px] leading-tight ${
-                current ? "font-semibold text-[#1D1D1F]" : done ? "font-medium text-[#48484A]" : "text-[#6E6E73]"
+                current ? "font-semibold text-ink" : done ? "font-medium text-ink-2" : "text-ink-3"
               }`}
             >
               <span className="sr-only">{spoken[step.state]}: </span>

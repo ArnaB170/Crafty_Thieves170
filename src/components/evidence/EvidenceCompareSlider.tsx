@@ -17,24 +17,16 @@ const KIND_META: Record<
   sensor: { label: "Sensor log", icon: Radio, hue: 262 },
 };
 
-function hashOf(value: string): number {
-  let hash = 0;
-  for (let index = 0; index < value.length; index += 1) {
-    hash = (hash * 31 + value.charCodeAt(index)) % 100_000;
-  }
-  return hash;
-}
 
 function CompareLayer({ item, side }: { item: Evidence; side: "Before" | "After" }) {
   const meta = KIND_META[item.kind];
   const Icon = meta.icon;
-  const hue = (meta.hue + (hashOf(item.id) % 18) - 9 + 360) % 360;
 
   return (
     <div
       className="relative h-full w-full select-none"
       style={{
-        background: `linear-gradient(135deg var(--in-oklab), hsl(${hue} 42% 94%) 0%, hsl(${(hue + 14) % 360} 36% 88%) 100%)`,
+        background: "var(--ct-paper-2)",
       }}
     >
       {/* Real photo when the item has one; otherwise (or if it fails to load) the generated tile. */}
@@ -46,7 +38,7 @@ function CompareLayer({ item, side }: { item: Evidence; side: "Before" | "After"
       />
 
       <div
-        className={`absolute bottom-3 max-w-[44%] rounded-2xl border border-black/[0.08] bg-white/90 px-3 py-2 shadow-sm backdrop-blur-md ${
+        className={`absolute bottom-3 max-w-[44%] rounded-card border border-black/[0.08] bg-white/90 px-3 py-2 ${
           side === "Before" ? "left-3 text-left" : "right-3 text-right"
         }`}
       >
@@ -55,19 +47,19 @@ function CompareLayer({ item, side }: { item: Evidence; side: "Before" | "After"
             side === "After" ? "justify-end" : "justify-start"
           }`}
         >
-          <span className="rounded-full bg-[#1D1D1F] px-2 py-0.5 text-[10px] font-semibold text-white">
+          <span className="rounded-full bg-ink px-2 py-0.5 text-[10px] font-semibold text-white">
             {side}
           </span>
-          <span className="text-[10.5px] font-medium text-[#6E6E73] tabular-nums">
+          <span className="text-[10.5px] font-medium text-ink-3 tabular-nums">
             {formatDate(item.capturedAt)}
           </span>
         </div>
-        <p className="mt-1 line-clamp-1 text-[12px] font-semibold text-[#1D1D1F]">
+        <p className="mt-1 line-clamp-1 text-[12px] font-semibold text-ink">
           {item.title}
         </p>
         <p
           className={`mt-0.5 inline-flex items-center gap-1 text-[10.5px] font-medium ${
-            item.verified ? "text-[#1A7F37]" : "text-[#B25000]"
+            item.verified ? "text-st-fixed" : "text-st-open"
           }`}
         >
           <Icon className="h-3 w-3" />
@@ -94,18 +86,18 @@ export default function EvidenceCompareSlider({ items }: { items: Evidence[] }) 
   const afterItem = sorted.find((item) => item.id === afterId) ?? sorted[sorted.length - 1];
 
   return (
-    <div className="flex flex-col gap-3 rounded-[16px] border border-black/[0.06] bg-[#F9FAFB] p-3.5">
+    <div className="flex flex-col gap-3 rounded-card border border-black/[0.06] bg-paper p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[12.5px] font-semibold text-[#1D1D1F]">
+        <p className="text-[12.5px] font-semibold text-ink">
           Before &amp; After Timeline Comparison
         </p>
         <div className="flex flex-wrap items-center gap-2 text-[12px]">
-          <label className="flex items-center gap-1.5 text-[#6E6E73]">
+          <label className="flex items-center gap-1.5 text-ink-3">
             Before:
             <select
               value={beforeItem.id}
               onChange={(event) => setBeforeId(event.target.value)}
-              className="rounded-full border border-black/[0.08] bg-white px-2.5 py-1 text-[11.5px] font-medium text-[#1D1D1F] focus:border-[#007AFF] focus:outline-none cursor-pointer"
+              className="rounded-full border border-black/[0.08] bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink focus:border-ink focus:outline-none cursor-pointer"
             >
               {sorted.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -114,12 +106,12 @@ export default function EvidenceCompareSlider({ items }: { items: Evidence[] }) 
               ))}
             </select>
           </label>
-          <label className="flex items-center gap-1.5 text-[#6E6E73]">
+          <label className="flex items-center gap-1.5 text-ink-3">
             After:
             <select
               value={afterItem.id}
               onChange={(event) => setAfterId(event.target.value)}
-              className="rounded-full border border-black/[0.08] bg-white px-2.5 py-1 text-[11.5px] font-medium text-[#1D1D1F] focus:border-[#007AFF] focus:outline-none cursor-pointer"
+              className="rounded-full border border-black/[0.08] bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink focus:border-ink focus:outline-none cursor-pointer"
             >
               {sorted.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -131,7 +123,7 @@ export default function EvidenceCompareSlider({ items }: { items: Evidence[] }) 
         </div>
       </div>
 
-      <div className="relative aspect-[16/7] min-h-[168px] w-full overflow-hidden rounded-[14px] border border-black/[0.08] bg-white">
+      <div className="relative aspect-[16/7] min-h-[168px] w-full overflow-hidden rounded-card border border-black/[0.08] bg-white">
         <CompareLayer item={afterItem} side="After" />
 
         <div
@@ -144,11 +136,11 @@ export default function EvidenceCompareSlider({ items }: { items: Evidence[] }) 
         {/* Glass divider line + handle */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_8px_rgba(15,23,42,0.35)]"
+          className="pointer-events-none absolute inset-y-0 z-10 w-0.5 -translate-x-1/2 bg-white"
           style={{ left: `${split}%` }}
         >
-          <span className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-black/[0.1] bg-white/95 text-[#1D1D1F] shadow-md backdrop-blur-md">
-            <MoveHorizontal className="h-4 w-4 text-[#007AFF]" />
+          <span className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-black/[0.1] bg-white/95 text-ink">
+            <MoveHorizontal className="h-4 w-4 text-ink" />
           </span>
         </div>
 

@@ -33,13 +33,13 @@ export default async function WorkTodayPage() {
   return (
     <div className="flex flex-col gap-7">
       <header className="flex flex-col gap-1.5">
-        <p className="text-[12.5px] font-medium text-[#007AFF]">
+        <p className="text-[12.5px] font-medium text-ink">
           {brief.department?.name ?? "Your department"}
         </p>
-        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.03em] text-[#1D1D1F] sm:text-[32px]">
+        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-[32px]">
           Welcome back, {firstName(user.name)}
         </h1>
-        <p className="max-w-2xl text-[14.5px] leading-relaxed text-[#6E6E73]">
+        <p className="max-w-2xl text-[14.5px] leading-relaxed text-ink-3">
           {user.designation ? `${user.designation} · ` : ""}Here is what needs you, from most
           urgent to least. Records as of {formatDate(brief.asOf)}.
         </p>
@@ -84,17 +84,17 @@ export default async function WorkTodayPage() {
             <div>
               <h2
                 id="work-projects"
-                className="text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F]"
+                className="text-[18px] font-semibold tracking-[-0.02em] text-ink"
               >
                 Your projects
               </h2>
-              <p className="text-[13.5px] text-[#6E6E73]">
+              <p className="text-[13.5px] text-ink-3">
                 Open one to see the whole file and write the monthly report.
               </p>
             </div>
             <Link
               href="/work/projects"
-              className="inline-flex min-h-[40px] items-center gap-1.5 text-[14px] font-semibold text-[#007AFF] hover:underline"
+              className="inline-flex min-h-[40px] items-center gap-1.5 text-[14px] font-semibold text-ink hover:underline"
             >
               See all {brief.projects.length}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -107,7 +107,7 @@ export default async function WorkTodayPage() {
           </div>
         </section>
       ) : (
-        <Panel className="p-5 text-[14px] text-[#6E6E73]">
+        <Panel className="p-5 text-[14px] text-ink-3">
           No public projects are linked to your department yet.
         </Panel>
       )}

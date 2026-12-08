@@ -98,11 +98,11 @@ export const ISSUE_STATUS_ORDER: readonly IssueStatus[] = [
 
 export const ISSUE_STATUS_LABELS: Record<IssueStatus, string> = {
   reported: "Reported",
-  under_review: "Under Review",
-  in_progress: "In Progress",
-  awaiting_verification: "Awaiting Verification",
-  resolved: "Resolved",
-  reopened: "Reopened",
+  under_review: "Being looked at",
+  in_progress: "Being fixed",
+  awaiting_verification: "Waiting for a check",
+  resolved: "Fixed",
+  reopened: "Broke again",
 };
 
 export type IssueActor =
@@ -367,11 +367,11 @@ export type ProjectStatus =
   | "stalled";
 
 export const PROJECT_STATUS_LABELS: Record<ProjectStatus, string> = {
-  planned: "Planned",
-  active: "Active",
-  delayed: "Delayed",
-  completed: "Completed",
-  stalled: "Stalled",
+  planned: "Not started",
+  active: "Under way",
+  delayed: "Late",
+  completed: "Finished",
+  stalled: "Stopped",
 };
 
 export type MilestoneStatus = "pending" | "in-progress" | "met" | "missed";

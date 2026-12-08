@@ -104,7 +104,7 @@ export default async function PublicProjectsPage({
         actions={
           <Link
             href="/money-tracker"
-            className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-semibold text-[#007AFF] shadow-sm hover:bg-[#F9FAFB]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-semibold text-ink hover:bg-paper"
           >
             Money tracker <ArrowRight className="h-3.5 w-3.5" />
           </Link>
@@ -178,7 +178,7 @@ export default async function PublicProjectsPage({
               {status || sector || query ? (
                 <Link
                   href={buildHref({ view: viewValue })}
-                  className="text-[12.5px] font-medium text-[#007AFF] hover:underline"
+                  className="text-[12.5px] font-medium text-ink hover:underline"
                 >
                   Clear
                 </Link>
@@ -191,27 +191,27 @@ export default async function PublicProjectsPage({
           {status ? <input type="hidden" name="status" value={status} /> : null}
           {sector ? <input type="hidden" name="sector" value={sector} /> : null}
           {view === "table" ? <input type="hidden" name="view" value="table" /> : null}
-          <label className="flex min-w-[240px] flex-1 items-center gap-2 rounded-full border border-black/[0.08] bg-[#F5F5F7] px-4 py-2 focus-within:border-[#007AFF] focus-within:bg-white">
-            <Search className="h-3.5 w-3.5 shrink-0 text-[#86868B]" />
+          <label className="flex min-w-[240px] flex-1 items-center gap-2 rounded-full border border-black/[0.08] bg-paper-2 px-4 py-2 focus-within:border-ink focus-within:bg-white">
+            <Search className="h-3.5 w-3.5 shrink-0 text-ink-3" />
             <input
               type="search"
               name="q"
               defaultValue={query ?? ""}
               placeholder="Search projects by name, code, authority, or location…"
               aria-label="Search projects"
-              className="w-full bg-transparent text-[13.5px] text-[#1D1D1F] placeholder:text-[#86868B] focus:outline-none"
+              className="w-full bg-transparent text-[13.5px] text-ink placeholder:text-ink-3 focus:outline-none"
             />
           </label>
           <button
             type="submit"
-            className="rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#0066D6] cursor-pointer"
+            className="rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white hover:bg-ink-2 cursor-pointer"
           >
             Search
           </button>
           {query ? (
             <Link
               href={buildHref({ status: statusParam, sector: sectorParam, view: viewValue })}
-              className="text-[12.5px] text-[#6E6E73] hover:text-[#007AFF]"
+              className="text-[12.5px] text-ink-3 hover:text-ink"
             >
               Clear search
             </Link>
@@ -223,8 +223,8 @@ export default async function PublicProjectsPage({
             href={buildHref({ sector: sectorParam, q: query, view: viewValue })}
             className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
               !status
-                ? "bg-[#1D1D1F] text-white"
-                : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08]"
+                ? "bg-ink text-white"
+                : "bg-paper-2 text-ink-2 hover:bg-black/[0.08]"
             }`}
           >
             All ({PROJECTS.length})
@@ -237,8 +237,8 @@ export default async function PublicProjectsPage({
                 href={buildHref({ status: value, sector: sectorParam, q: query, view: viewValue })}
                 className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors tabular-nums ${
                   status === value
-                    ? "bg-[#1D1D1F] text-white"
-                    : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08]"
+                    ? "bg-ink text-white"
+                    : "bg-paper-2 text-ink-2 hover:bg-black/[0.08]"
                 }`}
               >
                 {PROJECT_STATUS_LABELS[value]} ({count})
@@ -250,8 +250,8 @@ export default async function PublicProjectsPage({
             href={buildHref({ status: statusParam, q: query, view: viewValue })}
             className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
               !sector
-                ? "bg-[#1D1D1F] text-white"
-                : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08]"
+                ? "bg-ink text-white"
+                : "bg-paper-2 text-ink-2 hover:bg-black/[0.08]"
             }`}
           >
             All sectors
@@ -262,8 +262,8 @@ export default async function PublicProjectsPage({
               href={buildHref({ status: statusParam, sector: item.id, q: query, view: viewValue })}
               className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
                 sector === item.id
-                  ? "bg-[#1D1D1F] text-white"
-                  : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08]"
+                  ? "bg-ink text-white"
+                  : "bg-paper-2 text-ink-2 hover:bg-black/[0.08]"
               }`}
             >
               {item.code}
@@ -280,7 +280,7 @@ export default async function PublicProjectsPage({
           action={
             <Link
               href={buildHref({ view: viewValue })}
-              className="rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#0066D6]"
+              className="rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white hover:bg-ink-2"
             >
               Reset filters
             </Link>
@@ -303,13 +303,13 @@ export default async function PublicProjectsPage({
               <Panel
                 key={project.id}
                 glow={isFocused}
-                className={`flex flex-col gap-3.5 p-5 transition-all hover:-translate-y-0.5 hover:shadow-md ${
-                  isFocused ? "ring-2 ring-[#007AFF]" : ""
+                className={`flex flex-col gap-3.5 p-5 transition-all hover:-translate-y-0.5 ${
+                  isFocused ? "ring-2 ring-ink" : ""
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full bg-[#007AFF]/[0.1] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0055CC] tabular-nums">
+                    <span className="rounded-full bg-ink/[0.1] px-2.5 py-0.5 text-[11.5px] font-semibold text-ink tabular-nums">
                       {project.code}
                     </span>
                     <Badge tone={severityTone(project.severity)}>
@@ -320,31 +320,31 @@ export default async function PublicProjectsPage({
                     </Badge>
                     {overdue > 0 ? <Badge tone="warn">{overdue}d late</Badge> : null}
                   </div>
-                  <span className="text-[12px] text-[#6E6E73]">
+                  <span className="text-[12px] text-ink-3">
                     {projectSector?.code ?? project.sectorId} · {CATEGORY_LABELS[project.category]}
                   </span>
                 </div>
 
                 <div>
                   <Link href={`/public-projects/${project.id}`} className="group block">
-                    <h2 className="text-[16px] font-semibold leading-snug text-[#1D1D1F] group-hover:text-[#007AFF]">
+                    <h2 className="text-[16px] font-semibold leading-snug text-ink group-hover:text-ink">
                       {project.name}
                     </h2>
                   </Link>
-                  <p className="mt-1 flex items-start gap-1.5 text-[12.5px] text-[#6E6E73]">
-                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#007AFF]" />
+                  <p className="mt-1 flex items-start gap-1.5 text-[12.5px] text-ink-3">
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink" />
                     <span>{project.location}</span>
                   </p>
-                  <p className="mt-0.5 text-[12px] text-[#86868B]">{project.authority}</p>
+                  <p className="mt-0.5 text-[12px] text-ink-3">{project.authority}</p>
                 </div>
 
-                <div className="ct-surface-inset rounded-[14px] p-3.5">
+                <div className="ct-surface-inset rounded-card p-3.5">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 text-[12.5px] tabular-nums">
-                    <span className="text-[#48484A]">
+                    <span className="text-ink-2">
                       {formatBdtCompact(project.reportedExpenditureBdt)} reported of{" "}
                       {formatBdtCompact(project.allocatedBudgetBdt)}
                     </span>
-                    <span className="font-semibold text-[#0055CC]">
+                    <span className="font-semibold text-ink">
                       {formatPercent(reportedPct, 0)}
                     </span>
                   </div>
@@ -368,19 +368,19 @@ export default async function PublicProjectsPage({
                         ? "Missing verified spend"
                         : `${formatBdtCompact(project.verifiedExpenditureBdt)} verified`}
                     </span>
-                    <span className="text-[#6E6E73]">
+                    <span className="text-ink-3">
                       Planned {formatDate(project.plannedCompletionDate)}
                     </span>
                   </div>
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between text-[12px] text-[#6E6E73] tabular-nums">
+                  <div className="flex items-center justify-between text-[12px] text-ink-3 tabular-nums">
                     <span>
                       Physical progress · {milestones.met}/{milestones.total} milestones met
                       {milestones.missed > 0 ? ` · ${milestones.missed} missed` : ""}
                     </span>
-                    <span className="font-semibold text-[#1D1D1F]">
+                    <span className="font-semibold text-ink">
                       {project.verifiedProgressPercent}%
                     </span>
                   </div>
@@ -396,20 +396,20 @@ export default async function PublicProjectsPage({
                   <div className="flex items-center gap-3.5">
                     <Link
                       href={`/city-explorer?feature=project:${project.id}`}
-                      className="inline-flex items-center gap-1 font-medium text-[#6E6E73] hover:text-[#1D1D1F]"
+                      className="inline-flex items-center gap-1 font-medium text-ink-3 hover:text-ink"
                     >
-                      <MapPin className="h-3.5 w-3.5 text-[#007AFF]" /> Locate on 3D map
+                      <MapPin className="h-3.5 w-3.5 text-ink" /> Locate on 3D map
                     </Link>
                     <Link
                       href={`/ai-investigation?project=${project.id}`}
-                      className="inline-flex items-center gap-1 font-medium text-[#6E6E73] hover:text-[#1D1D1F]"
+                      className="inline-flex items-center gap-1 font-medium text-ink-3 hover:text-ink"
                     >
-                      <Sparkles className="h-3.5 w-3.5 text-[#007AFF]" /> Investigate
+                      <Sparkles className="h-3.5 w-3.5 text-ink" /> Investigate
                     </Link>
                   </div>
                   <Link
                     href={`/public-projects/${project.id}`}
-                    className="inline-flex items-center gap-1 font-semibold text-[#007AFF] hover:underline"
+                    className="inline-flex items-center gap-1 font-semibold text-ink hover:underline"
                   >
                     Project ledger <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -430,8 +430,8 @@ export default async function PublicProjectsPage({
               <caption className="sr-only">
                 Sanctioned public works showing sector, status, allocated budget, reported spend, spend position, progress, and planned finish date
               </caption>
-              <thead className="sticky top-0 z-10 bg-[#F9FAFB]">
-                <tr className="border-b border-black/[0.06] text-[12px] font-medium text-[#6E6E73]">
+              <thead className="sticky top-0 z-10 bg-paper">
+                <tr className="border-b border-black/[0.06] text-[12px] font-medium text-ink-3">
                   <th scope="col" className="px-4 py-3">Project</th>
                   <th scope="col" className="px-3 py-3">Sector</th>
                   <th scope="col" className="px-3 py-3">Status</th>
@@ -453,25 +453,25 @@ export default async function PublicProjectsPage({
                     <tr
                       key={project.id}
                       className={`transition-colors ${
-                        isFocused ? "bg-[#007AFF]/[0.06]" : "hover:bg-[#F9FAFB]"
+                        isFocused ? "bg-ink/[0.06]" : "hover:bg-paper"
                       }`}
                     >
                       <th scope="row" className="px-4 py-3.5 align-top font-normal">
                         <Link
                           href={`/public-projects/${project.id}`}
-                          className="text-[12px] font-semibold text-[#0055CC] hover:underline tabular-nums"
+                          className="text-[12px] font-semibold text-ink hover:underline tabular-nums"
                         >
                           {project.code}
                         </Link>
-                        <p className="mt-0.5 max-w-[22rem] text-[13px] font-semibold leading-snug text-[#1D1D1F]">
+                        <p className="mt-0.5 max-w-[22rem] text-[13px] font-semibold leading-snug text-ink">
                           {project.name}
                         </p>
-                        <p className="mt-0.5 flex items-center gap-1 text-[11.5px] text-[#6E6E73]">
+                        <p className="mt-0.5 flex items-center gap-1 text-[11.5px] text-ink-3">
                           <MapPin className="h-3 w-3" />
                           {project.location}
                         </p>
                       </th>
-                      <td className="px-3 py-3.5 align-top text-[12.5px] text-[#48484A]">
+                      <td className="px-3 py-3.5 align-top text-[12.5px] text-ink-2">
                         {projectSector?.code ?? project.sectorId}
                       </td>
                       <td className="px-3 py-3.5 align-top">
@@ -479,10 +479,10 @@ export default async function PublicProjectsPage({
                           {PROJECT_STATUS_LABELS[project.status]}
                         </Badge>
                       </td>
-                      <td className="px-3 py-3.5 text-right align-top text-[12.5px] text-[#1D1D1F] tabular-nums">
+                      <td className="px-3 py-3.5 text-right align-top text-[12.5px] text-ink tabular-nums">
                         {formatBdtCompact(project.allocatedBudgetBdt)}
                       </td>
-                      <td className="px-3 py-3.5 text-right align-top text-[12.5px] font-medium text-[#0055CC] tabular-nums">
+                      <td className="px-3 py-3.5 text-right align-top text-[12.5px] font-medium text-ink tabular-nums">
                         {formatBdtCompact(project.reportedExpenditureBdt)}
                       </td>
                       <td className="px-3 py-3.5 align-top">
@@ -517,13 +517,13 @@ export default async function PublicProjectsPage({
                             className="h-1.5"
                             label={`${project.verifiedProgressPercent} percent complete`}
                           />
-                          <p className="mt-1 text-[11px] text-[#6E6E73] tabular-nums">
+                          <p className="mt-1 text-[11px] text-ink-3 tabular-nums">
                             {project.verifiedProgressPercent}%
                           </p>
                         </div>
                       </td>
                       <td className="px-4 py-3.5 align-top text-[12.5px] tabular-nums">
-                        <span className="text-[#1D1D1F]">
+                        <span className="text-ink">
                           {formatDate(project.plannedCompletionDate)}
                         </span>
                         {overdue > 0 ? (

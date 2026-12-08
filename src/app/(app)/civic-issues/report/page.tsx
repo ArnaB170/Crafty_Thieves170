@@ -50,7 +50,7 @@ export default async function ReportIssuePage({
         />
       </Panel>
 
-      <p className="text-[12px] leading-relaxed text-[#6E6E73]">
+      <p className="text-[12px] leading-relaxed text-ink-3">
         Demonstration environment: submitted reports are stored locally on the demo server and
         are not transmitted to any government agency.
       </p>

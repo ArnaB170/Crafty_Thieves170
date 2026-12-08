@@ -60,16 +60,16 @@ function amount(value: number | null): string {
 function DiscrepancyAlert({ item }: { item: Discrepancy }) {
   const style =
     item.severity === "high"
-      ? { box: "border-[#FF3B30]/25 bg-[#FF3B30]/[0.06]", icon: <XCircle className="h-4 w-4 text-[#FF3B30]" />, label: "text-[#C9241B]" }
+      ? { box: "border-gap/25 bg-gap/[0.06]", icon: <XCircle className="h-4 w-4 text-gap" />, label: "text-gap" }
       : item.severity === "medium"
-        ? { box: "border-[#FF9500]/30 bg-[#FF9500]/[0.07]", icon: <AlertTriangle className="h-4 w-4 text-[#FF9500]" />, label: "text-[#B25000]" }
-        : { box: "border-black/[0.06] bg-[#F5F5F7]", icon: <Info className="h-4 w-4 text-[#86868B]" />, label: "text-[#48484A]" };
+        ? { box: "border-st-open/30 bg-st-open/[0.07]", icon: <AlertTriangle className="h-4 w-4 text-st-open" />, label: "text-st-open" }
+        : { box: "border-black/[0.06] bg-paper-2", icon: <Info className="h-4 w-4 text-ink-3" />, label: "text-ink-2" };
   return (
-    <li className={`flex items-start gap-2.5 rounded-[14px] border p-3 ${style.box}`}>
+    <li className={`flex items-start gap-2.5 rounded-card border p-3 ${style.box}`}>
       <span className="mt-0.5 shrink-0">{style.icon}</span>
       <div className="min-w-0">
         <p className={`text-[13px] font-semibold ${style.label}`}>{item.title}</p>
-        <p className="mt-0.5 text-[12.5px] leading-relaxed text-[#1D1D1F]">{item.detail}</p>
+        <p className="mt-0.5 text-[12.5px] leading-relaxed text-ink">{item.detail}</p>
       </div>
     </li>
   );
@@ -99,24 +99,24 @@ function Result({ result }: { result: DocumentAuditResponse }) {
               ? "Pre-transcribed sample · AI model didn’t respond in time"
               : "Pre-extracted sample · no AI model configured"}
         </Badge>
-        <span className="text-[12px] text-[#6E6E73]">
+        <span className="text-[12px] text-ink-3">
           {result.fileName} · checked in {result.aiCall.latencyMs.toLocaleString()} ms
         </span>
       </div>
 
       {problems.length ? (
-        <div className="rounded-[14px] bg-[#FF3B30]/[0.06] px-4 py-3">
-          <p className="text-[14px] font-semibold text-[#C9241B]">
+        <div className="rounded-card bg-gap/[0.06] px-4 py-3">
+          <p className="text-[14px] font-semibold text-gap">
             {problems.length} discrepanc{problems.length === 1 ? "y" : "ies"} found
           </p>
-          <p className="text-[12.5px] text-[#6E6E73]">
+          <p className="text-[12.5px] text-ink-3">
             Each is a record inconsistency to verify — not a finding of wrongdoing.
           </p>
         </div>
       ) : (
-        <div className="flex items-center gap-2 rounded-[14px] bg-[#34C759]/[0.08] px-4 py-3">
-          <CheckCircle2 className="h-4 w-4 text-[#34C759]" />
-          <p className="text-[13.5px] font-semibold text-[#1A7F37]">
+        <div className="flex items-center gap-2 rounded-card bg-st-fixed/[0.08] px-4 py-3">
+          <CheckCircle2 className="h-4 w-4 text-st-fixed" />
+          <p className="text-[13.5px] font-semibold text-st-fixed">
             No discrepancies with the ledger
           </p>
         </div>
@@ -130,7 +130,7 @@ function Result({ result }: { result: DocumentAuditResponse }) {
         </ul>
       ) : null}
 
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-2 rounded-[14px] bg-[#F5F5F7] p-3.5 text-[12.5px] sm:grid-cols-3">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-2 rounded-card bg-paper-2 p-3.5 text-[12.5px] sm:grid-cols-3">
         {[
           ["Document", DOCUMENT_LABELS[extraction.documentType] + (extraction.documentNumber ? ` ${extraction.documentNumber}` : "")],
           ["Contractor", extraction.contractorName ?? "Not shown"],
@@ -145,8 +145,8 @@ function Result({ result }: { result: DocumentAuditResponse }) {
           ["Currency", extraction.currency ?? "Not shown"],
         ].map(([label, value]) => (
           <div key={label} className="min-w-0">
-            <dt className="text-[11px] uppercase tracking-wide text-[#86868B]">{label}</dt>
-            <dd className="truncate font-medium text-[#1D1D1F]" title={value}>{value}</dd>
+            <dt className="text-[11px] uppercase tracking-wide text-ink-3">{label}</dt>
+            <dd className="truncate font-medium text-ink" title={value}>{value}</dd>
           </div>
         ))}
       </dl>
@@ -156,7 +156,7 @@ function Result({ result }: { result: DocumentAuditResponse }) {
           <table className="w-full min-w-[560px] border-collapse text-left text-[12.5px]">
             <caption className="sr-only">Line items read from the document</caption>
             <thead>
-              <tr className="border-b border-black/[0.08] text-[11px] uppercase tracking-wide text-[#86868B]">
+              <tr className="border-b border-black/[0.08] text-[11px] uppercase tracking-wide text-ink-3">
                 <th className="py-2 pr-2 font-medium">#</th>
                 <th className="py-2 pr-3 font-medium">Description</th>
                 <th className="py-2 pr-3 text-right font-medium">Qty</th>
@@ -171,17 +171,17 @@ function Result({ result }: { result: DocumentAuditResponse }) {
                 return (
                   <tr
                     key={index}
-                    className={`border-b border-black/[0.04] ${flagged ? "bg-[#FF9500]/[0.08]" : ""}`}
+                    className={`border-b border-black/[0.04] ${flagged ? "bg-st-open/[0.08]" : ""}`}
                   >
-                    <td className="py-2 pr-2 tabular-nums text-[#86868B]">{index + 1}</td>
-                    <td className="py-2 pr-3 text-[#1D1D1F]">
+                    <td className="py-2 pr-2 tabular-nums text-ink-3">{index + 1}</td>
+                    <td className="py-2 pr-3 text-ink">
                       {item.description}
                       {flagged ? (
-                        <span className="ml-1.5 text-[11px] font-semibold text-[#B25000]">qty × rate ≠ amount</span>
+                        <span className="ml-1.5 text-[11px] font-semibold text-st-open">qty × rate ≠ amount</span>
                       ) : null}
                     </td>
                     <td className="py-2 pr-3 text-right tabular-nums">{item.quantity?.toLocaleString("en-IN") ?? "—"}</td>
-                    <td className="py-2 pr-3 text-[#48484A]">{item.unit ?? "—"}</td>
+                    <td className="py-2 pr-3 text-ink-2">{item.unit ?? "—"}</td>
                     <td className="py-2 pr-3 text-right tabular-nums">{amount(item.unitRate)}</td>
                     <td className="py-2 text-right tabular-nums font-medium">{amount(item.amount)}</td>
                   </tr>
@@ -190,12 +190,12 @@ function Result({ result }: { result: DocumentAuditResponse }) {
             </tbody>
             <tfoot>
               <tr>
-                <td colSpan={5} className="pt-2.5 pr-3 text-right text-[12px] text-[#6E6E73]">Line items add up to</td>
+                <td colSpan={5} className="pt-2.5 pr-3 text-right text-[12px] text-ink-3">Line items add up to</td>
                 <td className="pt-2.5 text-right tabular-nums">{amount(reconciliation.lineItemsTotal)}</td>
               </tr>
               <tr>
-                <td colSpan={5} className="pt-1 pr-3 text-right text-[12px] font-semibold text-[#1D1D1F]">Total stated on document</td>
-                <td className={`pt-1 text-right tabular-nums font-semibold ${totalMismatch ? "text-[#C9241B]" : "text-[#1D1D1F]"}`}>
+                <td colSpan={5} className="pt-1 pr-3 text-right text-[12px] font-semibold text-ink">Total stated on document</td>
+                <td className={`pt-1 text-right tabular-nums font-semibold ${totalMismatch ? "text-gap" : "text-ink"}`}>
                   {amount(extraction.totalAmount)}
                 </td>
               </tr>
@@ -203,11 +203,11 @@ function Result({ result }: { result: DocumentAuditResponse }) {
           </table>
         </div>
       ) : (
-        <p className="text-[12.5px] text-[#6E6E73]">No line items could be read from this document.</p>
+        <p className="text-[12.5px] text-ink-3">No line items could be read from this document.</p>
       )}
 
       {reconciliation.ledger && reconciliation.project ? (
-        <p className="text-[12px] text-[#6E6E73]">
+        <p className="text-[12px] text-ink-3">
           Ledger for {reconciliation.project.code}: allocated {formatBdtCompact(reconciliation.ledger.allocatedBdt)} ·
           reported spent {formatBdtCompact(reconciliation.ledger.reportedBdt)} · verified{" "}
           {reconciliation.ledger.verifiedBdt === null ? "none" : formatBdtCompact(reconciliation.ledger.verifiedBdt)}
@@ -215,7 +215,7 @@ function Result({ result }: { result: DocumentAuditResponse }) {
       ) : null}
 
       {extraction.unreadable.length ? (
-        <p className="text-[12px] text-[#6E6E73]">
+        <p className="text-[12px] text-ink-3">
           Couldn’t read: {extraction.unreadable.join("; ")}
         </p>
       ) : null}
@@ -316,13 +316,13 @@ export default function DocumentAudit({ defaultProjectId }: { defaultProjectId: 
       />
 
       <div className="flex flex-wrap items-end gap-3">
-        <label className="flex min-w-[220px] flex-1 flex-col gap-1 text-[12px] text-[#6E6E73]">
+        <label className="flex min-w-[220px] flex-1 flex-col gap-1 text-[12px] text-ink-3">
           Reconcile against
           <select
             value={projectId}
             onChange={(event) => setProjectId(event.target.value)}
             disabled={busy}
-            className="rounded-[12px] border border-black/[0.1] bg-white px-3 py-2 text-[13px] text-[#1D1D1F]"
+            className="rounded-card border border-black/[0.1] bg-white px-3 py-2 text-[13px] text-ink"
           >
             {PROJECTS.map((project) => (
               <option key={project.id} value={project.id}>
@@ -335,14 +335,14 @@ export default function DocumentAudit({ defaultProjectId }: { defaultProjectId: 
           type="button"
           onClick={() => void runSample()}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[12.5px] font-semibold text-white transition-all hover:bg-[#0066D6] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12.5px] font-semibold text-white transition-all hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
         >
           <Sparkles className="h-3.5 w-3.5" /> Try a sample with discrepancies
         </button>
       </div>
-      <p className="-mt-2 text-[11.5px] text-[#86868B]">
+      <p className="-mt-2 text-[11.5px] text-ink-3">
         Used only when the document shows no project — a project printed on the document always wins.{" "}
-        <a href={SAMPLE_DOCUMENT_PATH} target="_blank" rel="noreferrer" className="text-[#007AFF] hover:underline">
+        <a href={SAMPLE_DOCUMENT_PATH} target="_blank" rel="noreferrer" className="text-ink hover:underline">
           View the fictional sample
         </a>
       </p>
@@ -354,29 +354,29 @@ export default function DocumentAudit({ defaultProjectId }: { defaultProjectId: 
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
-        className={`flex flex-col items-center justify-center gap-1.5 rounded-[16px] border border-dashed px-4 py-7 text-center transition-colors ${
+        className={`flex flex-col items-center justify-center gap-1.5 rounded-card border border-dashed px-4 py-7 text-center transition-colors ${
           busy ? "cursor-wait opacity-70" : "cursor-pointer"
         } ${
           dragging
-            ? "border-[#007AFF] bg-[#007AFF]/[0.06]"
-            : "border-black/[0.14] bg-[#F5F5F7]/70 hover:border-[#007AFF]/50"
+            ? "border-ink bg-ink/[0.06]"
+            : "border-black/[0.14] bg-paper-2/70 hover:border-ink/50"
         }`}
       >
         {status.kind === "working" ? (
           <>
-            <Loader2 className="h-5 w-5 animate-spin text-[#007AFF]" />
-            <span className="text-[13px] font-medium text-[#1D1D1F]">
+            <Loader2 className="h-5 w-5 animate-spin text-ink" />
+            <span className="text-[13px] font-medium text-ink">
               {status.step === "preparing" ? "Preparing image…" : "Reading the document and checking the ledger…"}
             </span>
-            <span className="text-[12px] text-[#6E6E73]">{status.fileName}</span>
+            <span className="text-[12px] text-ink-3">{status.fileName}</span>
           </>
         ) : (
           <>
-            <FileUp className="h-5 w-5 text-[#007AFF]" />
-            <span className="text-[13px] font-medium text-[#1D1D1F]">
+            <FileUp className="h-5 w-5 text-ink" />
+            <span className="text-[13px] font-medium text-ink">
               Drop a PDF or photo here, or click to choose
             </span>
-            <span className="text-[12px] text-[#6E6E73]">PDF up to 4 MB, or any photo of the page</span>
+            <span className="text-[12px] text-ink-3">PDF up to 4 MB, or any photo of the page</span>
           </>
         )}
         <input
@@ -393,13 +393,13 @@ export default function DocumentAudit({ defaultProjectId }: { defaultProjectId: 
       </label>
 
       {status.kind === "error" ? (
-        <p role="alert" className="rounded-[14px] bg-[#FF3B30]/[0.06] px-4 py-3 text-[13px] text-[#C9241B]">
+        <p role="alert" className="rounded-card bg-gap/[0.06] px-4 py-3 text-[13px] text-gap">
           {status.message}
         </p>
       ) : null}
       {status.kind === "done" ? <Result result={status.result} /> : null}
 
-      <p className="text-[11.5px] leading-relaxed text-[#86868B]">
+      <p className="text-[11.5px] leading-relaxed text-ink-3">
         Your document is sent to Gemini to be read and is not stored by CityTrace. Only a log entry
         (model, timing, token counts — no content) is kept. Photos are re-encoded first, removing
         GPS location and other hidden metadata.

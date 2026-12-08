@@ -37,8 +37,8 @@ export default function DepartmentAnalytics({
           <caption className="sr-only">
             Department accountability metrics computed from active and resolved civic issues
           </caption>
-          <thead className="sticky top-0 z-10 bg-[#F9FAFB]">
-            <tr className="border-b border-black/[0.06] text-[12px] font-medium text-[#6E6E73]">
+          <thead className="sticky top-0 z-10 bg-paper">
+            <tr className="border-b border-black/[0.06] text-[12px] font-medium text-ink-3">
               <th scope="col" className="px-5 py-3">Department</th>
               <th scope="col" className="px-3 py-3 text-right">Assigned</th>
               <th scope="col" className="px-3 py-3 text-right">Active</th>
@@ -53,54 +53,54 @@ export default function DepartmentAnalytics({
           </thead>
           <tbody className="divide-y divide-black/[0.05] bg-white">
             {rows.map((row) => (
-              <tr key={row.departmentId} className="transition-colors hover:bg-[#F9FAFB]">
+              <tr key={row.departmentId} className="transition-colors hover:bg-paper">
                 <th scope="row" className="px-5 py-3.5 font-normal">
                   <Link
                     href={`/civic-issues?dept=${row.departmentId}`}
                     className="group block"
                   >
-                    <span className="text-[11.5px] font-semibold text-[#0055CC] tabular-nums">
+                    <span className="text-[11.5px] font-semibold text-ink tabular-nums">
                       {row.code}
                     </span>
-                    <p className="text-[13px] font-semibold text-[#1D1D1F] group-hover:text-[#007AFF]">
+                    <p className="text-[13px] font-semibold text-ink group-hover:text-ink">
                       {row.shortName}
                     </p>
                   </Link>
                 </th>
-                <td className="px-3 py-3.5 text-right text-[12.5px] font-medium text-[#1D1D1F] tabular-nums">
+                <td className="px-3 py-3.5 text-right text-[12.5px] font-medium text-ink tabular-nums">
                   {row.totalAssigned}
                 </td>
-                <td className="px-3 py-3.5 text-right text-[12.5px] text-[#48484A] tabular-nums">
+                <td className="px-3 py-3.5 text-right text-[12.5px] text-ink-2 tabular-nums">
                   {row.activeIssues}
                 </td>
-                <td className="px-3 py-3.5 text-right text-[12.5px] font-semibold text-[#1A7F37] tabular-nums">
+                <td className="px-3 py-3.5 text-right text-[12.5px] font-semibold text-st-fixed tabular-nums">
                   {row.verifiedResolutions}
                 </td>
                 <td
                   className={`px-3 py-3.5 text-right text-[12.5px] font-semibold tabular-nums ${
                     row.overdueRepairRate !== null && row.overdueRepairRate > 25
-                      ? "text-[#C9241B]"
-                      : "text-[#48484A]"
+                      ? "text-gap"
+                      : "text-ink-2"
                   }`}
                 >
                   {formatOptionalPercent(row.overdueRepairRate)}
                 </td>
-                <td className="px-3 py-3.5 text-right text-[12.5px] text-[#48484A] tabular-nums">
+                <td className="px-3 py-3.5 text-right text-[12.5px] text-ink-2 tabular-nums">
                   {formatOptionalDays(row.avgRepairDurationDays)}
                 </td>
-                <td className="px-3 py-3.5 text-right text-[12.5px] text-[#48484A] tabular-nums">
+                <td className="px-3 py-3.5 text-right text-[12.5px] text-ink-2 tabular-nums">
                   {formatOptionalDays(row.avgVerificationDelayDays)}
                 </td>
-                <td className="px-3 py-3.5 text-right text-[12.5px] text-[#1D1D1F] tabular-nums">
+                <td className="px-3 py-3.5 text-right text-[12.5px] text-ink tabular-nums">
                   {formatOptionalPercent(row.onTimeCompletionRate)}
                 </td>
                 <td
                   className={`px-3 py-3.5 text-right text-[12.5px] font-semibold tabular-nums ${
                     row.firstPassVerificationRate === null
-                      ? "text-[#86868B]"
+                      ? "text-ink-3"
                       : row.firstPassVerificationRate >= 80
-                        ? "text-[#1A7F37]"
-                        : "text-[#B25000]"
+                        ? "text-st-fixed"
+                        : "text-st-open"
                   }`}
                 >
                   {formatOptionalPercent(row.firstPassVerificationRate)}
@@ -108,8 +108,8 @@ export default function DepartmentAnalytics({
                 <td
                   className={`px-5 py-3.5 text-right text-[12.5px] font-semibold tabular-nums ${
                     row.recurrenceRate !== null && row.recurrenceRate > 25
-                      ? "text-[#C9241B]"
-                      : "text-[#48484A]"
+                      ? "text-gap"
+                      : "text-ink-2"
                   }`}
                 >
                   {formatOptionalPercent(row.recurrenceRate)}

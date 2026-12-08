@@ -54,7 +54,7 @@ export default function RootLayout({
       <head>
         <meta name="color-scheme" content="light" />
       </head>
-      <body className="font-sans bg-[#F5F5F7] text-[#1D1D1F] antialiased selection:bg-[#007AFF]/15 selection:text-[#0055CC]">
+      <body className="font-sans bg-paper text-ink antialiased selection:bg-gap-soft selection:text-ink">
         {children}
       </body>
     </html>

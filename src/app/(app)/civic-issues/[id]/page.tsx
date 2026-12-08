@@ -98,7 +98,7 @@ export default async function IssueDetailPage({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           href="/civic-issues"
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-3 hover:text-ink"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Civic Issue Register
@@ -114,7 +114,7 @@ export default async function IssueDetailPage({
           <CopyLinkButton />
           <Link
             href={`/city-explorer?feature=issue:${issue.id}`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-[#007AFF] shadow-sm hover:bg-[#F9FAFB]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-ink hover:bg-paper"
           >
             <MapPin className="h-3.5 w-3.5" />
             Locate on 3D map
@@ -148,13 +148,13 @@ export default async function IssueDetailPage({
               description={`Filed ${formatDate(issue.reportedAt)} · last updated ${formatDate(issue.updatedAt)}`}
               actions={
                 issue.reportedBy ? (
-                  <div className="flex items-center gap-2 rounded-full border border-black/[0.07] bg-[#F5F5F7] py-1 pl-1 pr-2.5">
+                  <div className="flex items-center gap-2 rounded-full border border-black/[0.07] bg-paper-2 py-1 pl-1 pr-2.5">
                     <UserAvatar
                       initials={issue.reportedBy.initials}
                       color={issue.reportedBy.avatarColor}
                       size="xs"
                     />
-                    <span className="text-[12px] font-medium text-[#1D1D1F]">
+                    <span className="text-[12px] font-medium text-ink">
                       {issue.reportedBy.name}
                     </span>
                     <RolePill role={issue.reportedBy.role} />
@@ -165,30 +165,30 @@ export default async function IssueDetailPage({
             {issue.original ? (
               <div className="mt-3 flex flex-col gap-3">
                 <div lang="bn">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[#86868B]">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-3">
                     Original report · বাংলা
                     {issue.original.namesRemoved ? " · names removed" : ""}
                   </p>
-                  <p className="mt-1 text-[15px] leading-relaxed text-[#1D1D1F]">
+                  <p className="mt-1 text-[15px] leading-relaxed text-ink">
                     {issue.original.description}
                   </p>
                 </div>
-                <div className="rounded-[14px] bg-[#F5F5F7] p-3.5">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[#86868B]">
+                <div className="rounded-card bg-paper-2 p-3.5">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-3">
                     {issue.original.translatedBy
                       ? `English version · translated by ${issue.original.translatedBy}, names and contact details removed`
                       : "English version not available — translation was unavailable when this was filed"}
                   </p>
                   {issue.original.translatedBy ? (
                     <>
-                      <p className="mt-1 text-[13px] font-semibold text-[#1D1D1F]">{issue.title}</p>
-                      <p className="mt-0.5 text-[13.5px] leading-relaxed text-[#1D1D1F]">
+                      <p className="mt-1 text-[13px] font-semibold text-ink">{issue.title}</p>
+                      <p className="mt-0.5 text-[13.5px] leading-relaxed text-ink">
                         {issue.description}
                       </p>
                     </>
                   ) : null}
                   {issue.original.suggestedCategory || issue.original.suggestedSeverity ? (
-                    <p className="mt-2 text-[12px] text-[#6E6E73]">
+                    <p className="mt-2 text-[12px] text-ink-3">
                       AI suggestion for the reviewer (not applied):{" "}
                       {issue.original.suggestedCategory
                         ? `category ${CATEGORY_LABELS[issue.original.suggestedCategory]}${
@@ -207,7 +207,7 @@ export default async function IssueDetailPage({
                 </div>
               </div>
             ) : (
-              <p className="mt-3 text-[14px] leading-relaxed text-[#1D1D1F]">
+              <p className="mt-3 text-[14px] leading-relaxed text-ink">
                 {issue.description}
               </p>
             )}
@@ -248,9 +248,9 @@ export default async function IssueDetailPage({
             />
             {issue.officialResponse ? (
               <div className="mt-3.5 space-y-3">
-                <div className="rounded-[14px] border border-black/[0.06] bg-[#F9FAFB] p-3.5">
+                <div className="rounded-card border border-black/[0.06] bg-paper p-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
-                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#1D1D1F]">
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
                       <UserAvatar
                         initials={issue.officialResponse.respondedBy.initials}
                         color={issue.officialResponse.respondedBy.avatarColor}
@@ -259,11 +259,11 @@ export default async function IssueDetailPage({
                       {issue.officialResponse.respondedBy.name}
                       <RolePill role={issue.officialResponse.respondedBy.role} />
                     </span>
-                    <span className="text-[#6E6E73] tabular-nums">
+                    <span className="text-ink-3 tabular-nums">
                       {formatDate(issue.officialResponse.respondedAt)}
                     </span>
                   </div>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-[#1D1D1F]">
+                  <p className="mt-2 text-[13.5px] leading-relaxed text-ink">
                     {issue.officialResponse.message}
                   </p>
                 </div>
@@ -282,7 +282,7 @@ export default async function IssueDetailPage({
                     value={
                       issue.estimatedRepairDate ? (
                         <span className="inline-flex items-center gap-1">
-                          <CalendarClock className="h-3.5 w-3.5 text-[#007AFF]" />
+                          <CalendarClock className="h-3.5 w-3.5 text-ink" />
                           {formatDate(issue.estimatedRepairDate)}
                         </span>
                       ) : (
@@ -294,9 +294,9 @@ export default async function IssueDetailPage({
                 </dl>
               </div>
             ) : (
-              <p className="mt-3 rounded-[14px] bg-[#F5F5F7] px-3.5 py-3 text-[13px] text-[#6E6E73]">
+              <p className="mt-3 rounded-card bg-paper-2 px-3.5 py-3 text-[13px] text-ink-3">
                 Awaiting formal official response and estimated repair deadline from{" "}
-                <span className="font-medium text-[#1D1D1F]">{dept.shortName}</span>.
+                <span className="font-medium text-ink">{dept.shortName}</span>.
               </p>
             )}
           </Panel>
@@ -313,10 +313,10 @@ export default async function IssueDetailPage({
                 {issue.repairAttempts.map((attempt) => (
                   <li
                     key={attempt.id}
-                    className="rounded-[14px] border border-black/[0.06] bg-[#F9FAFB] p-3.5"
+                    className="rounded-card border border-black/[0.06] bg-paper p-3.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[12.5px] font-semibold text-[#1D1D1F] tabular-nums">
+                      <span className="text-[12.5px] font-semibold text-ink tabular-nums">
                         Attempt #{attempt.attemptNumber} · Completed{" "}
                         {formatDate(attempt.completionDate)}
                         {attempt.workOrderRef ? ` · ${attempt.workOrderRef}` : ""}
@@ -337,12 +337,12 @@ export default async function IssueDetailPage({
                         <Badge tone="warn">Pending Independent Inspection</Badge>
                       )}
                     </div>
-                    <p className="mt-1.5 text-[13px] text-[#48484A]">
+                    <p className="mt-1.5 text-[13px] text-ink-2">
                       {attempt.resolutionNotes}
                     </p>
                     {attempt.verification ? (
-                      <p className="mt-2 rounded-[10px] border border-black/[0.05] bg-white px-2.5 py-2 text-[12px] text-[#48484A]">
-                        <span className="font-semibold text-[#1D1D1F]">
+                      <p className="mt-2 rounded-card border border-black/[0.05] bg-white px-2.5 py-2 text-[12px] text-ink-2">
+                        <span className="font-semibold text-ink">
                           {attempt.verification.verifiedBy.name}
                         </span>{" "}
                         ({formatDate(attempt.verification.verifiedAt)}): “
@@ -384,7 +384,7 @@ export default async function IssueDetailPage({
               icon={<ShieldAlert className="h-4 w-4" />}
             />
             {others.length === 0 ? (
-              <p className="mt-3 rounded-[14px] bg-[#F5F5F7] p-3.5 text-[13px] text-[#6E6E73]">
+              <p className="mt-3 rounded-card bg-paper-2 p-3.5 text-[13px] text-ink-3">
                 This is the only report on file for this location. If the problem returns after
                 resolution, future reports link here automatically.
               </p>
@@ -394,20 +394,20 @@ export default async function IssueDetailPage({
                   <li key={other.id}>
                     <Link
                       href={`/civic-issues/${other.id}`}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-black/[0.06] bg-[#F9FAFB] px-3.5 py-3 transition-colors hover:bg-[#F0F2F5]"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-black/[0.06] bg-paper px-3.5 py-3 transition-colors hover:bg-paper-2"
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
                         <span
                           className={`h-2 w-2 shrink-0 rounded-full ${TONES[issueStatusTone(other.status)].dot}`}
                         />
-                        <span className="text-[12px] font-semibold text-[#0055CC] tabular-nums">
+                        <span className="text-[12px] font-semibold text-ink tabular-nums">
                           {other.code}
                         </span>
-                        <span className="truncate text-[13px] font-medium text-[#1D1D1F]">
+                        <span className="truncate text-[13px] font-medium text-ink">
                           {other.title}
                         </span>
                       </span>
-                      <span className="flex items-center gap-2 text-[12px] text-[#6E6E73] tabular-nums">
+                      <span className="flex items-center gap-2 text-[12px] text-ink-3 tabular-nums">
                         {formatDate(other.reportedAt)}
                         <Badge tone={issueStatusTone(other.status)}>
                           {ISSUE_STATUS_LABELS[other.status]}
@@ -480,15 +480,15 @@ export default async function IssueDetailPage({
               />
               <Link
                 href={`/public-projects/${project.id}`}
-                className="mt-3 block rounded-[14px] bg-[#F5F5F7] p-3.5 transition-colors hover:bg-[#EBEEF3]"
+                className="mt-3 block rounded-card bg-paper-2 p-3.5 transition-colors hover:bg-paper-2"
               >
-                <p className="text-[12px] font-semibold text-[#0055CC] tabular-nums">
+                <p className="text-[12px] font-semibold text-ink tabular-nums">
                   {project.code}
                 </p>
-                <p className="mt-0.5 text-[13.5px] font-semibold text-[#1D1D1F]">
+                <p className="mt-0.5 text-[13.5px] font-semibold text-ink">
                   {project.name}
                 </p>
-                <p className="mt-1.5 flex items-center gap-1 text-[12px] font-medium text-[#007AFF]">
+                <p className="mt-1.5 flex items-center gap-1 text-[12px] font-medium text-ink">
                   View project ledger <ArrowUpRight className="h-3.5 w-3.5" />
                 </p>
               </Link>

@@ -39,9 +39,9 @@ function ProjectCompareCard({
   const totalReports = linkedIssues.reduce((sum, issue) => sum + issue.reportCount, 0);
 
   return (
-    <div className="flex flex-col gap-3.5 rounded-[16px] border border-black/[0.06] bg-[#F9FAFB] p-4">
+    <div className="flex flex-col gap-3.5 rounded-card border border-black/[0.06] bg-paper p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[11.5px] font-semibold text-[#6E6E73]">{sideLabel}</span>
+        <span className="text-[11.5px] font-semibold text-ink-3">{sideLabel}</span>
         <div className="flex items-center gap-1.5">
           <Badge tone={projectStatusTone(project.status)} dot>
             {PROJECT_STATUS_LABELS[project.status]}
@@ -51,21 +51,21 @@ function ProjectCompareCard({
       </div>
 
       <div>
-        <p className="text-[12px] font-semibold text-[#0055CC] tabular-nums">
+        <p className="text-[12px] font-semibold text-ink tabular-nums">
           {project.code} · {CATEGORY_LABELS[project.category]}
         </p>
-        <h3 className="mt-0.5 text-[15px] font-semibold leading-snug text-[#1D1D1F]">
+        <h3 className="mt-0.5 text-[15px] font-semibold leading-snug text-ink">
           {project.name}
         </h3>
-        <p className="mt-0.5 text-[12px] text-[#6E6E73]">
+        <p className="mt-0.5 text-[12px] text-ink-3">
           {project.authority} · {sector?.code ?? project.sectorId}
         </p>
       </div>
 
-      <div className="space-y-1.5 rounded-[12px] border border-black/[0.05] bg-white p-3">
+      <div className="space-y-1.5 rounded-card border border-black/[0.05] bg-white p-3">
         <div className="flex items-baseline justify-between gap-2 text-[12px] tabular-nums">
-          <span className="text-[#6E6E73]">Spend vs. Allocation</span>
-          <span className="font-semibold text-[#1D1D1F]">
+          <span className="text-ink-3">Spend vs. Allocation</span>
+          <span className="font-semibold text-ink">
             {formatBdtCompact(budget.reported)} / {formatBdtCompact(budget.allocated)}
           </span>
         </div>
@@ -75,14 +75,14 @@ function ProjectCompareCard({
           verified={budget.verified}
         />
         <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] tabular-nums">
-          <span className="text-[#6E6E73]">
+          <span className="text-ink-3">
             Reported {formatPercent(budget.reportedPercent)}
           </span>
           <span
             className={
               budget.verified === undefined
-                ? "font-medium text-[#B25000]"
-                : "font-medium text-[#1A7F37]"
+                ? "font-medium text-st-open"
+                : "font-medium text-st-fixed"
             }
           >
             {budget.verified === undefined
@@ -92,10 +92,10 @@ function ProjectCompareCard({
         </div>
       </div>
 
-      <div className="space-y-1.5 rounded-[12px] border border-black/[0.05] bg-white p-3">
+      <div className="space-y-1.5 rounded-card border border-black/[0.05] bg-white p-3">
         <div className="flex items-baseline justify-between gap-2 text-[12px] tabular-nums">
-          <span className="text-[#6E6E73]">Verified physical progress</span>
-          <span className="font-semibold text-[#1D1D1F]">{project.verifiedProgressPercent}%</span>
+          <span className="text-ink-3">Verified physical progress</span>
+          <span className="font-semibold text-ink">{project.verifiedProgressPercent}%</span>
         </div>
         <ProgressBar
           value={project.verifiedProgressPercent}
@@ -105,21 +105,21 @@ function ProjectCompareCard({
       </div>
 
       <dl className="grid grid-cols-3 gap-2 text-center">
-        <div className="rounded-[12px] border border-black/[0.05] bg-white px-2.5 py-2">
-          <dt className="text-[11px] text-[#6E6E73]">Milestones</dt>
-          <dd className="mt-0.5 text-[14px] font-semibold text-[#1D1D1F] tabular-nums">
+        <div className="rounded-card border border-black/[0.05] bg-white px-2.5 py-2">
+          <dt className="text-[11px] text-ink-3">Milestones</dt>
+          <dd className="mt-0.5 text-[14px] font-semibold text-ink tabular-nums">
             {milestones.met}/{milestones.total}
           </dd>
         </div>
-        <div className="rounded-[12px] border border-black/[0.05] bg-white px-2.5 py-2">
-          <dt className="text-[11px] text-[#6E6E73]">Open issues</dt>
-          <dd className="mt-0.5 text-[14px] font-semibold text-[#C9241B] tabular-nums">
+        <div className="rounded-card border border-black/[0.05] bg-white px-2.5 py-2">
+          <dt className="text-[11px] text-ink-3">Open issues</dt>
+          <dd className="mt-0.5 text-[14px] font-semibold text-gap tabular-nums">
             {openCount}/{linkedIssues.length}
           </dd>
         </div>
-        <div className="rounded-[12px] border border-black/[0.05] bg-white px-2.5 py-2">
-          <dt className="text-[11px] text-[#6E6E73]">Citizen reports</dt>
-          <dd className="mt-0.5 text-[14px] font-semibold text-[#1D1D1F] tabular-nums">
+        <div className="rounded-card border border-black/[0.05] bg-white px-2.5 py-2">
+          <dt className="text-[11px] text-ink-3">Citizen reports</dt>
+          <dd className="mt-0.5 text-[14px] font-semibold text-ink tabular-nums">
             {totalReports}
           </dd>
         </div>
@@ -128,13 +128,13 @@ function ProjectCompareCard({
       <div className="flex flex-wrap items-center gap-2 pt-1">
         <Link
           href={`/public-projects/${project.id}`}
-          className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-white px-3 py-1.5 text-[12px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
+          className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-white px-3 py-1.5 text-[12px] font-medium text-ink hover:bg-paper-2"
         >
           Ledger <ArrowRight className="h-3 w-3" />
         </Link>
         <Link
           href={`/ai-investigation?project=${project.id}`}
-          className="inline-flex items-center gap-1 rounded-full bg-[#007AFF]/[0.1] px-3 py-1.5 text-[12px] font-semibold text-[#0055CC] hover:bg-[#007AFF]/[0.16]"
+          className="inline-flex items-center gap-1 rounded-full bg-ink/[0.1] px-3 py-1.5 text-[12px] font-semibold text-ink hover:bg-ink/[0.16]"
         >
           <Sparkles className="h-3 w-3" /> Audit in workbench
         </Link>
@@ -193,14 +193,14 @@ function ComparativeReasoning({ left, right }: { left: Project; right: Project }
   return (
     <section
       aria-label="AI comparative reasoning"
-      className="flex flex-col gap-3 rounded-[16px] border border-[#5856D6]/20 bg-[#5856D6]/[0.04] p-4"
+      className="flex flex-col gap-3 rounded-card border border-st-progress/20 bg-st-progress/[0.04] p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="flex items-center gap-1.5 text-[14px] font-semibold text-[#1D1D1F]">
-            <Sparkles className="h-4 w-4 text-[#5856D6]" /> AI Comparative Reasoning
+          <h3 className="flex items-center gap-1.5 text-[14px] font-semibold text-ink">
+            <Sparkles className="h-4 w-4 text-st-progress" /> AI Comparative Reasoning
           </h3>
-          <p className="mt-0.5 text-[12px] text-[#6E6E73]">
+          <p className="mt-0.5 text-[12px] text-ink-3">
             Why did one case perform better? Three reasons, grounded in both records.
           </p>
         </div>
@@ -208,7 +208,7 @@ function ComparativeReasoning({ left, right }: { left: Project; right: Project }
           type="button"
           onClick={() => void explain()}
           disabled={same || current?.status === "loading"}
-          className="print-hidden inline-flex items-center gap-1.5 rounded-full bg-[#5856D6] px-4 py-1.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#4A48C4] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+          className="print-hidden inline-flex items-center gap-1.5 rounded-full bg-st-progress px-4 py-1.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-st-progress disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
         >
           {current?.status === "loading" ? (
             <>
@@ -223,29 +223,29 @@ function ComparativeReasoning({ left, right }: { left: Project; right: Project }
       </div>
 
       {same ? (
-        <p className="text-[12px] text-[#6E6E73]">Choose two different cases to compare.</p>
+        <p className="text-[12px] text-ink-3">Choose two different cases to compare.</p>
       ) : null}
 
       {current?.status === "error" ? (
-        <p className="text-[12.5px] text-[#C9241B]">{current.message}</p>
+        <p className="text-[12.5px] text-gap">{current.message}</p>
       ) : null}
 
       {result ? (
         <>
-          <p className="flex flex-wrap items-center gap-2 rounded-[12px] border border-black/[0.05] bg-white px-3 py-2 text-[12.5px] text-[#1D1D1F]">
-            <Scale className="h-3.5 w-3.5 shrink-0 text-[#5856D6]" />
+          <p className="flex flex-wrap items-center gap-2 rounded-card border border-black/[0.05] bg-white px-3 py-2 text-[12.5px] text-ink">
+            <Scale className="h-3.5 w-3.5 shrink-0 text-st-progress" />
             <span className="font-semibold">
               {result.verdict.stronger === "tie"
                 ? "No clear winner"
                 : `${sideName(result.verdict.stronger)} performed better`}
             </span>
-            <span className="text-[#6E6E73]">— decided by fixed rules: {result.verdict.basis}.</span>
+            <span className="text-ink-3">— decided by fixed rules: {result.verdict.basis}.</span>
           </p>
 
           <ul className="flex flex-col gap-2">
             {result.bullets.map((bullet, index) => (
-              <li key={index} className="flex gap-2.5 text-[13px] leading-relaxed text-[#1D1D1F]">
-                <span className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#5856D6]/[0.12] text-[11px] font-semibold text-[#4240A8] tabular-nums">
+              <li key={index} className="flex gap-2.5 text-[13px] leading-relaxed text-ink">
+                <span className="mt-[3px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-st-progress/[0.12] text-[11px] font-semibold text-st-progress tabular-nums">
                   {index + 1}
                 </span>
                 <span>
@@ -255,7 +255,7 @@ function ComparativeReasoning({ left, right }: { left: Project; right: Project }
                       {bullet.recordRefs.map((ref) => (
                         <span
                           key={ref}
-                          className="rounded-md bg-black/[0.05] px-1.5 py-px font-mono text-[10.5px] text-[#48484A]"
+                          className="rounded-md bg-black/[0.05] px-1.5 py-px font-mono text-[10.5px] text-ink-2"
                         >
                           {ref}
                         </span>
@@ -267,7 +267,7 @@ function ComparativeReasoning({ left, right }: { left: Project; right: Project }
             ))}
           </ul>
 
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-black/[0.06] pt-2.5 text-[11.5px] text-[#6E6E73]">
+          <div className="flex flex-wrap items-center gap-1.5 border-t border-black/[0.06] pt-2.5 text-[11.5px] text-ink-3">
             {result.source === "gemini" ? (
               <Badge tone="info">Written by {result.model}</Badge>
             ) : (
@@ -314,12 +314,12 @@ export default function ProjectComparison({ issues }: { issues: Issue[] }) {
         />
 
         <div className="print-hidden flex flex-wrap items-center gap-2 text-[12px]">
-          <label className="flex items-center gap-1.5 text-[#6E6E73]">
+          <label className="flex items-center gap-1.5 text-ink-3">
             Case A:
             <select
               value={left.id}
               onChange={(event) => setLeftId(event.target.value)}
-              className="max-w-[200px] truncate rounded-full border border-black/[0.08] bg-[#F5F5F7] px-3 py-1.5 text-[12px] font-medium text-[#1D1D1F] focus:border-[#007AFF] focus:bg-white focus:outline-none cursor-pointer"
+              className="max-w-[200px] truncate rounded-full border border-black/[0.08] bg-paper-2 px-3 py-1.5 text-[12px] font-medium text-ink focus:border-ink focus:bg-white focus:outline-none cursor-pointer"
             >
               {PROJECTS.map((project) => (
                 <option key={project.id} value={project.id}>
@@ -328,12 +328,12 @@ export default function ProjectComparison({ issues }: { issues: Issue[] }) {
               ))}
             </select>
           </label>
-          <label className="flex items-center gap-1.5 text-[#6E6E73]">
+          <label className="flex items-center gap-1.5 text-ink-3">
             Case B:
             <select
               value={right.id}
               onChange={(event) => setRightId(event.target.value)}
-              className="max-w-[200px] truncate rounded-full border border-black/[0.08] bg-[#F5F5F7] px-3 py-1.5 text-[12px] font-medium text-[#1D1D1F] focus:border-[#007AFF] focus:bg-white focus:outline-none cursor-pointer"
+              className="max-w-[200px] truncate rounded-full border border-black/[0.08] bg-paper-2 px-3 py-1.5 text-[12px] font-medium text-ink focus:border-ink focus:bg-white focus:outline-none cursor-pointer"
             >
               {PROJECTS.map((project) => (
                 <option key={project.id} value={project.id}>

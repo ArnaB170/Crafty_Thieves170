@@ -39,11 +39,11 @@ interface ActionQueueTile {
 }
 
 const TILE_ACCENT = {
-  danger: "border-[#FF3B30]/20 bg-[#FF3B30]/[0.06] text-[#C9241B]",
-  warn: "border-[#FF9500]/25 bg-[#FF9500]/[0.07] text-[#B25000]",
-  info: "border-[#007AFF]/20 bg-[#007AFF]/[0.06] text-[#0055CC]",
-  ok: "border-[#34C759]/20 bg-[#34C759]/[0.07] text-[#1A7F37]",
-  purple: "border-[#AF52DE]/20 bg-[#AF52DE]/[0.07] text-[#7C3AED]",
+  danger: "border-gap/20 bg-gap/[0.06] text-gap",
+  warn: "border-st-open/25 bg-st-open/[0.07] text-st-open",
+  info: "border-ink/20 bg-ink/[0.06] text-ink",
+  ok: "border-st-fixed/20 bg-st-fixed/[0.07] text-st-fixed",
+  purple: "border-st-progress/20 bg-st-progress/[0.07] text-st-progress",
 } as const;
 
 export default function RoleActionCentre({
@@ -64,13 +64,13 @@ export default function RoleActionCentre({
       <Panel glow className="p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="text-[12px] font-semibold text-[#007AFF]">
+            <p className="text-[12px] font-semibold text-ink">
               Role-Based Civic Accountability Loop
             </p>
-            <h2 className="mt-0.5 text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+            <h2 className="mt-0.5 text-[18px] font-semibold tracking-[-0.02em] text-ink">
               Inspect CityTrace as a Citizen, Civic Verifier, or Municipal Official
             </h2>
-            <p className="mt-1 text-[13px] leading-relaxed text-[#6E6E73]">
+            <p className="mt-1 text-[13px] leading-relaxed text-ink-3">
               Sign in or choose a demo role below to unlock your role-specific Action
               Centre, personalized watchlist notifications, evidence verification, and
               departmental SLA workflows.
@@ -79,7 +79,7 @@ export default function RoleActionCentre({
           <div className="flex flex-wrap gap-2">
             <Link
               href="/login"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-xs hover:bg-[#0066D6]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white hover:bg-ink-2"
             >
               Sign in / Demo Switcher <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -333,14 +333,14 @@ export default function RoleActionCentre({
             <RolePill role={user.role} />
             <Link
               href={roleHome(user.role)}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-[#007AFF] px-4 text-[13.5px] font-semibold text-white shadow-xs hover:bg-[#0066D6]"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-ink px-4 text-[13.5px] font-semibold text-white hover:bg-ink-2"
             >
               {ROLE_COPY[user.role].homeLabel}
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
             <Link
               href="/profile"
-              className="text-[12.5px] font-semibold text-[#007AFF] hover:underline"
+              className="text-[12.5px] font-semibold text-ink hover:underline"
             >
               Profile &amp; Watchlist
             </Link>
@@ -356,20 +356,20 @@ export default function RoleActionCentre({
             <Link
               key={tile.label}
               href={tile.href}
-              className="group flex flex-col justify-between rounded-[14px] border border-black/[0.06] bg-[#F9FAFB] p-3 transition-all hover:-translate-y-[1px] hover:border-[#007AFF]/25 hover:bg-white hover:shadow-xs"
+              className="group flex flex-col justify-between rounded-card border border-black/[0.06] bg-paper p-3 transition-all hover:-translate-y-[1px] hover:border-ink/25 hover:bg-white"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className={`inline-flex h-6 w-6 items-center justify-center rounded-lg border ${cls}`}>
+                <span className={`inline-flex h-6 w-6 items-center justify-center rounded-ctl border ${cls}`}>
                   <Icon className="h-3.5 w-3.5" />
                 </span>
-                <span className="text-[20px] font-semibold tracking-tight text-[#1D1D1F] tabular-nums">
+                <span className="text-[20px] font-semibold tracking-tight text-ink tabular-nums">
                   {tile.count}
                 </span>
               </div>
-              <p className="mt-2 text-[12px] font-semibold leading-tight text-[#1D1D1F] group-hover:text-[#007AFF]">
+              <p className="mt-2 text-[12px] font-semibold leading-tight text-ink group-hover:text-ink">
                 {tile.label}
               </p>
-              <p className="mt-0.5 text-[11px] text-[#6E6E73]">{tile.sub}</p>
+              <p className="mt-0.5 text-[11px] text-ink-3">{tile.sub}</p>
             </Link>
           );
         })}
@@ -383,23 +383,23 @@ export default function RoleActionCentre({
               <Link
                 key={issue.id}
                 href={`/civic-issues/${issue.id}`}
-                className="flex items-center justify-between gap-2 rounded-[12px] border border-black/[0.06] bg-white px-3 py-2.5 transition-colors hover:bg-[#F5F5F7]"
+                className="flex items-center justify-between gap-2 rounded-card border border-black/[0.06] bg-white px-3 py-2.5 transition-colors hover:bg-paper-2"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11.5px] font-semibold text-[#0055CC] tabular-nums">
+                    <span className="text-[11.5px] font-semibold text-ink tabular-nums">
                       {issue.code}
                     </span>
                     <Badge tone={issueStatusTone(issue.status)}>
                       {ISSUE_STATUS_LABELS[issue.status]}
                     </Badge>
                   </div>
-                  <p className="mt-0.5 truncate text-[12.5px] font-medium text-[#1D1D1F]">
+                  <p className="mt-0.5 truncate text-[12.5px] font-medium text-ink">
                     {issue.title}
                   </p>
-                  <p className="text-[11px] text-[#6E6E73]">{sla.label}</p>
+                  <p className="text-[11px] text-ink-3">{sla.label}</p>
                 </div>
-                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#86868B]" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-3" />
               </Link>
             );
           })}

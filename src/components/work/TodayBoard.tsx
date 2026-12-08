@@ -33,12 +33,12 @@ const KIND_ICON: Record<WorkTaskKind, typeof Clock> = {
 };
 
 const ICON_WELL: Record<Tone, string> = {
-  danger: "bg-[#FF3B30]/[0.09] text-[#C9241B] ring-[#FF3B30]/15",
-  warn: "bg-[#FF9500]/[0.10] text-[#B26200] ring-[#FF9500]/15",
-  ok: "bg-[#34C759]/[0.10] text-[#1F8A3E] ring-[#34C759]/15",
-  info: "bg-[#007AFF]/[0.09] text-[#0055CC] ring-[#007AFF]/15",
-  purple: "bg-[#AF52DE]/[0.10] text-[#8944AB] ring-[#AF52DE]/15",
-  neutral: "bg-[#F0F2F5] text-[#48484A] ring-black/[0.05]",
+  danger: "bg-gap/[0.09] text-gap ring-gap/15",
+  warn: "bg-st-open/[0.10] text-st-open ring-st-open/15",
+  ok: "bg-st-fixed/[0.10] text-st-fixed ring-st-fixed/15",
+  info: "bg-ink/[0.09] text-ink ring-ink/15",
+  purple: "bg-st-progress/[0.10] text-st-progress ring-st-progress/15",
+  neutral: "bg-paper-2 text-ink-2 ring-black/[0.05]",
 };
 
 interface SummaryState {
@@ -86,11 +86,11 @@ function DaySummary({ headline, hasTasks }: { headline: string; hasTasks: boolea
     <Panel glow className="p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0055CC]">
+          <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             Your day in plain words
           </p>
-          <p className="mt-2 text-[19px] font-semibold leading-snug tracking-[-0.02em] text-[#1D1D1F] sm:text-[21px]">
+          <p className="mt-2 text-[19px] font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-[21px]">
             {headline}
           </p>
         </div>
@@ -119,7 +119,7 @@ function DaySummary({ headline, hasTasks }: { headline: string; hasTasks: boolea
           type="button"
           onClick={() => void explain(language)}
           disabled={busy}
-          className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#007AFF] px-5 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.5)] transition-colors hover:bg-[#0066D6] disabled:opacity-60 cursor-pointer"
+          className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-semibold text-white transition-colors hover:bg-ink-2 disabled:opacity-60 cursor-pointer"
         >
           {busy ? (
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -131,19 +131,19 @@ function DaySummary({ headline, hasTasks }: { headline: string; hasTasks: boolea
       ) : null}
 
       {busy && state ? (
-        <p className="mt-4 flex items-center gap-2 text-[13px] text-[#6E6E73]" aria-live="polite">
+        <p className="mt-4 flex items-center gap-2 text-[13px] text-ink-3" aria-live="polite">
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
           Writing…
         </p>
       ) : null}
 
       {state && !busy ? (
-        <div className="mt-4 rounded-[16px] bg-[#F5F5F7] p-4" aria-live="polite">
+        <div className="mt-4 rounded-card bg-paper-2 p-4" aria-live="polite">
           {state.notice ? (
-            <p className="mb-2 text-[12.5px] text-[#7A4300]">{state.notice}</p>
+            <p className="mb-2 text-[12.5px] text-st-open">{state.notice}</p>
           ) : null}
-          <p className="text-[15px] leading-relaxed text-[#1D1D1F]">{state.summary}</p>
-          <p className="mt-3 text-[12px] leading-relaxed text-[#6E6E73]">
+          <p className="text-[15px] leading-relaxed text-ink">{state.summary}</p>
+          <p className="mt-3 text-[12px] leading-relaxed text-ink-3">
             {state.source === "gemini"
               ? `Written by AI (${state.model}). `
               : "Written by fixed rules, because the AI was not available. "}
@@ -155,7 +155,7 @@ function DaySummary({ headline, hasTasks }: { headline: string; hasTasks: boolea
       {error ? (
         <p
           role="alert"
-          className="mt-3 flex items-start gap-2 rounded-[14px] border border-[#FF3B30]/20 bg-[#FF3B30]/[0.08] px-3.5 py-2.5 text-[13px] text-[#C9241B]"
+          className="mt-3 flex items-start gap-2 rounded-card border border-gap/20 bg-gap/[0.08] px-3.5 py-2.5 text-[13px] text-gap"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           {error}
@@ -171,8 +171,8 @@ function TaskCard({ task, first }: { task: WorkTask; first: boolean }) {
 
   return (
     <li
-      className={`ct-surface rounded-[20px] p-4 sm:p-5 ${
-        first ? "ring-2 ring-[#007AFF]/25" : ""
+      className={`ct-surface rounded-card p-4 sm:p-5 ${
+        first ? "ring-2 ring-ink/25" : ""
       }`}
     >
       <div className="flex items-start gap-3.5">
@@ -187,14 +187,14 @@ function TaskCard({ task, first }: { task: WorkTask; first: boolean }) {
               {task.badge}
             </Badge>
             {first ? (
-              <span className="text-[11.5px] font-semibold text-[#0055CC]">Start here</span>
+              <span className="text-[11.5px] font-semibold text-ink">Start here</span>
             ) : null}
           </div>
-          <h3 className="mt-1.5 text-[16px] font-semibold leading-snug tracking-[-0.015em] text-[#1D1D1F]">
+          <h3 className="mt-1.5 text-[16px] font-semibold leading-snug tracking-[-0.015em] text-ink">
             {task.title}
           </h3>
-          <p className="mt-1.5 text-[14px] leading-relaxed text-[#48484A]">{task.why}</p>
-          <p className="mt-2 text-[14px] leading-relaxed text-[#1D1D1F]">
+          <p className="mt-1.5 text-[14px] leading-relaxed text-ink-2">{task.why}</p>
+          <p className="mt-2 text-[14px] leading-relaxed text-ink">
             <span className={`font-semibold ${TONES[task.tone].label}`}>Next: </span>
             {task.nextStep}
           </p>
@@ -202,7 +202,7 @@ function TaskCard({ task, first }: { task: WorkTask; first: boolean }) {
           <div className="mt-3.5 flex flex-wrap gap-2">
             <Link
               href={task.href}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#007AFF] px-5 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.5)] transition-colors hover:bg-[#0066D6]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-semibold text-white transition-colors hover:bg-ink-2"
             >
               {task.cta}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -212,7 +212,7 @@ function TaskCard({ task, first }: { task: WorkTask; first: boolean }) {
                 type="button"
                 onClick={() => setDrafting((open) => !open)}
                 aria-expanded={drafting}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 text-[14px] font-medium text-[#1D1D1F] transition-colors hover:bg-[#F5F5F7] cursor-pointer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 text-[14px] font-medium text-ink transition-colors hover:bg-paper-2 cursor-pointer"
               >
                 <PenLine className="h-4 w-4" aria-hidden="true" />
                 {drafting ? "Close the draft" : "Draft a reply"}
@@ -245,9 +245,9 @@ export default function TodayBoard({
 
       {tasks.length === 0 ? (
         <Panel className="flex flex-col items-center gap-2 px-6 py-10 text-center">
-          <PartyPopper className="h-8 w-8 text-[#34C759]" aria-hidden="true" />
-          <p className="text-[16px] font-semibold text-[#1D1D1F]">Nothing is waiting for you.</p>
-          <p className="max-w-sm text-[14px] leading-relaxed text-[#6E6E73]">
+          <PartyPopper className="h-8 w-8 text-st-fixed" aria-hidden="true" />
+          <p className="text-[16px] font-semibold text-ink">Nothing is waiting for you.</p>
+          <p className="max-w-sm text-[14px] leading-relaxed text-ink-3">
             Every reply is sent and no repair is late. New reports will appear here as soon as
             they come in.
           </p>
@@ -256,9 +256,9 @@ export default function TodayBoard({
 
       {now.length > 0 ? (
         <section aria-labelledby="work-now">
-          <h2 id="work-now" className="mb-3 text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+          <h2 id="work-now" className="mb-3 text-[18px] font-semibold tracking-[-0.02em] text-ink">
             Do these first
-            <span className="ml-2 text-[14px] font-medium text-[#6E6E73]">{now.length}</span>
+            <span className="ml-2 text-[14px] font-medium text-ink-3">{now.length}</span>
           </h2>
           <ul className="flex flex-col gap-3">
             {now.map((task, index) => (
@@ -270,9 +270,9 @@ export default function TodayBoard({
 
       {soon.length > 0 ? (
         <section aria-labelledby="work-soon">
-          <h2 id="work-soon" className="mb-3 text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+          <h2 id="work-soon" className="mb-3 text-[18px] font-semibold tracking-[-0.02em] text-ink">
             Then these
-            <span className="ml-2 text-[14px] font-medium text-[#6E6E73]">{soon.length}</span>
+            <span className="ml-2 text-[14px] font-medium text-ink-3">{soon.length}</span>
           </h2>
           <ul className="flex flex-col gap-3">
             {soon.map((task, index) => (

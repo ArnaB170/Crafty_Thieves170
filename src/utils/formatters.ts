@@ -82,60 +82,65 @@ export interface ToneStyle {
   ring: string;
 }
 
+/**
+ * The design system's status colours (see src/lib/status.ts): red for
+ * problems and lateness, ochre for waiting, blue for being fixed, green for
+ * fixed. "purple" is kept as a name for older callers and draws as blue.
+ */
 export const TONES: Record<Tone, ToneStyle> = {
   danger: {
-    hex: "#FF3B30",
-    label: "text-[#C9241B]",
-    text: "text-[#C9241B]",
-    badge: "border-[#FF3B30]/20 bg-[#FF3B30]/[0.09] text-[#C9241B]",
-    dot: "bg-[#FF3B30]",
-    bar: "bg-[#FF3B30]",
-    ring: "border-[#FF3B30]/35 bg-white/95 text-[#1D1D1F] shadow-[0_6px_18px_-4px_rgba(255,59,48,0.28)]",
+    hex: "#A3141C",
+    label: "text-gap",
+    text: "text-gap",
+    badge: "border-transparent bg-transparent text-gap",
+    dot: "bg-gap",
+    bar: "bg-gap",
+    ring: "border-gap bg-paper text-ink",
   },
   warn: {
-    hex: "#FF9500",
-    label: "text-[#B25000]",
-    text: "text-[#B25000]",
-    badge: "border-[#FF9500]/25 bg-[#FF9500]/[0.11] text-[#B25000]",
-    dot: "bg-[#FF9500]",
-    bar: "bg-[#FF9500]",
-    ring: "border-[#FF9500]/40 bg-white/95 text-[#1D1D1F] shadow-[0_6px_18px_-4px_rgba(255,149,0,0.28)]",
+    hex: "#8A4B00",
+    label: "text-st-open",
+    text: "text-st-open",
+    badge: "border-transparent bg-transparent text-st-open",
+    dot: "bg-st-open",
+    bar: "bg-st-open",
+    ring: "border-st-open bg-paper text-ink",
   },
   ok: {
-    hex: "#34C759",
-    label: "text-[#1A7F37]",
-    text: "text-[#1A7F37]",
-    badge: "border-[#34C759]/25 bg-[#34C759]/[0.11] text-[#1A7F37]",
-    dot: "bg-[#34C759]",
-    bar: "bg-[#34C759]",
-    ring: "border-[#34C759]/40 bg-white/95 text-[#1D1D1F] shadow-[0_6px_18px_-4px_rgba(52,199,89,0.25)]",
+    hex: "#2D6A39",
+    label: "text-st-fixed",
+    text: "text-st-fixed",
+    badge: "border-transparent bg-transparent text-st-fixed",
+    dot: "bg-st-fixed",
+    bar: "bg-st-fixed",
+    ring: "border-st-fixed bg-paper text-ink",
   },
   info: {
-    hex: "#007AFF",
-    label: "text-[#0055CC]",
-    text: "text-[#0055CC]",
-    badge: "border-[#007AFF]/20 bg-[#007AFF]/[0.09] text-[#0055CC]",
-    dot: "bg-[#007AFF]",
-    bar: "bg-[#007AFF]",
-    ring: "border-[#007AFF]/35 bg-white/95 text-[#1D1D1F] shadow-[0_6px_18px_-4px_rgba(0,122,255,0.25)]",
+    hex: "#1E4F8F",
+    label: "text-st-progress",
+    text: "text-st-progress",
+    badge: "border-transparent bg-transparent text-st-progress",
+    dot: "bg-st-progress",
+    bar: "bg-st-progress",
+    ring: "border-st-progress bg-paper text-ink",
   },
   purple: {
-    hex: "#8944AB",
-    label: "text-[#7C3AED]",
-    text: "text-[#7C3AED]",
-    badge: "border-[#AF52DE]/25 bg-[#AF52DE]/[0.10] text-[#7C3AED]",
-    dot: "bg-[#AF52DE]",
-    bar: "bg-[#AF52DE]",
-    ring: "border-[#AF52DE]/40 bg-white/95 text-[#1D1D1F] shadow-[0_6px_18px_-4px_rgba(175,82,222,0.28)]",
+    hex: "#1E4F8F",
+    label: "text-st-progress",
+    text: "text-st-progress",
+    badge: "border-transparent bg-transparent text-st-progress",
+    dot: "bg-st-progress",
+    bar: "bg-st-progress",
+    ring: "border-st-progress bg-paper text-ink",
   },
   neutral: {
-    hex: "#86868B",
-    label: "text-[#6E6E73]",
-    text: "text-[#1D1D1F]",
-    badge: "border-black/[0.08] bg-black/[0.045] text-[#48484A]",
-    dot: "bg-[#86868B]",
-    bar: "bg-[#86868B]",
-    ring: "border-black/15 bg-white/95 text-[#1D1D1F] shadow-md",
+    hex: "#6B665C",
+    label: "text-ink-3",
+    text: "text-ink",
+    badge: "border-transparent bg-transparent text-ink-2",
+    dot: "bg-ink-3",
+    bar: "bg-ink-3",
+    ring: "border-ink bg-paper text-ink",
   },
 };
 
@@ -154,23 +159,21 @@ export function issueStatusTone(status: IssueStatus): Tone {
     case "reopened":
       return "danger";
     case "reported":
-      return "neutral";
     case "under_review":
-      return "purple";
-    case "in_progress":
-      return "info";
-    case "awaiting_verification":
       return "warn";
+    case "in_progress":
+    case "awaiting_verification":
+      return "info";
   }
 }
 
 export const ACCOUNTABILITY_PIN_HEX: Record<AccountabilityPinTone, string> = {
-  reported: "#64748B",
-  under_review: "#AF52DE",
-  in_progress: "#007AFF",
-  awaiting_verification: "#FF9F0A",
-  alert: "#FF453A",
-  verified_resolved: "#22C55E",
+  reported: "#8A4B00",
+  under_review: "#8A4B00",
+  in_progress: "#1E4F8F",
+  awaiting_verification: "#1E4F8F",
+  alert: "#A3141C",
+  verified_resolved: "#2D6A39",
 };
 
 export function mapPinHex(feature: Pick<MapFeature, "state" | "pinTone">): string {
@@ -184,13 +187,11 @@ export function mapPinTone(feature: Pick<MapFeature, "state" | "pinTone">): Tone
   if (feature.pinTone) {
     switch (feature.pinTone) {
       case "reported":
-        return "neutral";
       case "under_review":
-        return "purple";
-      case "in_progress":
-        return "info";
-      case "awaiting_verification":
         return "warn";
+      case "in_progress":
+      case "awaiting_verification":
+        return "info";
       case "alert":
         return "danger";
       case "verified_resolved":
@@ -207,7 +208,6 @@ export function projectStatusTone(status: ProjectStatus): Tone {
     case "active":
       return "info";
     case "delayed":
-      return "warn";
     case "stalled":
       return "danger";
     case "planned":

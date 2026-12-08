@@ -112,11 +112,11 @@ function Checklist({ items, tone }: { items: string[]; tone: "ok" | "lock" }) {
   return (
     <ul className="flex flex-col gap-2">
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-2 text-[13px] leading-relaxed text-[#1D1D1F]">
+        <li key={item} className="flex items-start gap-2 text-[13px] leading-relaxed text-ink">
           {tone === "ok" ? (
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#34C759]" />
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-st-fixed" />
           ) : (
-            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#86868B]" />
+            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-ink-3" />
           )}
           {item}
         </li>
@@ -141,10 +141,10 @@ export default async function AboutPage() {
       {/* Live impact counter */}
       <section aria-labelledby="impact-heading" className="flex flex-col gap-3">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="impact-heading" className="text-[15px] font-semibold text-[#1D1D1F]">
+          <h2 id="impact-heading" className="text-[15px] font-semibold text-ink">
             Live impact
           </h2>
-          <p className="text-[12px] text-[#6E6E73]">
+          <p className="text-[12px] text-ink-3">
             Counted now from the dataset this page is served from (simulated Dhaka data).
           </p>
         </div>
@@ -191,26 +191,26 @@ export default async function AboutPage() {
           icon={<Landmark className="h-4 w-4" />}
         />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="flex flex-col gap-3 rounded-[16px] border border-[#34C759]/20 bg-[#34C759]/[0.05] p-4">
+          <div className="flex flex-col gap-3 rounded-card border border-st-fixed/20 bg-st-fixed/[0.05] p-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-[#1D1D1F]">
-                <Users className="h-4 w-4 text-[#34C759]" /> Citizens
+              <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
+                <Users className="h-4 w-4 text-st-fixed" /> Citizens
               </p>
               <Badge tone="ok">Always free</Badge>
             </div>
             <Checklist items={FREE_FOR_CITIZENS} tone="ok" />
           </div>
-          <div className="flex flex-col gap-3 rounded-[16px] border border-[#007AFF]/20 bg-[#007AFF]/[0.05] p-4">
+          <div className="flex flex-col gap-3 rounded-card border border-ink/20 bg-ink/[0.05] p-4">
             <div className="flex items-center justify-between gap-2">
-              <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-[#1D1D1F]">
-                <Building2 className="h-4 w-4 text-[#007AFF]" /> City corporations
+              <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
+                <Building2 className="h-4 w-4 text-ink" /> City corporations
               </p>
               <Badge tone="info">Annual subscription</Badge>
             </div>
             <Checklist items={CITY_SUBSCRIPTION} tone="ok" />
           </div>
         </div>
-        <p className="text-[12px] leading-relaxed text-[#6E6E73]">
+        <p className="text-[12px] leading-relaxed text-ink-3">
           First customers we are targeting: Dhaka North (DNCC) and Dhaka South (DSCC) City
           Corporations. Pricing scales with the number of wards covered and will be set with pilot
           partners.
@@ -227,11 +227,11 @@ export default async function AboutPage() {
           />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <p className="mb-2 text-[12px] font-semibold text-[#1D1D1F]">What's offered (aggregates only)</p>
+              <p className="mb-2 text-[12px] font-semibold text-ink">What's offered (aggregates only)</p>
               <Checklist items={DATA_SHARED} tone="ok" />
             </div>
             <div>
-              <p className="mb-2 text-[12px] font-semibold text-[#1D1D1F]">What never leaves CityTrace</p>
+              <p className="mb-2 text-[12px] font-semibold text-ink">What never leaves CityTrace</p>
               <Checklist items={DATA_NEVER_SHARED} tone="lock" />
             </div>
           </div>
@@ -245,23 +245,23 @@ export default async function AboutPage() {
             icon={<Globe className="h-4 w-4" />}
           />
           <div>
-            <p className="mb-2 text-[12px] font-semibold text-[#1D1D1F]">What changes per city</p>
+            <p className="mb-2 text-[12px] font-semibold text-ink">What changes per city</p>
             <ol className="flex flex-col gap-2">
               {PER_CITY_CONFIG.map((item, index) => (
                 <li key={item.label} className="flex gap-2.5 text-[13px] leading-relaxed">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#007AFF]/[0.1] text-[11px] font-semibold text-[#0055CC] tabular-nums">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink/[0.1] text-[11px] font-semibold text-ink tabular-nums">
                     {index + 1}
                   </span>
                   <span>
-                    <span className="font-semibold text-[#1D1D1F]">{item.label}.</span>{" "}
-                    <span className="text-[#48484A]">{item.detail}</span>
+                    <span className="font-semibold text-ink">{item.label}.</span>{" "}
+                    <span className="text-ink-2">{item.detail}</span>
                   </span>
                 </li>
               ))}
             </ol>
           </div>
-          <p className="flex items-start gap-2 rounded-[12px] bg-[#F5F5F7] px-3 py-2.5 text-[12.5px] leading-relaxed text-[#48484A]">
-            <Layers className="mt-0.5 h-4 w-4 shrink-0 text-[#007AFF]" />
+          <p className="flex items-start gap-2 rounded-card bg-paper-2 px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-2">
+            <Layers className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
             Everything else is shared: the reporting flow, the permanent issue history, the money
             ledger, the rule-based risk scores, the AI checks and the transparency log.
           </p>
@@ -279,32 +279,32 @@ export default async function AboutPage() {
           {ROADMAP.map((step) => (
             <li
               key={step.phase}
-              className={`flex flex-col gap-2 rounded-[16px] border p-4 ${
+              className={`flex flex-col gap-2 rounded-card border p-4 ${
                 step.status === "next"
-                  ? "border-[#007AFF]/25 bg-[#007AFF]/[0.05]"
-                  : "border-black/[0.06] bg-[#F9FAFB]"
+                  ? "border-ink/25 bg-ink/[0.05]"
+                  : "border-black/[0.06] bg-paper"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11.5px] font-semibold text-[#6E6E73]">{step.phase}</span>
+                <span className="text-[11.5px] font-semibold text-ink-3">{step.phase}</span>
                 {step.status === "next" ? <Badge tone="info">Next</Badge> : <Badge tone="neutral">Planned</Badge>}
               </div>
-              <p className="text-[15px] font-semibold text-[#1D1D1F]">{step.title}</p>
-              <p className="text-[12.5px] font-medium text-[#0055CC]">{step.where}</p>
-              <p className="text-[12.5px] leading-relaxed text-[#48484A]">{step.proves}</p>
+              <p className="text-[15px] font-semibold text-ink">{step.title}</p>
+              <p className="text-[12.5px] font-medium text-ink">{step.where}</p>
+              <p className="text-[12.5px] leading-relaxed text-ink-2">{step.proves}</p>
             </li>
           ))}
         </ol>
       </Panel>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] border border-black/[0.06] bg-white px-4 py-3">
-        <p className="flex items-center gap-2 text-[12.5px] text-[#48484A]">
-          <ShieldCheck className="h-4 w-4 text-[#34C759]" />
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-black/[0.06] bg-white px-4 py-3">
+        <p className="flex items-center gap-2 text-[12.5px] text-ink-2">
+          <ShieldCheck className="h-4 w-4 text-st-fixed" />
           How the AI is kept accountable — rule-based scores, checked citations, a public log.
         </p>
         <Link
           href="/ai-investigation"
-          className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#007AFF] hover:underline"
+          className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-ink hover:underline"
         >
           See Responsible AI <ArrowRight className="h-3.5 w-3.5" />
         </Link>

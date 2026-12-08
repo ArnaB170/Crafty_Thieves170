@@ -56,22 +56,22 @@ export default async function MyCityTracePage({
     <div lang={lang} className="flex flex-col gap-7">
       <header className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[12.5px] font-medium text-[#007AFF]">
+          <p className="text-[12.5px] font-medium text-ink">
             {t.eyebrow}
             {sector ? ` · ${sector.name}` : ""}
           </p>
           <LangToggle lang={lang} hrefFor={(code) => (code === "bn" ? "/my?lang=bn" : "/my")} />
         </div>
-        <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.03em] text-[#1D1D1F] sm:text-[34px]">
+        <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-[34px]">
           {t.hello(firstName(user.name))}
         </h1>
-        <p className="max-w-2xl text-[15px] leading-relaxed text-[#48484A]">{home.headline}</p>
+        <p className="max-w-2xl text-[15px] leading-relaxed text-ink-2">{home.headline}</p>
       </header>
 
       {canReport ? (
         <section
           aria-label={t.reportButton}
-          className="relative overflow-hidden rounded-[24px] bg-linear-to-br from-[#007AFF] to-[#0A4FB8] p-6 text-white shadow-[0_18px_40px_-18px_rgba(0,122,255,0.6)] sm:p-8"
+          className="relative overflow-hidden rounded-card bg-ink p-6 text-white sm:p-8"
         >
           <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-md">
@@ -86,7 +86,7 @@ export default async function MyCityTracePage({
             </div>
             <Link
               href="/civic-issues/report"
-              className="inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 text-[16px] font-semibold text-[#0055CC] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.4)] transition-transform hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2 rounded-full bg-white px-7 text-[16px] font-semibold text-ink transition-transform hover:scale-[1.02] active:scale-[0.98]"
             >
               {t.reportButton}
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -98,10 +98,10 @@ export default async function MyCityTracePage({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex flex-col gap-7">
           <section aria-labelledby="my-reports">
-            <h2 id="my-reports" className="mb-3 text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+            <h2 id="my-reports" className="mb-3 text-[20px] font-semibold tracking-[-0.02em] text-ink">
               {t.yourReports}
               {home.reports.length > 0 ? (
-                <span className="ml-2 text-[15px] font-medium text-[#6E6E73]">{num(home.reports.length, lang)}</span>
+                <span className="ml-2 text-[15px] font-medium text-ink-3">{num(home.reports.length, lang)}</span>
               ) : null}
             </h2>
             {home.reports.length === 0 ? (
@@ -113,7 +113,7 @@ export default async function MyCityTracePage({
                     canReport ? (
                       <Link
                         href="/civic-issues/report"
-                        className="inline-flex min-h-[44px] items-center rounded-full bg-[#007AFF] px-5 text-[14px] font-semibold text-white hover:bg-[#0066D6]"
+                        className="inline-flex min-h-[44px] items-center rounded-full bg-ink px-5 text-[14px] font-semibold text-white hover:bg-ink-2"
                       >
                         {t.reportButton}
                       </Link>
@@ -132,8 +132,8 @@ export default async function MyCityTracePage({
 
           {home.confirmed.length > 0 ? (
             <section aria-labelledby="my-confirmed">
-              <h2 id="my-confirmed" className="mb-3 flex items-center gap-2 text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
-                <ThumbsUp className="h-5 w-5 text-[#34C759]" aria-hidden="true" />
+              <h2 id="my-confirmed" className="mb-3 flex items-center gap-2 text-[20px] font-semibold tracking-[-0.02em] text-ink">
+                <ThumbsUp className="h-5 w-5 text-st-fixed" aria-hidden="true" />
                 {t.confirmedTitle}
               </h2>
               <Panel className="p-2 sm:p-3">
@@ -146,7 +146,7 @@ export default async function MyCityTracePage({
                           href={`/civic-issues/${issue.id}`}
                           className="group flex min-h-[56px] items-center justify-between gap-3 px-3 py-2.5"
                         >
-                          <span className="min-w-0 truncate text-[14.5px] font-medium text-[#1D1D1F] group-hover:text-[#007AFF]">
+                          <span className="min-w-0 truncate text-[14.5px] font-medium text-ink group-hover:text-ink">
                             {issue.title}
                           </span>
                           <Badge tone={journey.tone} dot>
@@ -163,7 +163,7 @@ export default async function MyCityTracePage({
 
           {area ? (
             <section aria-labelledby="my-area-title">
-              <h2 id="my-area-title" className="mb-3 text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+              <h2 id="my-area-title" className="mb-3 text-[20px] font-semibold tracking-[-0.02em] text-ink">
                 {t.neighbourhood}
               </h2>
               <AreaSummaryCard summary={area} lang={lang} />
@@ -179,7 +179,7 @@ export default async function MyCityTracePage({
               icon={<Bell className="h-4 w-4" />}
             />
             {news.length === 0 ? (
-              <p className="mt-3 rounded-[14px] bg-[#F5F5F7] px-4 py-5 text-center text-[13.5px] text-[#6E6E73]">
+              <p className="mt-3 rounded-card bg-paper-2 px-4 py-5 text-center text-[13.5px] text-ink-3">
                 {t.newsEmpty}
               </p>
             ) : (
@@ -188,14 +188,14 @@ export default async function MyCityTracePage({
                   <li key={item.id}>
                     <Link
                       href={item.href}
-                      className="block rounded-[14px] border border-black/[0.06] bg-[#F9FAFB] p-3 transition-colors hover:bg-[#F0F2F5]"
+                      className="block rounded-card border border-black/[0.06] bg-paper p-3 transition-colors hover:bg-paper-2"
                     >
                       <div className="flex items-center gap-2">
                         {item.read ? null : <Badge tone="info">{t.newBadge}</Badge>}
-                        <span className="text-[12px] tabular-nums text-[#6E6E73]">{dateText(item.at.slice(0, 10), lang)}</span>
+                        <span className="text-[12px] tabular-nums text-ink-3">{dateText(item.at.slice(0, 10), lang)}</span>
                       </div>
-                      <p className="mt-1 text-[14px] font-semibold leading-snug text-[#1D1D1F]">{item.title}</p>
-                      <p className="mt-0.5 text-[13px] leading-relaxed text-[#48484A]">{item.message}</p>
+                      <p className="mt-1 text-[14px] font-semibold leading-snug text-ink">{item.title}</p>
+                      <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{item.message}</p>
                     </Link>
                   </li>
                 ))}
@@ -210,7 +210,7 @@ export default async function MyCityTracePage({
               icon={<Bookmark className="h-4 w-4" />}
             />
             {follows === 0 ? (
-              <p className="mt-3 rounded-[14px] bg-[#F5F5F7] px-4 py-5 text-center text-[13.5px] text-[#6E6E73]">
+              <p className="mt-3 rounded-card bg-paper-2 px-4 py-5 text-center text-[13.5px] text-ink-3">
                 {t.followEmpty}
               </p>
             ) : (
@@ -221,7 +221,7 @@ export default async function MyCityTracePage({
                       <Link
                         key={followed.id}
                         href={`/civic-issues?sector=${followed.id}`}
-                        className="inline-flex min-h-[40px] items-center rounded-full bg-[#F0F2F5] px-4 text-[13.5px] font-medium text-[#1D1D1F] hover:bg-black/[0.08]"
+                        className="inline-flex min-h-[40px] items-center rounded-full bg-paper-2 px-4 text-[13.5px] font-medium text-ink hover:bg-black/[0.08]"
                       >
                         {followed.name}
                       </Link>
@@ -234,10 +234,10 @@ export default async function MyCityTracePage({
                       <li key={issue.id}>
                         <Link
                           href={`/civic-issues/${issue.id}`}
-                          className="flex min-h-[44px] items-center justify-between gap-2 rounded-[12px] border border-black/[0.06] bg-[#F9FAFB] px-3 py-2 text-[13.5px] font-medium text-[#1D1D1F] hover:bg-[#F0F2F5]"
+                          className="flex min-h-[44px] items-center justify-between gap-2 rounded-card border border-black/[0.06] bg-paper px-3 py-2 text-[13.5px] font-medium text-ink hover:bg-paper-2"
                         >
                           <span className="truncate">{issue.title}</span>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-[#86868B]" aria-hidden="true" />
+                          <ArrowRight className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
                         </Link>
                       </li>
                     ))}
@@ -249,10 +249,10 @@ export default async function MyCityTracePage({
                       <li key={project.id}>
                         <Link
                           href={`/public-projects/${project.id}`}
-                          className="flex min-h-[44px] items-center justify-between gap-2 rounded-[12px] border border-black/[0.06] bg-[#F9FAFB] px-3 py-2 text-[13.5px] font-medium text-[#1D1D1F] hover:bg-[#F0F2F5]"
+                          className="flex min-h-[44px] items-center justify-between gap-2 rounded-card border border-black/[0.06] bg-paper px-3 py-2 text-[13.5px] font-medium text-ink hover:bg-paper-2"
                         >
                           <span className="truncate">{project.name}</span>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-[#86868B]" aria-hidden="true" />
+                          <ArrowRight className="h-4 w-4 shrink-0 text-ink-3" aria-hidden="true" />
                         </Link>
                       </li>
                     ))}
@@ -264,10 +264,10 @@ export default async function MyCityTracePage({
 
           <Link
             href="/profile"
-            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-5 text-[14px] font-semibold text-[#1D1D1F] hover:bg-[#F5F5F7]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-5 text-[14px] font-semibold text-ink hover:bg-paper-2"
           >
             {t.account}
-            <ArrowRight className="h-4 w-4 text-[#86868B]" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 text-ink-3" aria-hidden="true" />
           </Link>
         </aside>
       </div>

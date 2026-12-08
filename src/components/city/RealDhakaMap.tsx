@@ -620,11 +620,11 @@ export default function RealDhakaMap({
       ) : null}
       {loadError ? (
         <div className="absolute inset-0 z-10 grid place-items-center p-6">
-          <div className="ct-glass max-w-sm rounded-[20px] p-5 text-center">
-            <p className="text-[14px] font-semibold text-[#1D1D1F]">
+          <div className="ct-glass max-w-sm rounded-card p-5 text-center">
+            <p className="text-[14px] font-semibold text-ink">
               Real-world map unavailable
             </p>
-            <p className="mt-1 text-[12.5px] text-[#6E6E73]">
+            <p className="mt-1 text-[12.5px] text-ink-3">
               Map tiles could not be loaded — check your connection, or switch back to the Digital
               Twin view.
             </p>

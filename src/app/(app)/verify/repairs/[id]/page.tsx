@@ -20,9 +20,9 @@ export const metadata: Metadata = {
 };
 
 const CHECK_STYLE: Record<ProofTone, { icon: typeof Info; well: string; tone: Tone; label: string }> = {
-  ok: { icon: CheckCircle2, well: "bg-[#34C759]/[0.10] text-[#1F8A3E]", tone: "ok", label: "Fine" },
-  look: { icon: Info, well: "bg-[#007AFF]/[0.09] text-[#0055CC]", tone: "info", label: "Note it" },
-  warn: { icon: AlertTriangle, well: "bg-[#FF9500]/[0.12] text-[#B26200]", tone: "warn", label: "Look closely" },
+  ok: { icon: CheckCircle2, well: "bg-st-fixed/[0.10] text-st-fixed", tone: "ok", label: "Fine" },
+  look: { icon: Info, well: "bg-ink/[0.09] text-ink", tone: "info", label: "Note it" },
+  warn: { icon: AlertTriangle, well: "bg-st-open/[0.12] text-st-open", tone: "warn", label: "Look closely" },
 };
 
 export default async function ProofPackPage({ params }: { params: Promise<{ id: string }> }) {
@@ -41,7 +41,7 @@ export default async function ProofPackPage({ params }: { params: Promise<{ id: 
     <div className="flex flex-col gap-6">
       <Link
         href="/verify"
-        className="inline-flex min-h-[40px] w-fit items-center gap-1.5 text-[14px] font-semibold text-[#7C3AED] hover:underline"
+        className="inline-flex min-h-[40px] w-fit items-center gap-1.5 text-[14px] font-semibold text-st-progress hover:underline"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Inspections
@@ -58,20 +58,20 @@ export default async function ProofPackPage({ params }: { params: Promise<{ id: 
               Check carefully
             </Badge>
           ) : null}
-          <span className="text-[12px] tabular-nums text-[#6E6E73]">{issue.code}</span>
+          <span className="text-[12px] tabular-nums text-ink-3">{issue.code}</span>
         </div>
-        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.03em] text-[#1D1D1F] sm:text-[30px]">
+        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-[30px]">
           {issue.title}
         </h1>
-        <p className="text-[14.5px] text-[#6E6E73]">{issue.location}</p>
+        <p className="text-[14.5px] text-ink-3">{issue.location}</p>
         {pack.riskReasons.length > 0 ? (
-          <p className="text-[14px] leading-relaxed text-[#7A4300]">
+          <p className="text-[14px] leading-relaxed text-st-open">
             <strong className="font-semibold">Why look carefully:</strong> {listInWords(pack.riskReasons)}.
           </p>
         ) : null}
         <Link
           href={`/civic-issues/${issue.id}`}
-          className="inline-flex min-h-[40px] w-fit items-center gap-1 text-[14px] font-semibold text-[#7C3AED] hover:underline"
+          className="inline-flex min-h-[40px] w-fit items-center gap-1 text-[14px] font-semibold text-st-progress hover:underline"
         >
           See the full case page
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -80,15 +80,15 @@ export default async function ProofPackPage({ params }: { params: Promise<{ id: 
 
       {!waiting ? (
         <Panel className="p-5">
-          <p className="text-[15px] font-semibold text-[#1D1D1F]">
+          <p className="text-[15px] font-semibold text-ink">
             This repair is not waiting for a check.
           </p>
-          <p className="mt-1 text-[14px] leading-relaxed text-[#48484A]">
+          <p className="mt-1 text-[14px] leading-relaxed text-ink-2">
             Its status is “{ISSUE_STATUS_LABELS[issue.status]}”. You can still read the whole case.
           </p>
           <Link
             href={`/civic-issues/${issue.id}`}
-            className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#7C3AED] px-5 text-[14px] font-semibold text-white hover:bg-[#6D28D9]"
+            className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-st-progress px-5 text-[14px] font-semibold text-white hover:bg-st-progress"
           >
             Open the case
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -97,8 +97,8 @@ export default async function ProofPackPage({ params }: { params: Promise<{ id: 
       ) : null}
 
       {pack.conflict ? (
-        <Panel className="border border-[#FF9500]/30 bg-[#FF9500]/[0.07] p-5">
-          <p className="text-[15px] font-semibold text-[#7A4300]">{pack.conflict}</p>
+        <Panel className="border border-st-open/30 bg-st-open/[0.07] p-5">
+          <p className="text-[15px] font-semibold text-st-open">{pack.conflict}</p>
         </Panel>
       ) : null}
 
@@ -107,27 +107,27 @@ export default async function ProofPackPage({ params }: { params: Promise<{ id: 
           <PanelHeader title="What the city promised" description="From the city’s own reply on the case." />
           <dl className="mt-3 flex flex-col gap-2 text-[14px]">
             <div>
-              <dt className="text-[12.5px] text-[#6E6E73]">Promised date</dt>
-              <dd className="font-medium text-[#1D1D1F]">
+              <dt className="text-[12.5px] text-ink-3">Promised date</dt>
+              <dd className="font-medium text-ink">
                 {issue.estimatedRepairDate ? formatDate(issue.estimatedRepairDate) : "No date was given"}
               </dd>
             </div>
             {issue.assignedTeam ? (
               <div>
-                <dt className="text-[12.5px] text-[#6E6E73]">Team</dt>
-                <dd className="font-medium text-[#1D1D1F]">{issue.assignedTeam}</dd>
+                <dt className="text-[12.5px] text-ink-3">Team</dt>
+                <dd className="font-medium text-ink">{issue.assignedTeam}</dd>
               </div>
             ) : null}
             {issue.workOrderRef ? (
               <div>
-                <dt className="text-[12.5px] text-[#6E6E73]">Work order</dt>
-                <dd className="font-medium tabular-nums text-[#1D1D1F]">{issue.workOrderRef}</dd>
+                <dt className="text-[12.5px] text-ink-3">Work order</dt>
+                <dd className="font-medium tabular-nums text-ink">{issue.workOrderRef}</dd>
               </div>
             ) : null}
             {issue.officialResponse ? (
               <div>
-                <dt className="text-[12.5px] text-[#6E6E73]">What they said</dt>
-                <dd className="leading-relaxed text-[#48484A]">“{issue.officialResponse.message}”</dd>
+                <dt className="text-[12.5px] text-ink-3">What they said</dt>
+                <dd className="leading-relaxed text-ink-2">“{issue.officialResponse.message}”</dd>
               </div>
             ) : null}
           </dl>
@@ -141,12 +141,12 @@ export default async function ProofPackPage({ params }: { params: Promise<{ id: 
           {pack.attempt ? (
             <dl className="mt-3 flex flex-col gap-2 text-[14px]">
               <div>
-                <dt className="text-[12.5px] text-[#6E6E73]">Finished on</dt>
-                <dd className="font-medium text-[#1D1D1F]">{formatDate(pack.attempt.completionDate)}</dd>
+                <dt className="text-[12.5px] text-ink-3">Finished on</dt>
+                <dd className="font-medium text-ink">{formatDate(pack.attempt.completionDate)}</dd>
               </div>
               <div>
-                <dt className="text-[12.5px] text-[#6E6E73]">Their note</dt>
-                <dd className="leading-relaxed text-[#48484A]">“{pack.attempt.resolutionNotes}”</dd>
+                <dt className="text-[12.5px] text-ink-3">Their note</dt>
+                <dd className="leading-relaxed text-ink-2">“{pack.attempt.resolutionNotes}”</dd>
               </div>
             </dl>
           ) : null}
@@ -174,7 +174,7 @@ export default async function ProofPackPage({ params }: { params: Promise<{ id: 
             const style = CHECK_STYLE[check.tone];
             const Icon = style.icon;
             return (
-              <li key={check.id} className="flex items-start gap-3 rounded-[14px] bg-[#F5F5F7] p-3.5">
+              <li key={check.id} className="flex items-start gap-3 rounded-card bg-paper-2 p-3.5">
                 <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${style.well}`}>
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -182,8 +182,8 @@ export default async function ProofPackPage({ params }: { params: Promise<{ id: 
                   <Badge tone={style.tone} className="mb-1">
                     {style.label}
                   </Badge>
-                  <p className="text-[14.5px] font-semibold leading-snug text-[#1D1D1F]">{check.title}</p>
-                  <p className="mt-0.5 text-[13.5px] leading-relaxed text-[#48484A]">{check.detail}</p>
+                  <p className="text-[14.5px] font-semibold leading-snug text-ink">{check.title}</p>
+                  <p className="mt-0.5 text-[13.5px] leading-relaxed text-ink-2">{check.detail}</p>
                 </div>
               </li>
             );

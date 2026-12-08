@@ -134,7 +134,7 @@ export default function MonthlyReport({
   };
 
   const buttonClass =
-    "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 text-[14px] font-medium text-[#1D1D1F] transition-colors hover:bg-[#F5F5F7] cursor-pointer";
+    "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 text-[14px] font-medium text-ink transition-colors hover:bg-paper-2 cursor-pointer";
 
   return (
     <section aria-labelledby="monthly-report-title" className="flex flex-col gap-4">
@@ -142,11 +142,11 @@ export default function MonthlyReport({
         <div>
           <h2
             id="monthly-report-title"
-            className="text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F]"
+            className="text-[20px] font-semibold tracking-[-0.02em] text-ink"
           >
             Monthly progress report
           </h2>
-          <p className="mt-1 max-w-2xl text-[14px] leading-relaxed text-[#6E6E73]">
+          <p className="mt-1 max-w-2xl text-[14px] leading-relaxed text-ink-3">
             The figures come straight from the records, so they cannot be changed here. You write
             the summary and next month&rsquo;s plan. Then print it or save it.
           </p>
@@ -170,7 +170,7 @@ export default function MonthlyReport({
             type="button"
             onClick={() => void writeSummary()}
             disabled={busy}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#007AFF] px-5 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.5)] transition-colors hover:bg-[#0066D6] disabled:opacity-60 cursor-pointer"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-semibold text-white transition-colors hover:bg-ink-2 disabled:opacity-60 cursor-pointer"
           >
             {busy ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -180,7 +180,7 @@ export default function MonthlyReport({
             {busy ? "Writing…" : "Write the summary for me"}
           </button>
           <button type="button" onClick={() => void copy()} className={buttonClass}>
-            {copied ? <Check className="h-4 w-4 text-[#1F9D4A]" /> : <Copy className="h-4 w-4" />}
+            {copied ? <Check className="h-4 w-4 text-st-fixed" /> : <Copy className="h-4 w-4" />}
             {copied ? "Copied" : "Copy"}
           </button>
           <button type="button" onClick={download} className={buttonClass}>
@@ -193,11 +193,11 @@ export default function MonthlyReport({
           </button>
         </div>
 
-        {notice ? <p className="text-[12.5px] text-[#7A4300]">{notice}</p> : null}
+        {notice ? <p className="text-[12.5px] text-st-open">{notice}</p> : null}
         {error ? (
           <p
             role="alert"
-            className="flex items-start gap-2 rounded-[14px] border border-[#FF3B30]/20 bg-[#FF3B30]/[0.08] px-3.5 py-2.5 text-[13px] text-[#C9241B]"
+            className="flex items-start gap-2 rounded-card border border-gap/20 bg-gap/[0.08] px-3.5 py-2.5 text-[13px] text-gap"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             {error}
@@ -207,33 +207,33 @@ export default function MonthlyReport({
 
       <Panel glow className="p-6 sm:p-9">
         <article id="monthly-report" className="mx-auto max-w-3xl">
-          <p className="text-[12px] font-semibold tracking-wide text-[#007AFF] uppercase">
+          <p className="text-[12px] font-semibold tracking-wide text-ink uppercase">
             Monthly progress report · {monthLabel}
           </p>
-          <h3 className="mt-1.5 text-[24px] font-semibold leading-tight tracking-[-0.03em] text-[#1D1D1F]">
+          <h3 className="mt-1.5 text-[24px] font-semibold leading-tight tracking-[-0.03em] text-ink">
             {projectName}
           </h3>
-          <p className="mt-1 text-[13.5px] text-[#6E6E73]">
+          <p className="mt-1 text-[13.5px] text-ink-3">
             {projectCode} · {location} · {departmentName}
           </p>
-          <p className="mt-0.5 text-[13.5px] text-[#6E6E73]">
+          <p className="mt-0.5 text-[13.5px] text-ink-3">
             Prepared by {preparedBy}. Figures from CityTrace records as of {asOfLabel}.
           </p>
 
           <hr className="my-5 border-black/[0.08]" />
 
-          <h4 className="text-[15px] font-semibold text-[#1D1D1F]">Summary</h4>
+          <h4 className="text-[15px] font-semibold text-ink">Summary</h4>
           <textarea
             aria-label="Summary. You can edit it."
             value={summary}
             onChange={(event) => setSummary(event.target.value)}
             rows={6}
-            className="print-hidden mt-2 w-full rounded-[14px] border border-black/[0.08] bg-[#FAFAFB] px-3.5 py-3 text-[14.5px] leading-relaxed text-[#1D1D1F] focus:border-[#007AFF] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#007AFF]/12"
+            className="print-hidden mt-2 w-full rounded-card border border-black/[0.08] bg-paper px-3.5 py-3 text-[14.5px] leading-relaxed text-ink focus:border-ink focus:bg-white focus:outline-none focus:ring-3 focus:ring-ink/12"
           />
-          <p className="mt-2 hidden text-[14.5px] leading-relaxed whitespace-pre-wrap text-[#1D1D1F] print:block">
+          <p className="mt-2 hidden text-[14.5px] leading-relaxed whitespace-pre-wrap text-ink print:block">
             {summary}
           </p>
-          <p className="print-hidden mt-1.5 text-[12px] text-[#6E6E73]">
+          <p className="print-hidden mt-1.5 text-[12px] text-ink-3">
             {summaryBy.by === "gemini"
               ? `Drafted by AI (${summaryBy.model}). Read it and fix anything that is not right.`
               : "Written by fixed rules from the records. Change it or ask for the AI to rewrite it."}
@@ -241,8 +241,8 @@ export default function MonthlyReport({
 
           {sections.map((section) => (
             <div key={section.title} className="mt-6 break-inside-avoid">
-              <h4 className="text-[15px] font-semibold text-[#1D1D1F]">{section.title}</h4>
-              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[14px] leading-relaxed text-[#48484A] marker:text-[#86868B]">
+              <h4 className="text-[15px] font-semibold text-ink">{section.title}</h4>
+              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[14px] leading-relaxed text-ink-2 marker:text-ink-3">
                 {section.lines.map((line, index) => (
                   <li key={`${section.title}-${index}`}>{line}</li>
                 ))}
@@ -251,22 +251,22 @@ export default function MonthlyReport({
           ))}
 
           <div className="mt-6 break-inside-avoid">
-            <h4 className="text-[15px] font-semibold text-[#1D1D1F]">Plan for next month</h4>
+            <h4 className="text-[15px] font-semibold text-ink">Plan for next month</h4>
             <textarea
               aria-label="Plan for next month. Write it here."
               value={nextMonth}
               onChange={(event) => setNextMonth(event.target.value)}
               rows={4}
               placeholder="What work is planned? What do you need from others?"
-              className="print-hidden mt-2 w-full rounded-[14px] border border-black/[0.08] bg-[#FAFAFB] px-3.5 py-3 text-[14.5px] leading-relaxed text-[#1D1D1F] placeholder:text-[#86868B] focus:border-[#007AFF] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#007AFF]/12"
+              className="print-hidden mt-2 w-full rounded-card border border-black/[0.08] bg-paper px-3.5 py-3 text-[14.5px] leading-relaxed text-ink placeholder:text-ink-3 focus:border-ink focus:bg-white focus:outline-none focus:ring-3 focus:ring-ink/12"
             />
-            <p className="mt-2 hidden text-[14.5px] leading-relaxed whitespace-pre-wrap text-[#1D1D1F] print:block">
+            <p className="mt-2 hidden text-[14.5px] leading-relaxed whitespace-pre-wrap text-ink print:block">
               {nextMonth.trim() || "Not written yet."}
             </p>
           </div>
 
           <hr className="my-6 border-black/[0.08]" />
-          <p className="text-[12px] leading-relaxed text-[#6E6E73]">
+          <p className="text-[12px] leading-relaxed text-ink-3">
             {aiNote ? `${aiNote} ` : ""}All figures are simulated demonstration data.
           </p>
         </article>

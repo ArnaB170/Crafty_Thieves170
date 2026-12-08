@@ -74,23 +74,23 @@ export default async function WorkProjectPage({
   if (!projectsForDepartment(dept).some((p) => p.id === project.id)) {
     return (
       <Panel glow className="mx-auto mt-4 max-w-xl p-7 text-center">
-        <h1 className="text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+        <h1 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
           This project belongs to another department
         </h1>
-        <p className="mt-2 text-[14.5px] leading-relaxed text-[#48484A]">
+        <p className="mt-2 text-[14.5px] leading-relaxed text-ink-2">
           You work for {dept.shortName}. You can still read this project on the public page, like
           everyone else.
         </p>
         <div className="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row">
           <Link
             href={`/public-projects/${project.id}`}
-            className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#007AFF] px-6 text-[14.5px] font-semibold text-white hover:bg-[#0066D6]"
+            className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-ink px-6 text-[14.5px] font-semibold text-white hover:bg-ink-2"
           >
             Open the public page
           </Link>
           <Link
             href="/work/projects"
-            className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-black/[0.08] bg-white px-6 text-[14.5px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
+            className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-black/[0.08] bg-white px-6 text-[14.5px] font-medium text-ink hover:bg-paper-2"
           >
             Back to my projects
           </Link>
@@ -109,7 +109,7 @@ export default async function WorkProjectPage({
       <div className="print-hidden flex flex-col gap-6">
         <Link
           href="/work/projects"
-          className="inline-flex min-h-[40px] w-fit items-center gap-1.5 text-[14px] font-semibold text-[#007AFF] hover:underline"
+          className="inline-flex min-h-[40px] w-fit items-center gap-1.5 text-[14px] font-semibold text-ink hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           My projects
@@ -126,7 +126,7 @@ export default async function WorkProjectPage({
               </Badge>
               <Link
                 href={`/public-projects/${project.id}`}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 text-[13.5px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 text-[13.5px] font-medium text-ink hover:bg-paper-2"
               >
                 <Eye className="h-4 w-4" aria-hidden="true" />
                 What the public sees
@@ -174,26 +174,26 @@ export default async function WorkProjectPage({
               />
               <dl className="mt-4 grid grid-cols-1 gap-2 text-[14px] sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
                 <div>
-                  <dt className="text-[12.5px] text-[#6E6E73]">Budget</dt>
-                  <dd className="font-semibold tabular-nums text-[#1D1D1F]">
+                  <dt className="text-[12.5px] text-ink-3">Budget</dt>
+                  <dd className="font-semibold tabular-nums text-ink">
                     {formatBdtCompact(money.allocated)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[12.5px] text-[#6E6E73]">Reported spent</dt>
-                  <dd className="font-semibold tabular-nums text-[#1D1D1F]">
+                  <dt className="text-[12.5px] text-ink-3">Reported spent</dt>
+                  <dd className="font-semibold tabular-nums text-ink">
                     {formatBdtCompact(money.reported)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[12.5px] text-[#6E6E73]">Proved by evidence</dt>
-                  <dd className="font-semibold tabular-nums text-[#1D1D1F]">
+                  <dt className="text-[12.5px] text-ink-3">Proved by evidence</dt>
+                  <dd className="font-semibold tabular-nums text-ink">
                     {money.verified === undefined ? "Nothing yet" : formatBdtCompact(money.verified)}
                   </dd>
                 </div>
               </dl>
               {money.unbacked > 0 ? (
-                <p className="mt-3 rounded-[12px] bg-[#FF9500]/[0.09] px-3 py-2 text-[13px] leading-relaxed text-[#7A4300]">
+                <p className="mt-3 rounded-card bg-st-open/[0.09] px-3 py-2 text-[13px] leading-relaxed text-st-open">
                   {formatBdtCompact(money.unbacked)} of the reported spending has no independent
                   evidence yet. Adding invoices, photos or measurements closes this gap.
                 </p>
@@ -212,8 +212,8 @@ export default async function WorkProjectPage({
                 return (
                   <li key={milestone.id} className="flex items-start justify-between gap-3 py-2.5">
                     <div className="min-w-0">
-                      <p className="text-[14px] font-medium text-[#1D1D1F]">{milestone.title}</p>
-                      <p className="text-[12.5px] text-[#6E6E73]">
+                      <p className="text-[14px] font-medium text-ink">{milestone.title}</p>
+                      <p className="text-[12.5px] text-ink-3">
                         Planned {formatDate(milestone.plannedDate)}
                         {milestone.actualDate ? ` · done ${formatDate(milestone.actualDate)}` : ""}
                       </p>
@@ -236,18 +236,18 @@ export default async function WorkProjectPage({
             />
             <ul className="mt-3 flex flex-col gap-3">
               {dossier.findings.slice(0, 5).map((finding) => (
-                <li key={finding.id} className="rounded-[14px] bg-[#F5F5F7] p-3.5">
+                <li key={finding.id} className="rounded-card bg-paper-2 p-3.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge tone={SEVERITY_TONE[finding.severity] ?? "neutral"} dot>
                       {finding.severity}
                     </Badge>
-                    <p className="text-[14px] font-semibold text-[#1D1D1F]">{finding.title}</p>
+                    <p className="text-[14px] font-semibold text-ink">{finding.title}</p>
                   </div>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#48484A]">
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-2">
                     {finding.detail}
                   </p>
-                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#1D1D1F]">
-                    <span className="font-semibold text-[#0055CC]">What to do: </span>
+                  <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink">
+                    <span className="font-semibold text-ink">What to do: </span>
                     {finding.suggestedAction}
                   </p>
                 </li>
@@ -262,7 +262,7 @@ export default async function WorkProjectPage({
             description="Reports linked to this project or this exact spot."
           />
           {dossier.issues.length === 0 ? (
-            <p className="mt-3 text-[14px] text-[#6E6E73]">No reports yet.</p>
+            <p className="mt-3 text-[14px] text-ink-3">No reports yet.</p>
           ) : (
             <ul className="mt-3 flex flex-col divide-y divide-black/[0.06]">
               {dossier.issues.map((issue) => (
@@ -272,10 +272,10 @@ export default async function WorkProjectPage({
                     className="group flex min-h-[52px] items-center justify-between gap-3 py-2.5"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-[14px] font-medium text-[#1D1D1F] group-hover:text-[#007AFF]">
+                      <p className="truncate text-[14px] font-medium text-ink group-hover:text-ink">
                         {issue.code} · {issue.title}
                       </p>
-                      <p className="text-[12.5px] text-[#6E6E73]">
+                      <p className="text-[12.5px] text-ink-3">
                         Reported {formatDate(issue.reportedAt)} · {issue.reportCount}{" "}
                         {issue.reportCount === 1 ? "report" : "reports"}
                       </p>
@@ -284,7 +284,7 @@ export default async function WorkProjectPage({
                       <Badge tone={issueStatusTone(issue.status)} dot>
                         {ISSUE_STATUS_LABELS[issue.status]}
                       </Badge>
-                      <ArrowUpRight className="h-4 w-4 text-[#86868B]" aria-hidden="true" />
+                      <ArrowUpRight className="h-4 w-4 text-ink-3" aria-hidden="true" />
                     </span>
                   </Link>
                 </li>

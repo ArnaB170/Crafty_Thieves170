@@ -102,8 +102,8 @@ function Chip({
       aria-current={active ? "true" : undefined}
       className={`rounded-full px-3 py-1 text-[12px] font-medium transition-all active:scale-[0.98] ${
         active
-          ? "bg-[#1D1D1F] text-white shadow-sm"
-          : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08] hover:text-[#1D1D1F]"
+          ? "bg-ink text-white"
+          : "bg-paper-2 text-ink-2 hover:bg-black/[0.08] hover:text-ink"
       }`}
     >
       {children}
@@ -170,9 +170,9 @@ export default async function OverviewPage({
 
   const unspent = Math.max(0, budgets.allocatedBdt - budgets.reportedBdt);
   const spendSplit = [
-    { label: "Verified spend", value: budgets.verifiedBdt, fill: "#34C759" },
-    { label: "Reported, unverified", value: budgets.unverifiedBdt, fill: "#FF9500" },
-    { label: "Unspent", value: unspent, fill: "#007AFF" },
+    { label: "Verified spend", value: budgets.verifiedBdt, fill: "#15140F" },
+    { label: "Reported, unverified", value: budgets.unverifiedBdt, fill: "#A3141C" },
+    { label: "Unspent", value: unspent, fill: "#D8D2C4" },
   ];
 
   const categoryRows = categories.map((row) => ({
@@ -201,12 +201,12 @@ export default async function OverviewPage({
           description={`The full picture. Every number below is calculated from ${allIssues.length} civic issue records and ${PROJECTS.length} public works. None are typed in.`}
           actions={
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="rounded-full border border-black/[0.07] bg-white px-3 py-1.5 text-[12px] font-medium text-[#6E6E73] tabular-nums">
+              <span className="rounded-full border border-black/[0.07] bg-white px-3 py-1.5 text-[12px] font-medium text-ink-3 tabular-nums">
                 Snapshot · 22 Jul 2025
               </span>
               <Link
                 href="/city-explorer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)] transition-all hover:bg-[#0066D6] active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white transition-all hover:bg-ink-2 active:scale-[0.98]"
               >
                 <MapIcon className="h-3.5 w-3.5" />
                 Explore 3D City
@@ -250,7 +250,7 @@ export default async function OverviewPage({
               icon={<Filter className="h-4 w-4" />}
             />
             {hasFilters ? (
-              <Link href={withArea({})} className="text-[12.5px] font-medium text-[#007AFF] hover:underline">
+              <Link href={withArea({})} className="text-[12.5px] font-medium text-ink hover:underline">
                 Reset filters
               </Link>
             ) : null}
@@ -258,7 +258,7 @@ export default async function OverviewPage({
 
           <div className="flex flex-col gap-2.5 pt-1">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="w-20 shrink-0 text-[12px] font-medium text-[#6E6E73]">Period</span>
+              <span className="w-20 shrink-0 text-[12px] font-medium text-ink-3">Period</span>
               {PERIOD_OPTIONS.map((option) => (
                 <Chip
                   key={option.key}
@@ -275,7 +275,7 @@ export default async function OverviewPage({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="w-20 shrink-0 text-[12px] font-medium text-[#6E6E73]">Sector</span>
+              <span className="w-20 shrink-0 text-[12px] font-medium text-ink-3">Sector</span>
               <Chip
                 href={withArea({
                   period: period === "all" ? undefined : period,
@@ -301,7 +301,7 @@ export default async function OverviewPage({
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="w-20 shrink-0 text-[12px] font-medium text-[#6E6E73]">Category</span>
+              <span className="w-20 shrink-0 text-[12px] font-medium text-ink-3">Category</span>
               <Chip
                 href={withArea({
                   period: period === "all" ? undefined : period,
@@ -442,19 +442,19 @@ export default async function OverviewPage({
               actions={
                 <Link
                   href="/money-tracker"
-                  className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#007AFF] hover:underline"
+                  className="inline-flex items-center gap-1 text-[12.5px] font-medium text-ink hover:underline"
                 >
                   Full tracker <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               }
             />
 
-            <div className="ct-surface-inset rounded-[16px] p-4">
+            <div className="ct-surface-inset rounded-card p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-[13px] text-[#48484A] tabular-nums">
+                <p className="text-[13px] text-ink-2 tabular-nums">
                   {formatBdt(budgets.reportedBdt)} reported of {formatBdt(budgets.allocatedBdt)}
                 </p>
-                <p className="text-[15px] font-semibold text-[#0055CC] tabular-nums">
+                <p className="text-[15px] font-semibold text-ink tabular-nums">
                   {formatPercent(budgets.reportedUtilisationPercent)}
                 </p>
               </div>
@@ -466,15 +466,15 @@ export default async function OverviewPage({
                   height="h-3"
                 />
               </div>
-              <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-[#6E6E73]">
+              <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-ink-3">
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#34C759]" /> Verified
+                  <span className="h-2.5 w-2.5 rounded-full bg-st-fixed" /> Verified
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="ct-hatch h-2.5 w-2.5 rounded-sm" /> Unverified
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#E5E7EB]" /> Unspent
+                  <span className="h-2.5 w-2.5 rounded-full bg-paper-2" /> Unspent
                 </span>
               </div>
             </div>
@@ -487,20 +487,20 @@ export default async function OverviewPage({
                   <Link
                     key={project.id}
                     href={`/public-projects/${project.id}`}
-                    className="block rounded-[14px] border border-black/[0.06] bg-[#F9FAFB] p-3.5 transition-colors hover:bg-[#F0F2F5]"
+                    className="block rounded-card border border-black/[0.06] bg-paper p-3.5 transition-colors hover:bg-paper-2"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[12px] font-semibold text-[#0055CC] tabular-nums">
+                      <span className="text-[12px] font-semibold text-ink tabular-nums">
                         {project.code}
                       </span>
                       <Badge tone={projectStatusTone(project.status)} dot>
                         {PROJECT_STATUS_LABELS[project.status]}
                       </Badge>
                     </div>
-                    <p className="mt-1 truncate text-[13.5px] font-semibold text-[#1D1D1F]">
+                    <p className="mt-1 truncate text-[13.5px] font-semibold text-ink">
                       {project.name}
                     </p>
-                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#6E6E73] tabular-nums">
+                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-ink-3 tabular-nums">
                       <span className={TONES.warn.label}>
                         {getProjectOverdueDays(project)} days overdue
                       </span>
@@ -518,10 +518,10 @@ export default async function OverviewPage({
               icon={<FileWarning className="h-4 w-4" />}
             />
 
-            <div className="ct-surface-inset rounded-[16px] p-4">
+            <div className="ct-surface-inset rounded-card p-4">
               <div className="flex items-baseline justify-between">
-                <p className="text-[12.5px] font-medium text-[#6E6E73]">Verified evidence</p>
-                <p className="text-[20px] font-semibold text-[#1A7F37] tabular-nums">
+                <p className="text-[12.5px] font-medium text-ink-3">Verified evidence</p>
+                <p className="text-[20px] font-semibold text-st-fixed tabular-nums">
                   {formatPercent(evidence.verifiedPercent, 0)}
                 </p>
               </div>
@@ -531,7 +531,7 @@ export default async function OverviewPage({
                 className="mt-2.5"
                 label={`${evidence.evidenceVerified} of ${evidence.evidenceTotal} evidence items verified`}
               />
-              <p className="mt-2 text-[12px] text-[#6E6E73] tabular-nums">
+              <p className="mt-2 text-[12px] text-ink-3 tabular-nums">
                 {evidence.evidenceVerified} of {evidence.evidenceTotal} archive items verified
               </p>
             </div>
@@ -554,8 +554,8 @@ export default async function OverviewPage({
               />
             </dl>
 
-            <div className="rounded-[14px] border border-[#FF9500]/25 bg-[#FF9500]/[0.07] p-3.5">
-              <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#B25000]">
+            <div className="rounded-card border border-st-open/25 bg-st-open/[0.07] p-3.5">
+              <p className="flex items-center gap-1.5 text-[12px] font-semibold text-st-open">
                 <ShieldCheck className="h-3.5 w-3.5" /> Missing financial evidence
               </p>
               <ul className="mt-2 space-y-1.5">
@@ -563,9 +563,9 @@ export default async function OverviewPage({
                   <li key={project.id}>
                     <Link
                       href={`/public-projects/${project.id}`}
-                      className="block text-[12.5px] text-[#1D1D1F] hover:text-[#007AFF]"
+                      className="block text-[12.5px] text-ink hover:text-ink"
                     >
-                      <span className="font-semibold text-[#0055CC] tabular-nums">
+                      <span className="font-semibold text-ink tabular-nums">
                         {project.code}
                       </span>{" "}
                       <span className="line-clamp-1">{project.name}</span>
@@ -588,14 +588,14 @@ export default async function OverviewPage({
             tabIndex={0}
             role="region"
             aria-label="Sector comparison table"
-            className="ct-scroll overflow-x-auto rounded-[14px] border border-black/[0.06]"
+            className="ct-scroll overflow-x-auto rounded-card border border-black/[0.06]"
           >
             <table className="w-full min-w-[760px] border-collapse text-left">
               <caption className="sr-only">
                 Sector comparison of open issues, per-100k rates, recurring sites, projects, and reported spend
               </caption>
-              <thead className="sticky top-0 z-10 bg-[#F9FAFB]">
-                <tr className="border-b border-black/[0.06] text-[12px] font-medium text-[#6E6E73]">
+              <thead className="sticky top-0 z-10 bg-paper">
+                <tr className="border-b border-black/[0.06] text-[12px] font-medium text-ink-3">
                   <th scope="col" className="px-4 py-2.5">Sector</th>
                   <th scope="col" className="px-4 py-2.5">Open issues</th>
                   <th scope="col" className="px-4 py-2.5">Per 100k</th>
@@ -606,16 +606,16 @@ export default async function OverviewPage({
               </thead>
               <tbody className="divide-y divide-black/[0.05] bg-white">
                 {sectors.map((row) => (
-                  <tr key={row.sector.id} className="transition-colors hover:bg-[#F9FAFB]">
+                  <tr key={row.sector.id} className="transition-colors hover:bg-paper">
                     <th scope="row" className="px-4 py-3 font-normal">
                       <Link
                         href={withArea({ sector: row.sector.id })}
                         className="group inline-flex items-center gap-2"
                       >
-                        <span className="text-[12px] font-semibold text-[#0055CC] tabular-nums">
+                        <span className="text-[12px] font-semibold text-ink tabular-nums">
                           {row.sector.code}
                         </span>
-                        <span className="text-[13px] font-medium text-[#1D1D1F] group-hover:text-[#007AFF]">
+                        <span className="text-[13px] font-medium text-ink group-hover:text-ink">
                           {row.sector.name}
                         </span>
                       </Link>
@@ -624,25 +624,25 @@ export default async function OverviewPage({
                       <div className="flex items-center gap-2.5">
                         <div className="h-1.5 w-20 overflow-hidden rounded-full bg-black/[0.06]">
                           <div
-                            className="h-full rounded-full bg-[#FF3B30]"
+                            className="h-full rounded-full bg-gap"
                             style={{ width: `${(row.openIssues / maxSectorOpen) * 100}%` }}
                           />
                         </div>
-                        <span className="text-[12.5px] text-[#1D1D1F] tabular-nums">
+                        <span className="text-[12.5px] text-ink tabular-nums">
                           {row.openIssues} / {row.issueCount}
                         </span>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-[12.5px] text-[#48484A] tabular-nums">
+                    <td className="px-4 py-3 text-[12.5px] text-ink-2 tabular-nums">
                       {row.openIssuesPer100k.toFixed(1)}
                     </td>
-                    <td className="px-4 py-3 text-[12.5px] text-[#48484A] tabular-nums">
+                    <td className="px-4 py-3 text-[12.5px] text-ink-2 tabular-nums">
                       {row.recurringClusters}
                     </td>
-                    <td className="px-4 py-3 text-[12.5px] text-[#48484A] tabular-nums">
+                    <td className="px-4 py-3 text-[12.5px] text-ink-2 tabular-nums">
                       {row.projectCount}
                     </td>
-                    <td className="px-4 py-3 text-right text-[12.5px] font-semibold text-[#1D1D1F] tabular-nums">
+                    <td className="px-4 py-3 text-right text-[12.5px] font-semibold text-ink tabular-nums">
                       {formatBdtCompact(row.reportedBdt)}
                     </td>
                   </tr>
@@ -658,7 +658,7 @@ export default async function OverviewPage({
             <FindingsFeed findings={findings} limit={3} />
             <Link
               href="/ai-investigation"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#007AFF] shadow-sm transition-all hover:bg-[#F9FAFB]"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 py-2.5 text-[13px] font-semibold text-ink transition-all hover:bg-paper"
             >
               <Sparkles className="h-3.5 w-3.5" /> Open AI Investigation Engine
               <ArrowRight className="h-3.5 w-3.5" />
@@ -672,7 +672,7 @@ export default async function OverviewPage({
               icon={<TrendingUp className="h-4 w-4" />}
             />
             {activity.length === 0 ? (
-              <p className="rounded-[14px] bg-[#F5F5F7] px-4 py-8 text-center text-[13px] text-[#6E6E73]">
+              <p className="rounded-card bg-paper-2 px-4 py-8 text-center text-[13px] text-ink-3">
                 No status changes were recorded in this period.
               </p>
             ) : (
@@ -687,19 +687,19 @@ export default async function OverviewPage({
                       <div className="flex flex-wrap items-center gap-2 text-[12px]">
                         <Link
                           href={`/civic-issues/${event.issueId}`}
-                          className="font-semibold text-[#0055CC] hover:underline tabular-nums"
+                          className="font-semibold text-ink hover:underline tabular-nums"
                         >
                           {event.issueCode}
                         </Link>
-                        <span className="text-[#6E6E73] tabular-nums">{formatDate(event.at)}</span>
+                        <span className="text-ink-3 tabular-nums">{formatDate(event.at)}</span>
                         <Badge tone={tone}>{ISSUE_STATUS_LABELS[event.status]}</Badge>
                         {event.actorName ? (
-                          <span className="text-[11.5px] font-medium text-[#6E6E73]">
+                          <span className="text-[11.5px] font-medium text-ink-3">
                             by {event.actorName}
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-[#48484A]">
+                      <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-ink-2">
                         {event.note}
                       </p>
                     </li>

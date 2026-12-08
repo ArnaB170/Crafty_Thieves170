@@ -66,14 +66,14 @@ export default function IssueStatusControls({
 
   if (!currentUser) {
     return (
-      <div className="flex flex-col gap-3 rounded-[14px] border border-black/[0.06] bg-[#F5F5F7] p-3.5">
-        <p className="text-[12.5px] leading-relaxed text-[#48484A]">
+      <div className="flex flex-col gap-3 rounded-card border border-black/[0.06] bg-paper-2 p-3.5">
+        <p className="text-[12.5px] leading-relaxed text-ink-2">
           Status transitions append an individual attribution stamp to the permanent audit trail.
           Sign in to record an official or community update.
         </p>
         <Link
           href={`/login?next=/civic-issues/${issueId}`}
-          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[12.5px] font-semibold text-white shadow-xs transition-all hover:bg-[#0066D6]"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12.5px] font-semibold text-white transition-all hover:bg-ink-2"
         >
           <LogIn className="h-3.5 w-3.5" />
           Sign in to update status
@@ -84,21 +84,21 @@ export default function IssueStatusControls({
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-2 rounded-[12px] bg-[#F5F5F7] px-3 py-2">
+      <div className="flex items-center justify-between gap-2 rounded-card bg-paper-2 px-3 py-2">
         <div className="flex min-w-0 items-center gap-2">
           <UserAvatar
             initials={currentUser.initials}
             color={currentUser.avatarColor}
             size="xs"
           />
-          <span className="truncate text-[12px] font-medium text-[#1D1D1F]">
+          <span className="truncate text-[12px] font-medium text-ink">
             {currentUser.name}
           </span>
         </div>
         <RolePill role={currentUser.role} />
       </div>
       <fieldset>
-        <legend className="text-[12px] font-medium text-[#6E6E73]">Move to status</legend>
+        <legend className="text-[12px] font-medium text-ink-3">Move to status</legend>
         <div className="mt-2 grid grid-cols-1 gap-1.5">
           {ISSUE_STATUS_ORDER.map((option) => {
             const active = status === option;
@@ -109,10 +109,10 @@ export default function IssueStatusControls({
                 type="button"
                 onClick={() => setStatus(option)}
                 aria-pressed={active}
-                className={`flex items-center justify-between gap-2 rounded-[12px] border px-3 py-2 text-left text-[13px] font-medium transition-all cursor-pointer ${
+                className={`flex items-center justify-between gap-2 rounded-card border px-3 py-2 text-left text-[13px] font-medium transition-all cursor-pointer ${
                   active
-                    ? "border-[#007AFF] bg-[#007AFF]/[0.08] text-[#0055CC]"
-                    : "border-black/[0.06] bg-[#F5F5F7] text-[#1D1D1F] hover:bg-black/[0.06]"
+                    ? "border-ink bg-ink/[0.08] text-ink"
+                    : "border-black/[0.06] bg-paper-2 text-ink hover:bg-black/[0.06]"
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -120,9 +120,9 @@ export default function IssueStatusControls({
                   {ISSUE_STATUS_LABELS[option]}
                 </span>
                 {option === currentStatus ? (
-                  <span className="text-[11px] font-medium text-[#86868B]">Current</span>
+                  <span className="text-[11px] font-medium text-ink-3">Current</span>
                 ) : active ? (
-                  <Check className="h-3.5 w-3.5 text-[#007AFF]" />
+                  <Check className="h-3.5 w-3.5 text-ink" />
                 ) : null}
               </button>
             );
@@ -131,25 +131,25 @@ export default function IssueStatusControls({
       </fieldset>
 
       <label className="flex flex-col gap-1.5">
-        <span className="text-[12px] font-medium text-[#6E6E73]">Note for the record</span>
+        <span className="text-[12px] font-medium text-ink-3">Note for the record</span>
         <textarea
           value={note}
           onChange={(event) => setNote(event.target.value)}
           rows={2}
           maxLength={500}
           placeholder="Describe what changed and why…"
-          className="w-full resize-none rounded-[12px] border border-black/[0.08] bg-[#F5F5F7] px-3 py-2 text-[13px] text-[#1D1D1F] placeholder:text-[#86868B] transition-colors focus:border-[#007AFF] focus:bg-white focus:outline-none"
+          className="w-full resize-none rounded-card border border-black/[0.08] bg-paper-2 px-3 py-2 text-[13px] text-ink placeholder:text-ink-3 transition-colors focus:border-ink focus:bg-white focus:outline-none"
         />
       </label>
 
       {error ? (
-        <p className="rounded-[12px] border border-[#FF3B30]/20 bg-[#FF3B30]/[0.08] px-3 py-2 text-[12px] text-[#C9241B]">
+        <p className="rounded-card border border-gap/20 bg-gap/[0.08] px-3 py-2 text-[12px] text-gap">
           {error}
         </p>
       ) : null}
 
       {saved ? (
-        <p className="rounded-[12px] border border-[#34C759]/25 bg-[#34C759]/[0.1] px-3 py-2 text-[12px] text-[#1A7F37]">
+        <p className="rounded-card border border-st-fixed/25 bg-st-fixed/[0.1] px-3 py-2 text-[12px] text-st-fixed">
           Status recorded and appended to permanent history.
         </p>
       ) : null}
@@ -157,7 +157,7 @@ export default function IssueStatusControls({
       <button
         type="submit"
         disabled={saving}
-        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-sm transition-all hover:bg-[#0066D6] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+        className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white transition-all hover:bg-ink-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
       >
         {saving ? (
           <>

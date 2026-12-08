@@ -88,10 +88,10 @@ export default async function AiInvestigationPage({
       <FindingsFeed findings={findings} limit={10} />
 
       <div className="pt-2">
-        <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+        <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
           Deep-dive Investigation
         </h2>
-        <p className="mt-1 text-[13.5px] text-[#6E6E73]">
+        <p className="mt-1 text-[13.5px] text-ink-3">
           Pick a featured case or any sanctioned work for a full evidence trail and verification checklist.
         </p>
       </div>

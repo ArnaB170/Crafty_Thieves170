@@ -181,27 +181,27 @@ export default function InvestigationWorkbench({
               type="button"
               onClick={() => void run(example.projectId)}
               disabled={loadingId === example.projectId}
-              className={`group ct-surface flex flex-col gap-2 rounded-[18px] p-4 text-left transition-all cursor-pointer active:scale-[0.99] disabled:opacity-60 ${
+              className={`group ct-surface flex flex-col gap-2 rounded-card p-4 text-left transition-all cursor-pointer active:scale-[0.99] disabled:opacity-60 ${
                 isSelected
-                  ? "ring-2 ring-[#007AFF]"
-                  : "hover:-translate-y-0.5 hover:shadow-md"
+                  ? "ring-2 ring-ink"
+                  : "hover:-translate-y-0.5"
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[12px] font-semibold text-[#0055CC] tabular-nums">
+                <span className="text-[12px] font-semibold text-ink tabular-nums">
                   {example.code}
                 </span>
                 <Badge tone={example.tone} dot>
                   {example.badge}
                 </Badge>
               </div>
-              <p className="text-[14px] font-semibold text-[#1D1D1F] group-hover:text-[#007AFF]">
+              <p className="text-[14px] font-semibold text-ink group-hover:text-ink">
                 {example.title}
               </p>
-              <p className="text-[12.5px] leading-relaxed text-[#6E6E73]">
+              <p className="text-[12.5px] leading-relaxed text-ink-3">
                 {example.subtitle}
               </p>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-1 text-[12px] font-semibold text-[#007AFF]">
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-1 text-[12px] font-semibold text-ink">
                 <Sparkles className="h-3.5 w-3.5" /> Run investigation
               </span>
             </button>
@@ -230,26 +230,26 @@ export default function InvestigationWorkbench({
                     type="button"
                     onClick={() => setSelectedId(project.id)}
                     className={`flex w-full flex-col gap-1 px-4 py-3 text-left transition-colors cursor-pointer ${
-                      active ? "bg-[#007AFF]/[0.08]" : "hover:bg-[#F9FAFB]"
+                      active ? "bg-ink/[0.08]" : "hover:bg-paper"
                     }`}
                   >
                     <span className="flex items-center justify-between gap-2">
-                      <span className="text-[12px] font-semibold text-[#0055CC] tabular-nums">
+                      <span className="text-[12px] font-semibold text-ink tabular-nums">
                         {project.code}
                       </span>
                       <span className="flex items-center gap-1.5">
                         {analysed ? (
-                          <Check className="h-3.5 w-3.5 text-[#34C759]" aria-label="Report available" />
+                          <Check className="h-3.5 w-3.5 text-st-fixed" aria-label="Report available" />
                         ) : null}
                         <Badge tone={projectStatusTone(project.status)}>
                           {PROJECT_STATUS_LABELS[project.status]}
                         </Badge>
                       </span>
                     </span>
-                    <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-[#1D1D1F]">
+                    <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-ink">
                       {project.name}
                     </span>
-                    <span className="text-[11.5px] text-[#6E6E73] tabular-nums">
+                    <span className="text-[11.5px] text-ink-3 tabular-nums">
                       {projectSector?.code ?? project.sectorId} · {formatBdtCompact(project.allocatedBudgetBdt)} ·{" "}
                       {project.verifiedProgressPercent}% built
                     </span>
@@ -266,7 +266,7 @@ export default function InvestigationWorkbench({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[#007AFF]/[0.1] px-2.5 py-0.5 text-[12px] font-semibold text-[#0055CC] tabular-nums">
+                  <span className="rounded-full bg-ink/[0.1] px-2.5 py-0.5 text-[12px] font-semibold text-ink tabular-nums">
                     {selected.code}
                   </span>
                   <Badge tone={projectStatusTone(selected.status)} dot>
@@ -274,17 +274,17 @@ export default function InvestigationWorkbench({
                   </Badge>
                   {overdue > 0 ? <Badge tone="warn">{overdue}d overdue</Badge> : null}
                 </div>
-                <h2 className="mt-2 text-[18px] font-semibold tracking-[-0.02em] leading-snug text-[#1D1D1F]">
+                <h2 className="mt-2 text-[18px] font-semibold tracking-[-0.02em] leading-snug text-ink">
                   {selected.name}
                 </h2>
-                <p className="mt-0.5 text-[12.5px] text-[#6E6E73]">{selected.authority}</p>
+                <p className="mt-0.5 text-[12.5px] text-ink-3">{selected.authority}</p>
               </div>
 
               <button
                 type="button"
                 onClick={() => void run()}
                 disabled={isLoading}
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)] transition-all hover:bg-[#0066D6] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white transition-all hover:bg-ink-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
               >
                 {isLoading ? (
                   <>
@@ -300,13 +300,13 @@ export default function InvestigationWorkbench({
               </button>
             </div>
 
-            <div className="ct-surface-inset rounded-[16px] p-3.5">
+            <div className="ct-surface-inset rounded-card p-3.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-[12.5px] text-[#48484A] tabular-nums">
+                <p className="text-[12.5px] text-ink-2 tabular-nums">
                   {formatBdtCompact(budget.reported)} reported of{" "}
                   {formatBdtCompact(budget.allocated)} allocated
                 </p>
-                <p className="text-[13px] font-semibold text-[#0055CC] tabular-nums">
+                <p className="text-[13px] font-semibold text-ink tabular-nums">
                   {formatPercent(budget.reportedPercent)}
                 </p>
               </div>
@@ -318,7 +318,7 @@ export default function InvestigationWorkbench({
                 />
               </div>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[12px] tabular-nums">
-                <span className="text-[#6E6E73]">
+                <span className="text-ink-3">
                   Verified physical progress {selected.verifiedProgressPercent}%
                 </span>
                 <span className={budget.verified === undefined ? TONES.warn.label : TONES.ok.label}>
@@ -331,15 +331,15 @@ export default function InvestigationWorkbench({
           </Panel>
 
           {error && !isLoading ? (
-            <Panel className="border-[#FF3B30]/25 bg-[#FF3B30]/[0.05] p-5">
-              <p className="flex items-center gap-2 text-[14px] font-semibold text-[#C9241B]">
+            <Panel className="border-gap/25 bg-gap/[0.05] p-5">
+              <p className="flex items-center gap-2 text-[14px] font-semibold text-gap">
                 <AlertCircle className="h-4 w-4" /> Investigation failed
               </p>
-              <p className="mt-1 text-[13px] text-[#48484A]">{error}</p>
+              <p className="mt-1 text-[13px] text-ink-2">{error}</p>
               <button
                 type="button"
                 onClick={() => void run()}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#FF3B30] px-4 py-1.5 text-[12.5px] font-semibold text-white hover:opacity-90 cursor-pointer"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-gap px-4 py-1.5 text-[12.5px] font-semibold text-white hover:opacity-90 cursor-pointer"
               >
                 <RefreshCw className="h-3.5 w-3.5" /> Retry
               </button>
@@ -353,37 +353,37 @@ export default function InvestigationWorkbench({
                 description="Every finding is derived directly from stored records."
                 icon={<HelpCircle className="h-4 w-4" />}
               />
-              <ul className="mt-3.5 space-y-2.5 text-[13px] leading-relaxed text-[#48484A]">
+              <ul className="mt-3.5 space-y-2.5 text-[13px] leading-relaxed text-ink-2">
                 <li className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#007AFF]" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
                   <span>
-                    <strong className="text-[#1D1D1F]">Recurring problems</strong> — counts separate
+                    <strong className="text-ink">Recurring problems</strong> — counts separate
                     issues recorded at the same physical location and the citizen reports behind them.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#007AFF]" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
                   <span>
-                    <strong className="text-[#1D1D1F]">Schedule slip</strong> — compares each
+                    <strong className="text-ink">Schedule slip</strong> — compares each
                     milestone&apos;s planned date with what was actually recorded.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#007AFF]" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
                   <span>
-                    <strong className="text-[#1D1D1F]">Spending anomalies</strong> — separates
+                    <strong className="text-ink">Spending anomalies</strong> — separates
                     reported expenditure from independently verified expenditure.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#007AFF]" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />
                   <span>
-                    <strong className="text-[#1D1D1F]">Evidence gaps</strong> — flags conclusions the
+                    <strong className="text-ink">Evidence gaps</strong> — flags conclusions the
                     archive cannot currently support.
                   </span>
                 </li>
               </ul>
-              <p className="mt-4 rounded-[14px] border border-[#FF9500]/20 bg-[#FF9500]/[0.07] p-3 text-[12px] leading-relaxed text-[#B25000]">
+              <p className="mt-4 rounded-card border border-st-open/20 bg-st-open/[0.07] p-3 text-[12px] leading-relaxed text-st-open">
                 Findings describe record inconsistencies only. They are not allegations against any
                 authority and require independent verification.
               </p>
@@ -392,8 +392,8 @@ export default function InvestigationWorkbench({
 
           {isLoading ? (
             <Panel className="flex flex-col gap-3 p-5">
-              <div className="flex items-center gap-2 text-[13px] font-medium text-[#007AFF]">
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#007AFF] border-t-transparent" />
+              <div className="flex items-center gap-2 text-[13px] font-medium text-ink">
+                <span className="h-4 w-4 animate-spin rounded-full border-2 border-ink border-t-transparent" />
                 Auditing {selected.code}…
               </div>
               {[92, 100, 84, 96, 70].map((width, index) => (
@@ -412,8 +412,8 @@ export default function InvestigationWorkbench({
                 <span
                   className={`rounded-full px-3 py-1 text-[11.5px] font-medium ${
                     report.source === "gemini"
-                      ? "bg-[#007AFF]/[0.1] text-[#0055CC]"
-                      : "bg-black/[0.05] text-[#48484A]"
+                      ? "bg-ink/[0.1] text-ink"
+                      : "bg-black/[0.05] text-ink-2"
                   }`}
                 >
                   {report.source === "gemini"
@@ -434,51 +434,51 @@ export default function InvestigationWorkbench({
                   >
                     {report.riskLevel.charAt(0) + report.riskLevel.slice(1).toLowerCase()} risk
                   </Badge>
-                  <span className="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[11.5px] font-medium text-[#48484A] tabular-nums">
+                  <span className="rounded-full bg-paper-2 px-2.5 py-0.5 text-[11.5px] font-medium text-ink-2 tabular-nums">
                     {report.confidenceScore}% confidence
                   </span>
                 </div>
               </div>
 
-              <div className="rounded-[16px] bg-[#F5F5F7] p-4">
-                <h3 className="text-[16px] font-semibold tracking-[-0.015em] leading-snug text-[#1D1D1F]">
+              <div className="rounded-card bg-paper-2 p-4">
+                <h3 className="text-[16px] font-semibold tracking-[-0.015em] leading-snug text-ink">
                   {report.headline}
                 </h3>
-                <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#48484A]">
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-2">
                   {report.executiveSummary}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div className="rounded-[14px] border border-black/[0.06] bg-white p-3.5">
-                  <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1D1D1F]">
-                    <Wrench className="h-3.5 w-3.5 text-[#007AFF]" /> Recurrence
+                <div className="rounded-card border border-black/[0.06] bg-white p-3.5">
+                  <p className="flex items-center gap-1.5 text-[12px] font-semibold text-ink">
+                    <Wrench className="h-3.5 w-3.5 text-ink" /> Recurrence
                   </p>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#48484A]">
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-2">
                     {report.repairHistoryAnalysis}
                   </p>
                 </div>
-                <div className="rounded-[14px] border border-black/[0.06] bg-white p-3.5">
-                  <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1D1D1F]">
-                    <RefreshCw className="h-3.5 w-3.5 text-[#007AFF]" /> Schedule
+                <div className="rounded-card border border-black/[0.06] bg-white p-3.5">
+                  <p className="flex items-center gap-1.5 text-[12px] font-semibold text-ink">
+                    <RefreshCw className="h-3.5 w-3.5 text-ink" /> Schedule
                   </p>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#48484A]">
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-2">
                     {report.delayAnalysis}
                   </p>
                 </div>
-                <div className="rounded-[14px] border border-black/[0.06] bg-white p-3.5">
-                  <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1D1D1F]">
-                    <Coins className="h-3.5 w-3.5 text-[#007AFF]" /> Money
+                <div className="rounded-card border border-black/[0.06] bg-white p-3.5">
+                  <p className="flex items-center gap-1.5 text-[12px] font-semibold text-ink">
+                    <Coins className="h-3.5 w-3.5 text-ink" /> Money
                   </p>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#48484A]">
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-2">
                     {report.budgetAnalysis}
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-[14px] border border-black/[0.06] bg-[#F9FAFB] p-4">
-                <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#1D1D1F]">
-                  <CalendarClock className="h-3.5 w-3.5 text-[#007AFF]" /> Timeline · Planned vs. recorded
+              <div className="rounded-card border border-black/[0.06] bg-paper p-4">
+                <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink">
+                  <CalendarClock className="h-3.5 w-3.5 text-ink" /> Timeline · Planned vs. recorded
                 </p>
                 <ol className="mt-2.5 space-y-1.5">
                   {selected.milestones.map((milestone) => {
@@ -497,11 +497,11 @@ export default function InvestigationWorkbench({
                         key={milestone.id}
                         className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-[12.5px]"
                       >
-                        <span className="flex min-w-0 items-center gap-2 text-[#1D1D1F]">
+                        <span className="flex min-w-0 items-center gap-2 text-ink">
                           <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${dot}`} />
                           <span className="truncate font-medium">{milestone.title}</span>
                         </span>
-                        <span className="shrink-0 text-[#6E6E73] tabular-nums">
+                        <span className="shrink-0 text-ink-3 tabular-nums">
                           {formatDate(milestone.plannedDate)}
                           {milestone.actualDate
                             ? ` → ${formatDate(milestone.actualDate)}${late}`
@@ -513,14 +513,14 @@ export default function InvestigationWorkbench({
                 </ol>
               </div>
 
-              <div className="rounded-[14px] border border-[#FF9500]/25 bg-[#FF9500]/[0.07] p-4">
-                <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#B25000]">
+              <div className="rounded-card border border-st-open/25 bg-st-open/[0.07] p-4">
+                <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-st-open">
                   <AlertCircle className="h-3.5 w-3.5" /> Observed inconsistencies
                 </p>
                 <ul className="mt-2 space-y-1.5">
                   {report.inconsistencies.map((item, index) => (
-                    <li key={index} className="flex items-start gap-2 text-[13px] text-[#1D1D1F]">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF9500]" />
+                    <li key={index} className="flex items-start gap-2 text-[13px] text-ink">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-st-open" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -528,20 +528,20 @@ export default function InvestigationWorkbench({
               </div>
 
               <div>
-                <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#1D1D1F]">
-                  <FileSearch className="h-3.5 w-3.5 text-[#007AFF]" /> Evidence ({report.evidenceCitations.length})
+                <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink">
+                  <FileSearch className="h-3.5 w-3.5 text-ink" /> Evidence ({report.evidenceCitations.length})
                 </p>
                 <div className="mt-2 space-y-2">
                   {report.evidenceCitations.map((citation, index) => (
                     <div
                       key={index}
-                      className="rounded-[14px] border border-black/[0.06] bg-[#F9FAFB] p-3.5"
+                      className="rounded-card border border-black/[0.06] bg-paper p-3.5"
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full bg-[#007AFF]/[0.1] px-2 py-0.5 text-[11px] font-semibold text-[#0055CC] tabular-nums">
+                        <span className="rounded-full bg-ink/[0.1] px-2 py-0.5 text-[11px] font-semibold text-ink tabular-nums">
                           {index + 1}
                         </span>
-                        <span className="text-[12.5px] font-semibold text-[#1D1D1F]">
+                        <span className="text-[12.5px] font-semibold text-ink">
                           {citation.label}
                         </span>
                         {citation.recordRefs?.length ? (
@@ -552,12 +552,12 @@ export default function InvestigationWorkbench({
                                 <Link
                                   key={ref}
                                   href={href}
-                                  className="text-[12px] font-medium text-[#007AFF] hover:underline tabular-nums"
+                                  className="text-[12px] font-medium text-ink hover:underline tabular-nums"
                                 >
                                   {ref}
                                 </Link>
                               ) : (
-                                <span key={ref} className="text-[12px] text-[#86868B] tabular-nums">
+                                <span key={ref} className="text-[12px] text-ink-3 tabular-nums">
                                   {ref}
                                 </span>
                               );
@@ -565,10 +565,10 @@ export default function InvestigationWorkbench({
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-[#1D1D1F]">
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-ink">
                         {citation.fact}
                       </p>
-                      <p className="mt-1 text-[12px] leading-relaxed text-[#6E6E73]">
+                      <p className="mt-1 text-[12px] leading-relaxed text-ink-3">
                         Why it matters: {citation.significance}
                       </p>
                     </div>
@@ -577,14 +577,14 @@ export default function InvestigationWorkbench({
               </div>
 
               {report.missingInformation?.length ? (
-                <div className="rounded-[14px] border border-black/[0.06] bg-[#F5F5F7] p-4">
-                  <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#1D1D1F]">
-                    <ShieldAlert className="h-3.5 w-3.5 text-[#FF9500]" /> Missing information
+                <div className="rounded-card border border-black/[0.06] bg-paper-2 p-4">
+                  <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink">
+                    <ShieldAlert className="h-3.5 w-3.5 text-st-open" /> Missing information
                   </p>
                   <ul className="mt-2 space-y-1.5">
                     {report.missingInformation.map((item, index) => (
-                      <li key={index} className="flex items-start gap-2 text-[12.5px] text-[#48484A]">
-                        <span className="text-[#FF9500]">—</span>
+                      <li key={index} className="flex items-start gap-2 text-[12.5px] text-ink-2">
+                        <span className="text-st-open">—</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -592,14 +592,14 @@ export default function InvestigationWorkbench({
                 </div>
               ) : null}
 
-              <div className="rounded-[14px] border border-black/[0.06] bg-[#F5F5F7] p-4">
-                <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#1D1D1F]">
-                  <CheckSquare className="h-3.5 w-3.5 text-[#007AFF]" /> Recommended verification steps
+              <div className="rounded-card border border-black/[0.06] bg-paper-2 p-4">
+                <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink">
+                  <CheckSquare className="h-3.5 w-3.5 text-ink" /> Recommended verification steps
                 </p>
                 <ol className="mt-2 space-y-1.5">
                   {report.recommendedVerifySteps.map((step, index) => (
-                    <li key={index} className="flex items-start gap-2 text-[12.5px] text-[#48484A]">
-                      <span className="font-semibold text-[#007AFF] tabular-nums">{index + 1}.</span>
+                    <li key={index} className="flex items-start gap-2 text-[12.5px] text-ink-2">
+                      <span className="font-semibold text-ink tabular-nums">{index + 1}.</span>
                       <span>{step}</span>
                     </li>
                   ))}
@@ -610,16 +610,16 @@ export default function InvestigationWorkbench({
                 <button
                   type="button"
                   onClick={copySummary}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[12.5px] font-medium text-[#1D1D1F] transition-colors hover:bg-[#F5F5F7] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[12.5px] font-medium text-ink transition-colors hover:bg-paper-2 cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[#34C759]" />
-                      <span className="text-[#1A7F37]">Copied</span>
+                      <Check className="h-3.5 w-3.5 text-st-fixed" />
+                      <span className="text-st-fixed">Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5 text-[#007AFF]" />
+                      <Copy className="h-3.5 w-3.5 text-ink" />
                       Copy summary
                     </>
                   )}
@@ -627,7 +627,7 @@ export default function InvestigationWorkbench({
                 <PrintDossierButton label="Save dossier PDF" />
                 <Link
                   href={`/public-projects/${selected.id}`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[12.5px] font-semibold text-white transition-all hover:bg-[#0066D6]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12.5px] font-semibold text-white transition-all hover:bg-ink-2"
                 >
                   Open project ledger <ArrowRight className="h-3.5 w-3.5" />
                 </Link>

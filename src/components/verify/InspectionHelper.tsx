@@ -25,12 +25,12 @@ interface DraftPayload {
 function StepHeading({ n, title, hint }: { n: number; title: string; hint?: string }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#7C3AED] text-[13px] font-semibold text-white">
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-st-progress text-[13px] font-semibold text-white">
         {n}
       </span>
       <div>
-        <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">{title}</h3>
-        {hint ? <p className="mt-0.5 text-[13.5px] leading-relaxed text-[#6E6E73]">{hint}</p> : null}
+        <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-ink">{title}</h3>
+        {hint ? <p className="mt-0.5 text-[13.5px] leading-relaxed text-ink-3">{hint}</p> : null}
       </div>
     </div>
   );
@@ -141,14 +141,14 @@ export default function InspectionHelper({
   };
 
   const primary =
-    "inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#7C3AED] px-5 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(124,58,237,0.5)] transition-colors hover:bg-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer";
+    "inline-flex min-h-[44px] items-center gap-2 rounded-full bg-st-progress px-5 text-[14px] font-semibold text-white transition-colors hover:bg-st-progress disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer";
   const secondary =
-    "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 text-[14px] font-medium text-[#1D1D1F] transition-colors hover:bg-[#F5F5F7] disabled:opacity-60 cursor-pointer";
+    "inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 text-[14px] font-medium text-ink transition-colors hover:bg-paper-2 disabled:opacity-60 cursor-pointer";
 
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[13.5px] text-[#6E6E73]">Pick the language for anything we write for you.</p>
+        <p className="text-[13.5px] text-ink-3">Pick the language for anything we write for you.</p>
         <div role="group" aria-label="Language of the drafts" className="ct-segmented">
           {(["en", "bn"] as const).map((code) => (
             <button
@@ -169,7 +169,7 @@ export default function InspectionHelper({
         <div id="step-read">
           <StepHeading n={1} title="Before you go" hint="What the records say about this repair and this place." />
         </div>
-        <p className="rounded-[16px] bg-[#F5F5F7] p-4 text-[14.5px] leading-relaxed text-[#1D1D1F]">{brief}</p>
+        <p className="rounded-card bg-paper-2 p-4 text-[14.5px] leading-relaxed text-ink">{brief}</p>
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" onClick={() => void explain()} disabled={briefBusy} className={secondary}>
             {briefBusy ? (
@@ -179,7 +179,7 @@ export default function InspectionHelper({
             )}
             {briefBusy ? "Writing…" : "Explain it in simple words"}
           </button>
-          <p className="text-[12px] text-[#6E6E73]">
+          <p className="text-[12px] text-ink-3">
             {briefBy === "gemini"
               ? `Written by AI (${briefModel}). It describes the records. It does not tell you what to decide.`
               : "Written by fixed rules from the records."}
@@ -198,8 +198,8 @@ export default function InspectionHelper({
         </div>
         <ul className="flex flex-col gap-2.5">
           {lookFor.map((question, index) => (
-            <li key={question} className="rounded-[16px] border border-black/[0.07] bg-white p-3.5">
-              <p className="text-[14.5px] leading-snug text-[#1D1D1F]" id={`q-${index}`}>
+            <li key={question} className="rounded-card border border-black/[0.07] bg-white p-3.5">
+              <p className="text-[14.5px] leading-snug text-ink" id={`q-${index}`}>
                 {question}
               </p>
               <div role="group" aria-labelledby={`q-${index}`} className="mt-2.5 grid grid-cols-3 gap-2">
@@ -213,8 +213,8 @@ export default function InspectionHelper({
                       onClick={() => setAnswer(index, value)}
                       className={`min-h-[44px] rounded-full border px-3 text-[14px] font-medium transition-colors cursor-pointer ${
                         active
-                          ? "border-[#7C3AED] bg-[#7C3AED] text-white"
-                          : "border-black/[0.1] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]"
+                          ? "border-st-progress bg-st-progress text-white"
+                          : "border-black/[0.1] bg-white text-ink hover:bg-paper-2"
                       }`}
                     >
                       {label}
@@ -225,15 +225,15 @@ export default function InspectionHelper({
             </li>
           ))}
         </ul>
-        <label className="flex flex-col gap-1.5 text-[13.5px] font-medium text-[#1D1D1F]">
-          Anything else you noticed? <span className="font-normal text-[#6E6E73]">(optional)</span>
+        <label className="flex flex-col gap-1.5 text-[13.5px] font-medium text-ink">
+          Anything else you noticed? <span className="font-normal text-ink-3">(optional)</span>
           <textarea
             value={extra}
             onChange={(event) => setExtra(event.target.value)}
             rows={3}
             maxLength={400}
             placeholder="For example: the new patch is already cracking near the drain."
-            className="w-full rounded-[14px] border border-black/[0.08] bg-white px-3.5 py-3 text-[14.5px] leading-relaxed text-[#1D1D1F] placeholder:text-[#86868B] focus:border-[#7C3AED] focus:outline-none focus:ring-3 focus:ring-[#7C3AED]/15"
+            className="w-full rounded-card border border-black/[0.08] bg-white px-3.5 py-3 text-[14.5px] leading-relaxed text-ink placeholder:text-ink-3 focus:border-st-progress focus:outline-none focus:ring-3 focus:ring-st-progress/15"
           />
         </label>
       </section>
@@ -248,12 +248,12 @@ export default function InspectionHelper({
           />
         </div>
 
-        <label className="flex min-h-[44px] items-start gap-2.5 rounded-[14px] bg-[#F5F5F7] px-3.5 py-2.5 text-[14px] text-[#1D1D1F]">
+        <label className="flex min-h-[44px] items-start gap-2.5 rounded-card bg-paper-2 px-3.5 py-2.5 text-[14px] text-ink">
           <input
             type="checkbox"
             checked={declared}
             onChange={(event) => setDeclared(event.target.checked)}
-            className="mt-0.5 h-5 w-5 shrink-0 accent-[#7C3AED]"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-st-progress"
           />
           <span>
             I have no personal or money link to this repair or to the people who did it. I am
@@ -276,7 +276,7 @@ export default function InspectionHelper({
             {noteBusy ? "Writing…" : note ? "Write it again" : "Write my note"}
           </button>
           {answered === 0 || !declared ? (
-            <p className="text-[12.5px] text-[#6E6E73]">
+            <p className="text-[12.5px] text-ink-3">
               {answered === 0 ? "Answer at least one question. " : ""}
               {!declared ? "Tick the box above." : ""}
             </p>
@@ -285,16 +285,16 @@ export default function InspectionHelper({
 
         {note ? (
           <div className="flex flex-col gap-2">
-            <label className="flex flex-col gap-1.5 text-[13.5px] font-medium text-[#1D1D1F]">
+            <label className="flex flex-col gap-1.5 text-[13.5px] font-medium text-ink">
               Your note. Change anything you like.
               <textarea
                 value={note}
                 onChange={(event) => setNote(event.target.value)}
                 rows={10}
-                className="w-full rounded-[14px] border border-black/[0.08] bg-white px-3.5 py-3 text-[14.5px] leading-relaxed text-[#1D1D1F] focus:border-[#7C3AED] focus:outline-none focus:ring-3 focus:ring-[#7C3AED]/15"
+                className="w-full rounded-card border border-black/[0.08] bg-white px-3.5 py-3 text-[14.5px] leading-relaxed text-ink focus:border-st-progress focus:outline-none focus:ring-3 focus:ring-st-progress/15"
               />
             </label>
-            <p className="text-[12px] leading-relaxed text-[#6E6E73]">
+            <p className="text-[12px] leading-relaxed text-ink-3">
               {noteBy === "gemini"
                 ? `Tidied up by AI (${noteModel}) from your answers. `
                 : "Written by fixed rules from your answers. "}
@@ -320,18 +320,18 @@ export default function InspectionHelper({
           </button>
           {note ? (
             <button type="button" onClick={() => void copy()} className={secondary}>
-              {copied ? <Check className="h-4 w-4 text-[#1F9D4A]" /> : <Copy className="h-4 w-4" />}
+              {copied ? <Check className="h-4 w-4 text-st-fixed" /> : <Copy className="h-4 w-4" />}
               {copied ? "Copied" : "Copy the note"}
             </button>
           ) : null}
         </div>
       </section>
 
-      {notice ? <p className="text-[12.5px] text-[#7A4300]">{notice}</p> : null}
+      {notice ? <p className="text-[12.5px] text-st-open">{notice}</p> : null}
       {error ? (
         <p
           role="alert"
-          className="flex items-start gap-2 rounded-[14px] border border-[#FF3B30]/20 bg-[#FF3B30]/[0.08] px-3.5 py-2.5 text-[13px] text-[#C9241B]"
+          className="flex items-start gap-2 rounded-card border border-gap/20 bg-gap/[0.08] px-3.5 py-2.5 text-[13px] text-gap"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           {error}

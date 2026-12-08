@@ -13,9 +13,9 @@ const DEMO_TARGET_BY_ROLE: Record<UserRole, { userId: string; label: string }> =
 };
 
 const ROLE_ACCENT: Record<UserRole, string> = {
-  citizen: "border-[#007AFF]/20 bg-[#007AFF]/[0.06]",
-  verifier: "border-[#AF52DE]/25 bg-[#AF52DE]/[0.07]",
-  official: "border-[#FF9500]/25 bg-[#FF9500]/[0.08]",
+  citizen: "border-ink/20 bg-ink/[0.06]",
+  verifier: "border-st-progress/25 bg-st-progress/[0.07]",
+  official: "border-st-open/25 bg-st-open/[0.08]",
 };
 
 export default function PermissionLockBanner({
@@ -71,22 +71,22 @@ export default function PermissionLockBanner({
 
   const accent = requiredRole
     ? ROLE_ACCENT[requiredRole]
-    : "border-black/[0.08] bg-[#F5F5F7]";
+    : "border-black/[0.08] bg-paper-2";
 
   return (
     <div
-      className={`rounded-[16px] border p-3.5 backdrop-blur-md ${accent}`}
+      className={`rounded-card border p-3.5 ${accent}`}
       role="status"
     >
       <div className="flex items-start gap-2.5">
-        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-white/90 text-[#1D1D1F] shadow-2xs">
-          <Lock className="h-3.5 w-3.5 text-[#6E6E73]" />
+        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-card bg-white/90 text-ink">
+          <Lock className="h-3.5 w-3.5 text-ink-3" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[12.5px] font-semibold text-[#1D1D1F]">{title}</p>
-          <p className="mt-0.5 text-[12px] leading-relaxed text-[#48484A]">{reason}</p>
+          <p className="text-[12.5px] font-semibold text-ink">{title}</p>
+          <p className="mt-0.5 text-[12px] leading-relaxed text-ink-2">{reason}</p>
           {requiredRole ? (
-            <p className="mt-1 text-[11px] font-medium text-[#6E6E73]">
+            <p className="mt-1 text-[11px] font-medium text-ink-3">
               Authorized: {USER_ROLE_LABELS[requiredRole]}
               {dept ? ` (${dept.shortName})` : ""}
             </p>
@@ -96,7 +96,7 @@ export default function PermissionLockBanner({
             {isGuest && loginNext ? (
               <Link
                 href={`/login?next=${encodeURIComponent(loginNext)}`}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-2xs hover:bg-[#0066D6]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-ink-2"
               >
                 <LogIn className="h-3 w-3" />
                 Sign in
@@ -108,12 +108,12 @@ export default function PermissionLockBanner({
                 type="button"
                 disabled={switching}
                 onClick={() => void handleDemoSwitch()}
-                className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-3 py-1.5 text-[12px] font-semibold text-[#1D1D1F] shadow-2xs transition-colors hover:bg-[#F5F5F7] disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-3 py-1.5 text-[12px] font-semibold text-ink transition-colors hover:bg-paper-2 disabled:opacity-60 cursor-pointer"
               >
                 {switching ? (
-                  <Loader2 className="h-3 w-3 animate-spin text-[#007AFF]" />
+                  <Loader2 className="h-3 w-3 animate-spin text-ink" />
                 ) : (
-                  <ArrowRight className="h-3 w-3 text-[#007AFF]" />
+                  <ArrowRight className="h-3 w-3 text-ink" />
                 )}
                 Switch to {targetDemo.label}
               </button>
@@ -121,7 +121,7 @@ export default function PermissionLockBanner({
           </div>
 
           {error ? (
-            <p className="mt-1.5 text-[11.5px] text-[#C9241B]">{error}</p>
+            <p className="mt-1.5 text-[11.5px] text-gap">{error}</p>
           ) : null}
         </div>
       </div>

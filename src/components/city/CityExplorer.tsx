@@ -516,10 +516,10 @@ export default function CityExplorer({
       {/* Compact hero header row: title + view & 3D Map switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-baseline gap-2.5">
-          <h1 className="text-[22px] font-semibold tracking-[-0.025em] text-[#1D1D1F] sm:text-[24px]">
+          <h1 className="text-[22px] font-semibold tracking-[-0.025em] text-ink sm:text-[24px]">
             City Explorer
           </h1>
-          <span className="text-[12.5px] text-[#6E6E73] tabular-nums">
+          <span className="text-[12.5px] text-ink-3 tabular-nums">
             {view === "twin"
               ? `${visibleFeatures.length} records · ${DHAKA_BUILDINGS.length} buildings`
               : `${visibleFeatures.length} records · OpenStreetMap 3D buildings`}
@@ -573,8 +573,8 @@ export default function CityExplorer({
 
       {/* Hero Full-Viewport 3D Map Surface */}
       <div
-        className={`relative h-[calc(100vh-158px)] min-h-[540px] w-full overflow-hidden rounded-[24px] border border-black/[0.07] shadow-[0_12px_40px_-14px_rgba(15,23,42,0.14)] transition-colors duration-300 ${
-          view === "real" && mapTheme === "dark" ? "bg-[#101827]" : "bg-[#EEF1F6]"
+        className={`relative h-[calc(100vh-158px)] min-h-[540px] w-full overflow-hidden rounded-card border border-black/[0.07] transition-colors duration-300 ${
+          view === "real" && mapTheme === "dark" ? "bg-ink" : "bg-paper-2"
         }`}
       >
         {view === "twin" ? (
@@ -614,15 +614,15 @@ export default function CityExplorer({
         {/* Crosshair Report Pin Banner */}
         {reportPinMode ? (
           <div className="pointer-events-none absolute top-14 left-1/2 z-30 -translate-x-1/2 px-3">
-            <div className="ct-glass-pill pointer-events-auto flex items-center gap-2.5 rounded-full border border-[#007AFF]/35 px-3.5 py-1.5 text-[12px] font-medium text-[#1D1D1F] shadow-md">
-              <MapPinPlus className="h-3.5 w-3.5 shrink-0 text-[#007AFF]" />
+            <div className="ct-glass-pill pointer-events-auto flex items-center gap-2.5 rounded-full border border-ink/35 px-3.5 py-1.5 text-[12px] font-medium text-ink">
+              <MapPinPlus className="h-3.5 w-3.5 shrink-0 text-ink" />
               <span className="whitespace-nowrap">
                 Click anywhere on the map to drop a report pin · Esc to cancel
               </span>
               <button
                 type="button"
                 onClick={() => setReportPinMode(false)}
-                className="rounded-full bg-black/[0.06] px-2 py-0.5 text-[11px] font-semibold text-[#1D1D1F] hover:bg-black/[0.1] cursor-pointer"
+                className="rounded-full bg-black/[0.06] px-2 py-0.5 text-[11px] font-semibold text-ink hover:bg-black/[0.1] cursor-pointer"
               >
                 Cancel
               </button>
@@ -634,7 +634,7 @@ export default function CityExplorer({
           <>
             {/* Floating Top-Left Consolidated Toolbar: Filters + Sector + Shortcuts + Pin */}
             <div className="pointer-events-none absolute top-3 right-3 left-3 z-20 flex flex-wrap items-start justify-between gap-2">
-              <div className="ct-glass-pill pointer-events-auto flex max-w-full flex-wrap items-center gap-1.5 rounded-2xl px-2.5 py-1.5">
+              <div className="ct-glass-pill pointer-events-auto flex max-w-full flex-wrap items-center gap-1.5 rounded-card px-2.5 py-1.5">
                 {/* Status filter pills */}
                 <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Filter map markers">
                   {FILTER_OPTIONS.map((option) => {
@@ -647,8 +647,8 @@ export default function CityExplorer({
                         onClick={() => setFilter(option.id)}
                         className={`rounded-full px-2.5 py-1 text-[12px] font-medium transition-all cursor-pointer active:scale-[0.97] ${
                           active
-                            ? "bg-[#1D1D1F] text-white shadow-sm"
-                            : "text-[#6E6E73] hover:bg-black/[0.05] hover:text-[#1D1D1F]"
+                            ? "bg-ink text-white"
+                            : "text-ink-3 hover:bg-black/[0.05] hover:text-ink"
                         }`}
                       >
                         {option.label}
@@ -667,7 +667,7 @@ export default function CityExplorer({
                   id="explorer-sector-select"
                   value={sectorFilter ?? ""}
                   onChange={(event) => setSectorFilter(event.target.value || null)}
-                  className="rounded-full bg-black/[0.045] px-2.5 py-1 text-[12px] font-medium text-[#1D1D1F] transition-colors hover:bg-black/[0.07] focus:outline-none cursor-pointer"
+                  className="rounded-full bg-black/[0.045] px-2.5 py-1 text-[12px] font-medium text-ink transition-colors hover:bg-black/[0.07] focus:outline-none cursor-pointer"
                 >
                   <option value="">All sectors</option>
                   {SECTORS.map((sector) => (
@@ -692,8 +692,8 @@ export default function CityExplorer({
                         onClick={() => focusShortcut(shortcut.preferredIds)}
                         className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-all cursor-pointer active:scale-[0.97] ${
                           isSelected
-                            ? "bg-[#007AFF]/[0.12] text-[#0055CC]"
-                            : "text-[#1D1D1F]/80 hover:bg-black/[0.05]"
+                            ? "bg-ink/[0.12] text-ink"
+                            : "text-ink/80 hover:bg-black/[0.05]"
                         }`}
                       >
                         <span className={`h-1.5 w-1.5 rounded-full ${TONES[shortcut.tone].dot}`} />
@@ -712,8 +712,8 @@ export default function CityExplorer({
                   onClick={() => setReportPinMode((prev) => !prev)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-semibold transition-all cursor-pointer active:scale-[0.97] ${
                     reportPinMode
-                      ? "bg-[#007AFF] text-white shadow-sm"
-                      : "bg-[#007AFF]/[0.1] text-[#0055CC] hover:bg-[#007AFF]/[0.16]"
+                      ? "bg-ink text-white"
+                      : "bg-ink/[0.1] text-ink hover:bg-ink/[0.16]"
                   }`}
                 >
                   <MapPinPlus className="h-3.5 w-3.5" />
@@ -728,16 +728,16 @@ export default function CityExplorer({
                     type="button"
                     onClick={() => void copyShareUrl()}
                     title="Copy shareable view link"
-                    className="ct-glass-pill inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12px] font-medium text-[#1D1D1F] transition-all hover:bg-white cursor-pointer active:scale-[0.98]"
+                    className="ct-glass-pill inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[12px] font-medium text-ink transition-all hover:bg-white cursor-pointer active:scale-[0.98]"
                   >
                     {shareCopied ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#34C759]" />
-                        <span className="hidden sm:inline text-[#1A7F37]">Copied</span>
+                        <Check className="h-3.5 w-3.5 text-st-fixed" />
+                        <span className="hidden sm:inline text-st-fixed">Copied</span>
                       </>
                     ) : (
                       <>
-                        <Share2 className="h-3.5 w-3.5 text-[#007AFF]" />
+                        <Share2 className="h-3.5 w-3.5 text-ink" />
                         <span className="hidden sm:inline">Share</span>
                       </>
                     )}
@@ -748,7 +748,7 @@ export default function CityExplorer({
                     onClick={() => setHudHidden(true)}
                     title="Hide map controls (H)"
                     aria-label="Hide map controls"
-                    className="ct-glass-pill inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] font-medium text-[#6E6E73] transition-all hover:bg-white hover:text-[#1D1D1F] cursor-pointer active:scale-[0.98]"
+                    className="ct-glass-pill inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] font-medium text-ink-3 transition-all hover:bg-white hover:text-ink cursor-pointer active:scale-[0.98]"
                   >
                     <EyeOff className="h-3.5 w-3.5" />
                   </button>
@@ -759,15 +759,15 @@ export default function CityExplorer({
                         type="button"
                         aria-expanded={landmarksMenuOpen}
                         onClick={() => setLandmarksMenuOpen((prev) => !prev)}
-                        className="ct-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium text-[#1D1D1F] transition-all hover:bg-white cursor-pointer active:scale-[0.98]"
+                        className="ct-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium text-ink transition-all hover:bg-white cursor-pointer active:scale-[0.98]"
                       >
-                        <Landmark className="h-3.5 w-3.5 text-[#007AFF]" />
+                        <Landmark className="h-3.5 w-3.5 text-ink" />
                         <span>Landmarks ({CIVIC_LANDMARKS.length})</span>
                       </button>
 
                       {landmarksMenuOpen ? (
-                        <div className="ct-glass ct-fade-up absolute right-0 mt-2 w-72 overflow-hidden rounded-[20px] p-1.5">
-                          <p className="px-2.5 py-1.5 text-[11.5px] font-semibold text-[#6E6E73]">
+                        <div className="ct-glass ct-fade-up absolute right-0 mt-2 w-72 overflow-hidden rounded-card p-1.5">
+                          <p className="px-2.5 py-1.5 text-[11.5px] font-semibold text-ink-3">
                             Jump to a 3D civic landmark
                           </p>
                           <ul className="ct-scroll max-h-72 space-y-0.5 overflow-y-auto">
@@ -776,17 +776,17 @@ export default function CityExplorer({
                                 <button
                                   type="button"
                                   onClick={() => handleSelectLandmark(lm.id)}
-                                  className="flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-left transition-colors hover:bg-black/[0.05] cursor-pointer"
+                                  className="flex w-full items-center justify-between gap-2 rounded-card px-2.5 py-2 text-left transition-colors hover:bg-black/[0.05] cursor-pointer"
                                 >
                                   <span className="min-w-0">
-                                    <span className="block truncate text-[12.5px] font-medium text-[#1D1D1F]">
+                                    <span className="block truncate text-[12.5px] font-medium text-ink">
                                       {lm.name}
                                     </span>
-                                    <span className="block text-[11px] text-[#6E6E73]">
+                                    <span className="block text-[11px] text-ink-3">
                                       {lm.kind} · {lm.sectorId}
                                     </span>
                                   </span>
-                                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#007AFF]" />
+                                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink" />
                                 </button>
                               </li>
                             ))}
@@ -806,7 +806,7 @@ export default function CityExplorer({
               }`}
             >
               {timelineOpen && timelineMonths.length > 0 ? (
-                <div className="ct-glass-pill pointer-events-auto flex flex-wrap items-center gap-2.5 rounded-2xl px-3 py-2 text-[12px]">
+                <div className="ct-glass-pill pointer-events-auto flex flex-wrap items-center gap-2.5 rounded-card px-3 py-2 text-[12px]">
                   <button
                     type="button"
                     onClick={() => {
@@ -814,7 +814,7 @@ export default function CityExplorer({
                       setTimelinePlaying((prev) => !prev);
                     }}
                     aria-label={timelinePlaying ? "Pause timeline" : "Play timeline"}
-                    className="flex h-6 w-6 items-center justify-center rounded-full bg-[#007AFF] text-white shadow-xs hover:bg-[#0066D6] cursor-pointer"
+                    className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-white hover:bg-ink-2 cursor-pointer"
                   >
                     {timelinePlaying ? (
                       <Pause className="h-3 w-3" />
@@ -834,11 +834,11 @@ export default function CityExplorer({
                       setTimelineStep(next >= timelineMonths.length ? null : next);
                     }}
                     aria-label="Filter map timeline by month"
-                    className="h-1.5 w-32 accent-[#007AFF] sm:w-44 cursor-pointer"
+                    className="h-1.5 w-32 accent-ink sm:w-44 cursor-pointer"
                   />
 
                   <span
-                    className="min-w-[78px] font-semibold text-[#1D1D1F] tabular-nums"
+                    className="min-w-[78px] font-semibold text-ink tabular-nums"
                     title={activeMonth ? "Issues and projects shown with the status they had at the end of this month" : undefined}
                   >
                     {activeMonth ? `As of ${activeMonth}` : "Latest"}
@@ -851,7 +851,7 @@ export default function CityExplorer({
                         setTimelinePlaying(false);
                         setTimelineStep(null);
                       }}
-                      className="rounded-full bg-black/[0.06] px-2 py-0.5 text-[11px] font-medium text-[#1D1D1F] hover:bg-black/[0.1] cursor-pointer"
+                      className="rounded-full bg-black/[0.06] px-2 py-0.5 text-[11px] font-medium text-ink hover:bg-black/[0.1] cursor-pointer"
                     >
                       Reset
                     </button>
@@ -860,7 +860,7 @@ export default function CityExplorer({
               ) : null}
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="ct-glass-pill pointer-events-auto flex flex-wrap items-center gap-2.5 rounded-full px-3 py-1.5 text-[11px] font-medium text-[#1D1D1F]">
+                <div className="ct-glass-pill pointer-events-auto flex flex-wrap items-center gap-2.5 rounded-full px-3 py-1.5 text-[11px] font-medium text-ink">
                   {(
                     [
                       ["reported", "Reported"],
@@ -881,7 +881,7 @@ export default function CityExplorer({
                   ))}
                   {view === "twin" ? (
                     <span className="hidden items-center gap-1.5 sm:inline-flex">
-                      <span className="h-2 w-2 rounded-full border border-[#007AFF] bg-[#007AFF]/20" />
+                      <span className="h-2 w-2 rounded-full border border-ink bg-ink/20" />
                       Landmark
                     </span>
                   ) : null}
@@ -892,10 +892,10 @@ export default function CityExplorer({
                   aria-pressed={timelineOpen}
                   onClick={() => setTimelineOpen((prev) => !prev)}
                   className={`ct-glass-pill pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-medium transition-all cursor-pointer active:scale-[0.98] ${
-                    timelineOpen || timelineStep !== null ? "text-[#007AFF]" : "text-[#1D1D1F]"
+                    timelineOpen || timelineStep !== null ? "text-ink" : "text-ink"
                   }`}
                 >
-                  <Clock className="h-3.5 w-3.5 text-[#007AFF]" />
+                  <Clock className="h-3.5 w-3.5 text-ink" />
                   Timeline
                 </button>
 
@@ -905,14 +905,14 @@ export default function CityExplorer({
                     aria-pressed={showRadar}
                     onClick={() => setShowRadar((prev) => !prev)}
                     className={`ct-glass-pill pointer-events-auto hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-medium transition-all sm:inline-flex cursor-pointer active:scale-[0.98] ${
-                      showRadar ? "text-[#007AFF]" : "text-[#1D1D1F]"
+                      showRadar ? "text-ink" : "text-ink"
                     }`}
                   >
-                    <Compass className="h-3.5 w-3.5 text-[#007AFF]" />
+                    <Compass className="h-3.5 w-3.5 text-ink" />
                     Radar
                   </button>
                 ) : (
-                  <span className="ct-glass-pill pointer-events-auto hidden rounded-full px-3 py-1.5 text-[11.5px] text-[#6E6E73] sm:inline-flex">
+                  <span className="ct-glass-pill pointer-events-auto hidden rounded-full px-3 py-1.5 text-[11.5px] text-ink-3 sm:inline-flex">
                     Approximate locations · simulated records
                   </span>
                 )}
@@ -941,8 +941,8 @@ export default function CityExplorer({
                         onClick={() => setRenderMode(mode.id)}
                         className={`rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-all cursor-pointer ${
                           active
-                            ? "bg-[#007AFF] text-white shadow-sm"
-                            : "text-[#6E6E73] hover:text-[#1D1D1F]"
+                            ? "bg-ink text-white"
+                            : "text-ink-3 hover:text-ink"
                         }`}
                       >
                         {mode.label}
@@ -958,10 +958,10 @@ export default function CityExplorer({
                     onClick={() => setRenderMode((mode: CityRenderMode) => (mode === "heatmap" ? "twin" : "heatmap"))}
                     title="Issue density heatmap (open issues weighted by severity)"
                     className={`ct-glass-pill pointer-events-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11.5px] font-medium transition-all cursor-pointer active:scale-[0.98] ${
-                      renderMode === "heatmap" ? "bg-[#FF3B30] text-white shadow-sm" : "text-[#1D1D1F]"
+                      renderMode === "heatmap" ? "bg-gap text-white" : "text-ink"
                     }`}
                   >
-                    <Flame className={`h-3.5 w-3.5 ${renderMode === "heatmap" ? "text-white" : "text-[#FF3B30]"}`} />
+                    <Flame className={`h-3.5 w-3.5 ${renderMode === "heatmap" ? "text-white" : "text-gap"}`} />
                     Heatmap
                   </button>
 
@@ -977,8 +977,8 @@ export default function CityExplorer({
                       onClick={() => setMapTheme("daylight")}
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-all cursor-pointer ${
                         mapTheme === "daylight"
-                          ? "bg-[#1D1D1F] text-white shadow-sm"
-                          : "text-[#6E6E73] hover:text-[#1D1D1F]"
+                          ? "bg-ink text-white"
+                          : "text-ink-3 hover:text-ink"
                       }`}
                     >
                       <Sun className="h-3 w-3" />
@@ -991,8 +991,8 @@ export default function CityExplorer({
                       onClick={() => setMapTheme("dark")}
                       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-all cursor-pointer ${
                         mapTheme === "dark"
-                          ? "bg-[#1D1D1F] text-white shadow-sm"
-                          : "text-[#6E6E73] hover:text-[#1D1D1F]"
+                          ? "bg-ink text-white"
+                          : "text-ink-3 hover:text-ink"
                       }`}
                     >
                       <Moon className="h-3 w-3" />
@@ -1020,8 +1020,8 @@ export default function CityExplorer({
                           onClick={() => setPitchMode(mode)}
                           className={`rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-all cursor-pointer ${
                             active
-                              ? "bg-[#007AFF] text-white shadow-sm"
-                              : "text-[#6E6E73] hover:text-[#1D1D1F]"
+                              ? "bg-ink text-white"
+                              : "text-ink-3 hover:text-ink"
                           }`}
                         >
                           {label}
@@ -1040,7 +1040,7 @@ export default function CityExplorer({
                   }
                   aria-label="Zoom in"
                   title="Zoom in"
-                  className="p-2 text-[#1D1D1F] transition-colors hover:bg-black/[0.05] cursor-pointer"
+                  className="p-2 text-ink transition-colors hover:bg-black/[0.05] cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
@@ -1051,7 +1051,7 @@ export default function CityExplorer({
                   }
                   aria-label="Zoom out"
                   title="Zoom out"
-                  className="p-2 text-[#1D1D1F] transition-colors hover:bg-black/[0.05] cursor-pointer"
+                  className="p-2 text-ink transition-colors hover:bg-black/[0.05] cursor-pointer"
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
@@ -1061,7 +1061,7 @@ export default function CityExplorer({
                   aria-label={autoRotate ? "Pause orbit rotation" : "Start orbit rotation"}
                   title={autoRotate ? "Pause orbit" : "Resume orbit"}
                   className={`p-2 transition-colors hover:bg-black/[0.05] cursor-pointer ${
-                    autoRotate ? "text-[#007AFF]" : "text-[#6E6E73]"
+                    autoRotate ? "text-ink" : "text-ink-3"
                   }`}
                 >
                   {autoRotate ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -1071,7 +1071,7 @@ export default function CityExplorer({
                   onClick={() => setResetSignal((value) => value + 1)}
                   aria-label="Reset camera view"
                   title="Reset view"
-                  className="p-2 text-[#1D1D1F] transition-colors hover:bg-black/[0.05] cursor-pointer"
+                  className="p-2 text-ink transition-colors hover:bg-black/[0.05] cursor-pointer"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
@@ -1082,9 +1082,9 @@ export default function CityExplorer({
           <button
             type="button"
             onClick={() => setHudHidden(false)}
-            className="ct-glass-pill absolute right-3 bottom-3 z-20 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium text-[#1D1D1F] shadow-sm transition-all hover:bg-white cursor-pointer"
+            className="ct-glass-pill absolute right-3 bottom-3 z-20 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium text-ink transition-all hover:bg-white cursor-pointer"
           >
-            <Eye className="h-3.5 w-3.5 text-[#007AFF]" />
+            <Eye className="h-3.5 w-3.5 text-ink" />
             Show controls (H)
           </button>
         )}
@@ -1093,7 +1093,7 @@ export default function CityExplorer({
         {hasInspectorOpen ? (
           <aside
             aria-label="Selected record details"
-            className="ct-glass ct-fade-up ct-scroll absolute top-3 right-3 bottom-3 z-30 hidden w-[344px] flex-col overflow-y-auto rounded-[22px] p-4 lg:flex"
+            className="ct-glass ct-fade-up ct-scroll absolute top-3 right-3 bottom-3 z-30 hidden w-[344px] flex-col overflow-y-auto rounded-card p-4 lg:flex"
           >
             {selectedLandmark ? (
               <LandmarkInspector
@@ -1128,7 +1128,7 @@ export default function CityExplorer({
         <div
           role="dialog"
           aria-label="Selected record details"
-          className="ct-glass ct-fade-up ct-scroll fixed inset-x-3 bottom-3 z-40 max-h-[62vh] overflow-y-auto rounded-[24px] p-4 shadow-2xl lg:hidden"
+          className="ct-glass ct-fade-up ct-scroll fixed inset-x-3 bottom-3 z-40 max-h-[62vh] overflow-y-auto rounded-card p-4 lg:hidden"
         >
           <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-black/[0.18]" aria-hidden="true" />
           {selectedLandmark ? (
@@ -1171,7 +1171,7 @@ function CloseInspectorButton({ onClose }: { onClose: () => void }) {
       type="button"
       onClick={onClose}
       aria-label="Close details panel"
-      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/[0.06] text-[#6E6E73] transition-colors hover:bg-black/[0.1] hover:text-[#1D1D1F] cursor-pointer"
+      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black/[0.06] text-ink-3 transition-colors hover:bg-black/[0.1] hover:text-ink cursor-pointer"
     >
       <X className="h-3.5 w-3.5" />
     </button>
@@ -1201,7 +1201,7 @@ function LandmarkInspector({
     <div className="flex flex-1 flex-col gap-3.5">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="rounded-full bg-[#007AFF]/[0.1] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0055CC] tabular-nums">
+          <span className="rounded-full bg-ink/[0.1] px-2.5 py-0.5 text-[11.5px] font-semibold text-ink tabular-nums">
             {landmark.code}
           </span>
           <Badge tone="neutral">{landmark.floors} floors</Badge>
@@ -1210,11 +1210,11 @@ function LandmarkInspector({
       </div>
 
       <div>
-        <h2 className="text-[17px] font-semibold tracking-[-0.02em] leading-snug text-[#1D1D1F]">
+        <h2 className="text-[17px] font-semibold tracking-[-0.02em] leading-snug text-ink">
           {landmark.name}
         </h2>
-        <p className="mt-1 flex items-start gap-1.5 text-[12.5px] text-[#6E6E73]">
-          <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#007AFF]" />
+        <p className="mt-1 flex items-start gap-1.5 text-[12.5px] text-ink-3">
+          <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink" />
           <span>
             {landmark.kind}
             {sector ? ` · ${sector.name} (${sector.ward})` : ""}
@@ -1222,48 +1222,48 @@ function LandmarkInspector({
         </p>
       </div>
 
-      <p className="text-[13px] leading-relaxed text-[#48484A]">{landmark.summary}</p>
+      <p className="text-[13px] leading-relaxed text-ink-2">{landmark.summary}</p>
 
       {linkedProjects.length > 0 ? (
         <div className="space-y-2">
-          <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1D1D1F]">
-            <Wrench className="h-3.5 w-3.5 text-[#6E6E73]" /> Linked public works ({linkedProjects.length})
+          <p className="flex items-center gap-1.5 text-[12px] font-semibold text-ink">
+            <Wrench className="h-3.5 w-3.5 text-ink-3" /> Linked public works ({linkedProjects.length})
           </p>
           {linkedProjects.map((project) => (
             <div
               key={project.id}
-              className="rounded-[14px] border border-black/[0.06] bg-white/85 p-3"
+              className="rounded-card border border-black/[0.06] bg-white/85 p-3"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11.5px] font-semibold text-[#0055CC] tabular-nums">
+                <span className="text-[11.5px] font-semibold text-ink tabular-nums">
                   {project.code}
                 </span>
                 <Badge tone={projectStatusTone(project.status)} dot>
                   {PROJECT_STATUS_LABELS[project.status]}
                 </Badge>
               </div>
-              <p className="mt-1 text-[13px] font-semibold leading-snug text-[#1D1D1F]">
+              <p className="mt-1 text-[13px] font-semibold leading-snug text-ink">
                 {project.name}
               </p>
               <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[12px] font-medium">
                 <button
                   type="button"
                   onClick={() => onSelectFeature(`project:${project.id}`)}
-                  className="text-[#007AFF] hover:underline cursor-pointer"
+                  className="text-ink hover:underline cursor-pointer"
                 >
                   Focus beacon
                 </button>
                 <span className="text-black/20">·</span>
                 <Link
                   href={`/public-projects/${project.id}`}
-                  className="text-[#1D1D1F] hover:text-[#007AFF]"
+                  className="text-ink hover:text-ink"
                 >
                   Ledger
                 </Link>
                 <span className="text-black/20">·</span>
                 <Link
                   href={`/ai-investigation?project=${project.id}`}
-                  className="inline-flex items-center gap-1 text-[#007AFF] hover:underline"
+                  className="inline-flex items-center gap-1 text-ink hover:underline"
                 >
                   <Sparkles className="h-3 w-3" /> Investigate
                 </Link>
@@ -1275,21 +1275,21 @@ function LandmarkInspector({
 
       {linkedIssues.length > 0 ? (
         <div className="space-y-2">
-          <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1D1D1F]">
-            <ShieldAlert className="h-3.5 w-3.5 text-[#6E6E73]" /> Nearby civic issues ({linkedIssues.length})
+          <p className="flex items-center gap-1.5 text-[12px] font-semibold text-ink">
+            <ShieldAlert className="h-3.5 w-3.5 text-ink-3" /> Nearby civic issues ({linkedIssues.length})
           </p>
           <ul className="space-y-1.5">
             {linkedIssues.map((issue) => (
               <li key={issue.id}>
                 <Link
                   href={`/civic-issues/${issue.id}`}
-                  className="flex items-center justify-between gap-2 rounded-[14px] border border-black/[0.06] bg-white/85 px-3 py-2.5 transition-colors hover:bg-white"
+                  className="flex items-center justify-between gap-2 rounded-card border border-black/[0.06] bg-white/85 px-3 py-2.5 transition-colors hover:bg-white"
                 >
                   <span className="min-w-0">
-                    <span className="block text-[11.5px] font-semibold text-[#0055CC] tabular-nums">
+                    <span className="block text-[11.5px] font-semibold text-ink tabular-nums">
                       {issue.code}
                     </span>
-                    <span className="block truncate text-[12.5px] font-medium text-[#1D1D1F]">
+                    <span className="block truncate text-[12.5px] font-medium text-ink">
                       {issue.title}
                     </span>
                   </span>
@@ -1343,7 +1343,7 @@ function IssueInspector({
     <div className="flex flex-1 flex-col gap-3.5">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="rounded-full bg-[#007AFF]/[0.1] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0055CC] tabular-nums">
+          <span className="rounded-full bg-ink/[0.1] px-2.5 py-0.5 text-[11.5px] font-semibold text-ink tabular-nums">
             {issue.code}
           </span>
           <Badge tone={tone} dot>
@@ -1368,20 +1368,20 @@ function IssueInspector({
       </div>
 
       <div>
-        <h2 className="text-[17px] font-semibold tracking-[-0.02em] leading-snug text-[#1D1D1F]">
+        <h2 className="text-[17px] font-semibold tracking-[-0.02em] leading-snug text-ink">
           {issue.title}
         </h2>
-        <p className="mt-1 flex items-start gap-1.5 text-[12.5px] text-[#6E6E73]">
-          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#007AFF]" />
+        <p className="mt-1 flex items-start gap-1.5 text-[12.5px] text-ink-3">
+          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink" />
           <span>
             {issue.location}
             {sector ? ` · ${sector.name}` : ""}
           </span>
         </p>
-        <p className="mt-1 text-[11.5px] font-medium text-[#48484A]">
-          Assigned Dept: <span className="font-semibold text-[#1D1D1F]">{dept.name}</span>
+        <p className="mt-1 text-[11.5px] font-medium text-ink-2">
+          Assigned Dept: <span className="font-semibold text-ink">{dept.name}</span>
           {issue.estimatedRepairDate ? (
-            <span className="text-[#6E6E73] tabular-nums">
+            <span className="text-ink-3 tabular-nums">
               {" "}
               · Est. fix {formatDate(issue.estimatedRepairDate)}
             </span>
@@ -1390,44 +1390,44 @@ function IssueInspector({
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <div className="rounded-[12px] bg-black/[0.04] px-3 py-2">
-          <p className="text-[11px] text-[#6E6E73]">Reported</p>
-          <p className="mt-0.5 text-[12.5px] font-semibold text-[#1D1D1F] tabular-nums">
+        <div className="rounded-card bg-black/[0.04] px-3 py-2">
+          <p className="text-[11px] text-ink-3">Reported</p>
+          <p className="mt-0.5 text-[12.5px] font-semibold text-ink tabular-nums">
             {formatDate(issue.reportedAt)}
           </p>
         </div>
-        <div className="rounded-[12px] bg-black/[0.04] px-3 py-2">
-          <p className="text-[11px] text-[#6E6E73]">Verification</p>
-          <p className="mt-0.5 text-[12.5px] font-semibold text-[#1D1D1F]">
+        <div className="rounded-card bg-black/[0.04] px-3 py-2">
+          <p className="text-[11px] text-ink-3">Verification</p>
+          <p className="mt-0.5 text-[12.5px] font-semibold text-ink">
             {describeVerification(issue)}
           </p>
         </div>
-        <div className="rounded-[12px] bg-black/[0.04] px-3 py-2">
-          <p className="text-[11px] text-[#6E6E73]">Confirmations</p>
-          <p className="mt-0.5 text-[12.5px] font-semibold text-[#1D1D1F] tabular-nums">
+        <div className="rounded-card bg-black/[0.04] px-3 py-2">
+          <p className="text-[11px] text-ink-3">Confirmations</p>
+          <p className="mt-0.5 text-[12.5px] font-semibold text-ink tabular-nums">
             {issue.reportCount}
           </p>
         </div>
-        <div className="rounded-[12px] bg-black/[0.04] px-3 py-2">
-          <p className="text-[11px] text-[#6E6E73]">Updated</p>
-          <p className="mt-0.5 text-[12.5px] font-semibold text-[#1D1D1F] tabular-nums">
+        <div className="rounded-card bg-black/[0.04] px-3 py-2">
+          <p className="text-[11px] text-ink-3">Updated</p>
+          <p className="mt-0.5 text-[12.5px] font-semibold text-ink tabular-nums">
             {formatDate(issue.updatedAt)}
           </p>
         </div>
       </div>
 
-      <p className="text-[13px] leading-relaxed text-[#48484A]">{issue.description}</p>
+      <p className="text-[13px] leading-relaxed text-ink-2">{issue.description}</p>
 
       {issue.officialResponse ? (
-        <div className="rounded-[14px] border border-[#007AFF]/20 bg-[#007AFF]/[0.06] p-3">
-          <p className="text-[11.5px] font-semibold text-[#0055CC]">
+        <div className="rounded-card border border-ink/20 bg-ink/[0.06] p-3">
+          <p className="text-[11.5px] font-semibold text-ink">
             Official Response · {issue.officialResponse.respondedBy.name}
           </p>
-          <p className="mt-1 text-[12px] leading-relaxed text-[#1D1D1F]">
+          <p className="mt-1 text-[12px] leading-relaxed text-ink">
             {issue.officialResponse.message}
           </p>
           {issue.workOrderRef ? (
-            <p className="mt-1 text-[11px] font-medium text-[#6E6E73] tabular-nums">
+            <p className="mt-1 text-[11px] font-medium text-ink-3 tabular-nums">
               Work order: {issue.workOrderRef}
             </p>
           ) : null}
@@ -1435,19 +1435,19 @@ function IssueInspector({
       ) : null}
 
       {others.length > 0 ? (
-        <div className="rounded-[14px] border border-[#FF9500]/25 bg-[#FF9500]/[0.08] p-3">
-          <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#B25000]">
+        <div className="rounded-card border border-st-open/25 bg-st-open/[0.08] p-3">
+          <p className="flex items-center gap-1.5 text-[12px] font-semibold text-st-open">
             <ShieldAlert className="h-3.5 w-3.5" /> Recurring at this location
           </p>
-          <p className="mt-1 text-[12px] leading-relaxed text-[#48484A]">
+          <p className="mt-1 text-[12px] leading-relaxed text-ink-2">
             {atLocation.length} separate reports exist for this physical site.
           </p>
           <ul className="mt-1.5 space-y-1">
             {others.map((item) => (
               <li key={item.id} className="flex items-center gap-2 text-[11.5px] tabular-nums">
                 <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${TONES[issueStatusTone(item.status)].dot}`} />
-                <span className="font-semibold text-[#0055CC]">{item.code}</span>
-                <span className="truncate text-[#6E6E73]">{formatDate(item.reportedAt)}</span>
+                <span className="font-semibold text-ink">{item.code}</span>
+                <span className="truncate text-ink-3">{formatDate(item.reportedAt)}</span>
               </li>
             ))}
           </ul>
@@ -1457,21 +1457,21 @@ function IssueInspector({
       {project ? (
         <Link
           href={`/public-projects/${project.id}`}
-          className="rounded-[14px] border border-black/[0.06] bg-white/85 p-3 transition-colors hover:bg-white"
+          className="rounded-card border border-black/[0.06] bg-white/85 p-3 transition-colors hover:bg-white"
         >
-          <p className="flex items-center gap-1.5 text-[11.5px] font-medium text-[#6E6E73]">
+          <p className="flex items-center gap-1.5 text-[11.5px] font-medium text-ink-3">
             <Wrench className="h-3 w-3" /> Related project
           </p>
-          <p className="mt-0.5 text-[12px] font-semibold text-[#0055CC] tabular-nums">
+          <p className="mt-0.5 text-[12px] font-semibold text-ink tabular-nums">
             {project.code}
           </p>
-          <p className="truncate text-[13px] font-semibold text-[#1D1D1F]">{project.name}</p>
+          <p className="truncate text-[13px] font-semibold text-ink">{project.name}</p>
         </Link>
       ) : null}
 
       <div>
-        <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1D1D1F]">
-          <FileText className="h-3.5 w-3.5 text-[#6E6E73]" /> Evidence ({evidence.length})
+        <p className="flex items-center gap-1.5 text-[12px] font-semibold text-ink">
+          <FileText className="h-3.5 w-3.5 text-ink-3" /> Evidence ({evidence.length})
         </p>
         <div className="mt-2">
           <EvidenceGallery items={evidence} compact />
@@ -1481,14 +1481,14 @@ function IssueInspector({
       <div className="mt-auto flex flex-col gap-2 pt-1">
         <Link
           href={`/civic-issues/${issue.id}`}
-          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-medium text-[#1D1D1F] transition-colors hover:bg-black/[0.04]"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-black/[0.04]"
         >
           Open issue history <ArrowRight className="h-3.5 w-3.5" />
         </Link>
         {project ? (
           <Link
             href={`/ai-investigation?project=${project.id}`}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-sm transition-all hover:bg-[#0066D6] active:scale-[0.98]"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white transition-all hover:bg-ink-2 active:scale-[0.98]"
           >
             <Sparkles className="h-3.5 w-3.5" /> Investigate with AI
           </Link>
@@ -1526,7 +1526,7 @@ function ProjectInspector({
     <div className="flex flex-1 flex-col gap-3.5">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="rounded-full bg-[#007AFF]/[0.1] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0055CC] tabular-nums">
+          <span className="rounded-full bg-ink/[0.1] px-2.5 py-0.5 text-[11.5px] font-semibold text-ink tabular-nums">
             {project.code}
           </span>
           <Badge tone={tone} dot>
@@ -1537,23 +1537,23 @@ function ProjectInspector({
       </div>
 
       <div>
-        <h2 className="text-[17px] font-semibold tracking-[-0.02em] leading-snug text-[#1D1D1F]">
+        <h2 className="text-[17px] font-semibold tracking-[-0.02em] leading-snug text-ink">
           {project.name}
         </h2>
-        <p className="mt-1 flex items-start gap-1.5 text-[12.5px] text-[#6E6E73]">
-          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#007AFF]" />
+        <p className="mt-1 flex items-start gap-1.5 text-[12.5px] text-ink-3">
+          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink" />
           <span>
             {project.location}
             {sector ? ` · ${sector.name}` : ""}
           </span>
         </p>
-        <p className="mt-1 text-[12px] text-[#6E6E73]">{project.authority}</p>
+        <p className="mt-1 text-[12px] text-ink-3">{project.authority}</p>
       </div>
 
-      <div className="rounded-[14px] bg-black/[0.04] p-3">
+      <div className="rounded-card bg-black/[0.04] p-3">
         <div className="flex items-baseline justify-between">
-          <p className="text-[12px] font-medium text-[#6E6E73]">Reported spend</p>
-          <p className="text-[13px] font-semibold text-[#0055CC] tabular-nums">{spend}</p>
+          <p className="text-[12px] font-medium text-ink-3">Reported spend</p>
+          <p className="text-[13px] font-semibold text-ink tabular-nums">{spend}</p>
         </div>
         <div className="mt-1.5">
           <SpendBar
@@ -1563,7 +1563,7 @@ function ProjectInspector({
           />
         </div>
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11.5px] tabular-nums">
-          <span className="text-[#48484A]">
+          <span className="text-ink-2">
             {formatBdtCompact(project.reportedExpenditureBdt)} of{" "}
             {formatBdtCompact(project.allocatedBudgetBdt)}
           </span>
@@ -1576,9 +1576,9 @@ function ProjectInspector({
       </div>
 
       <div>
-        <div className="flex items-center justify-between text-[12px] text-[#6E6E73]">
+        <div className="flex items-center justify-between text-[12px] text-ink-3">
           <span>Verified physical progress</span>
-          <span className="font-semibold text-[#1D1D1F] tabular-nums">
+          <span className="font-semibold text-ink tabular-nums">
             {project.verifiedProgressPercent}%
           </span>
         </div>
@@ -1591,27 +1591,27 @@ function ProjectInspector({
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <div className="rounded-[12px] bg-black/[0.04] px-3 py-2">
-          <p className="flex items-center gap-1 text-[11px] text-[#6E6E73]">
+        <div className="rounded-card bg-black/[0.04] px-3 py-2">
+          <p className="flex items-center gap-1 text-[11px] text-ink-3">
             <CalendarClock className="h-3 w-3" /> Planned
           </p>
-          <p className="mt-0.5 text-[12.5px] font-semibold text-[#1D1D1F] tabular-nums">
+          <p className="mt-0.5 text-[12.5px] font-semibold text-ink tabular-nums">
             {formatDate(project.plannedCompletionDate)}
           </p>
         </div>
-        <div className="rounded-[12px] bg-black/[0.04] px-3 py-2">
-          <p className="text-[11px] text-[#6E6E73]">Milestones</p>
-          <p className="mt-0.5 text-[12.5px] font-semibold text-[#1D1D1F] tabular-nums">
+        <div className="rounded-card bg-black/[0.04] px-3 py-2">
+          <p className="text-[11px] text-ink-3">Milestones</p>
+          <p className="mt-0.5 text-[12.5px] font-semibold text-ink tabular-nums">
             {metMilestones} met · {missedMilestones} missed
           </p>
         </div>
       </div>
 
-      <p className="text-[13px] leading-relaxed text-[#48484A]">{project.description}</p>
+      <p className="text-[13px] leading-relaxed text-ink-2">{project.description}</p>
 
       <div>
-        <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1D1D1F]">
-          <FileText className="h-3.5 w-3.5 text-[#6E6E73]" /> Evidence ({evidence.length})
+        <p className="flex items-center gap-1.5 text-[12px] font-semibold text-ink">
+          <FileText className="h-3.5 w-3.5 text-ink-3" /> Evidence ({evidence.length})
         </p>
         <div className="mt-2">
           <EvidenceGallery items={evidence} compact />
@@ -1621,13 +1621,13 @@ function ProjectInspector({
       <div className="mt-auto flex flex-col gap-2 pt-1">
         <Link
           href={`/public-projects/${project.id}`}
-          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-medium text-[#1D1D1F] transition-colors hover:bg-black/[0.04]"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-black/[0.04]"
         >
           Open project ledger <ArrowRight className="h-3.5 w-3.5" />
         </Link>
         <Link
           href={`/ai-investigation?project=${project.id}`}
-          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-sm transition-all hover:bg-[#0066D6] active:scale-[0.98]"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white transition-all hover:bg-ink-2 active:scale-[0.98]"
         >
           <Sparkles className="h-3.5 w-3.5" /> Investigate with AI
         </Link>

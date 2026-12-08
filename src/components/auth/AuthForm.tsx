@@ -101,9 +101,9 @@ function passwordStrength(password: string): {
   if (password.length >= 6) score += 1;
   if (password.length >= 10) score += 1;
   if (/[A-Z]/.test(password) && /[0-9!@#$%^&*]/.test(password)) score += 1;
-  if (score <= 1) return { level: 1, label: "Weak", color: "bg-[#FF3B30]" };
-  if (score === 2) return { level: 2, label: "Fair", color: "bg-[#FF9500]" };
-  return { level: 3, label: "Strong", color: "bg-[#34C759]" };
+  if (score <= 1) return { level: 1, label: "Weak", color: "bg-gap" };
+  if (score === 2) return { level: 2, label: "Fair", color: "bg-st-open" };
+  return { level: 3, label: "Strong", color: "bg-st-fixed" };
 }
 
 export default function AuthForm({
@@ -138,7 +138,7 @@ export default function AuthForm({
 
   if (currentUser) {
     return (
-      <div className="ct-glass ct-fade-up rounded-[26px] p-6 sm:p-8">
+      <div className="ct-glass ct-fade-up rounded-card p-6 sm:p-8">
         <div className="flex items-center gap-3.5 border-b border-black/[0.06] pb-5">
           <UserAvatar
             initials={currentUser.initials}
@@ -147,18 +147,18 @@ export default function AuthForm({
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="truncate text-[17px] font-semibold text-[#1D1D1F]">
+              <p className="truncate text-[17px] font-semibold text-ink">
                 {currentUser.name}
               </p>
               <RolePill role={currentUser.role} />
             </div>
-            <p className="mt-0.5 truncate text-[13px] text-[#6E6E73]">
+            <p className="mt-0.5 truncate text-[13px] text-ink-3">
               {currentUser.email}
             </p>
           </div>
         </div>
 
-        <p className="mt-5 text-[14px] leading-relaxed text-[#48484A]">
+        <p className="mt-5 text-[14px] leading-relaxed text-ink-2">
           Your civic session is active. Every complaint you file, confirmation vote you cast,
           and status note you submit is attributed to your public identity.
         </p>
@@ -166,14 +166,14 @@ export default function AuthForm({
         <div className="mt-6 flex flex-wrap items-center gap-2.5">
           <Link
             href={roleHome(currentUser.role)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.5)] transition-all hover:bg-[#0066D6] active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-semibold text-white transition-all hover:bg-ink-2 active:scale-[0.98]"
           >
             <UserCheck className="h-4 w-4" />
             Go to {ROLE_COPY[currentUser.role].homeLabel}
           </Link>
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2.5 text-[13.5px] font-medium text-[#1D1D1F] transition-colors hover:bg-[#F5F5F7]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2.5 text-[13.5px] font-medium text-ink transition-colors hover:bg-paper-2"
           >
             Dashboard
             <ArrowRight className="h-3.5 w-3.5" />
@@ -257,10 +257,10 @@ export default function AuthForm({
   };
 
   const inputClasses =
-    "w-full rounded-[13px] border border-black/[0.08] bg-[#F5F5F7]/90 px-3.5 py-2.5 text-[14px] text-[#1D1D1F] placeholder:text-[#86868B] transition-all focus:border-[#007AFF] focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#007AFF]/12";
+    "w-full rounded-card border border-black/[0.08] bg-paper-2/90 px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink-3 transition-all focus:border-ink focus:bg-white focus:outline-none focus:ring-3 focus:ring-ink/12";
 
   return (
-    <div className="ct-glass ct-fade-up rounded-[28px] p-6 sm:p-8">
+    <div className="ct-glass ct-fade-up rounded-card p-6 sm:p-8">
       {/* Mode switcher */}
       <div className="flex items-center justify-between gap-3">
         <div className="ct-segmented">
@@ -279,16 +279,16 @@ export default function AuthForm({
             Create account
           </Link>
         </div>
-        <span className="hidden text-[11.5px] font-medium text-[#6E6E73] sm:inline">
+        <span className="hidden text-[11.5px] font-medium text-ink-3 sm:inline">
           Attributed civic access
         </span>
       </div>
 
       <div className="mt-5">
-        <h1 className="text-[24px] font-semibold tracking-[-0.03em] text-[#1D1D1F]">
+        <h1 className="text-[24px] font-semibold tracking-[-0.03em] text-ink">
           {mode === "login" ? "Welcome back" : "Join CityTrace"}
         </h1>
-        <p className="mt-1 text-[13.5px] leading-relaxed text-[#6E6E73]">
+        <p className="mt-1 text-[13.5px] leading-relaxed text-ink-3">
           {mode === "login"
             ? "Sign in to report problems, follow places, or do your work."
             : "You only need an account to report a problem or to do official work. Just looking around? You don't need one."}
@@ -297,7 +297,7 @@ export default function AuthForm({
 
       <Link
         href="/"
-        className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#007AFF] hover:underline"
+        className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink hover:underline"
       >
         Just looking around? Browse without signing in
         <ArrowRight className="h-3.5 w-3.5" />
@@ -306,7 +306,7 @@ export default function AuthForm({
       <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-4">
         {mode === "register" ? (
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="auth-name" className="text-[12.5px] font-medium text-[#1D1D1F]">
+            <label htmlFor="auth-name" className="text-[12.5px] font-medium text-ink">
               Full name *
             </label>
             <input
@@ -321,13 +321,13 @@ export default function AuthForm({
               className={inputClasses}
             />
             {fieldErrors.name ? (
-              <span className="text-[12px] text-[#C9241B]">{fieldErrors.name}</span>
+              <span className="text-[12px] text-gap">{fieldErrors.name}</span>
             ) : null}
           </div>
         ) : null}
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="auth-email" className="text-[12.5px] font-medium text-[#1D1D1F]">
+          <label htmlFor="auth-email" className="text-[12.5px] font-medium text-ink">
             Email address *
           </label>
           <input
@@ -341,12 +341,12 @@ export default function AuthForm({
             className={inputClasses}
           />
           {fieldErrors.email ? (
-            <span className="text-[12px] text-[#C9241B]">{fieldErrors.email}</span>
+            <span className="text-[12px] text-gap">{fieldErrors.email}</span>
           ) : null}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="auth-password" className="text-[12.5px] font-medium text-[#1D1D1F]">
+          <label htmlFor="auth-password" className="text-[12.5px] font-medium text-ink">
             Password *
           </label>
           <div className="relative">
@@ -365,7 +365,7 @@ export default function AuthForm({
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1.5 text-[#6E6E73] transition-colors hover:bg-black/[0.06] hover:text-[#1D1D1F] cursor-pointer"
+              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1.5 text-ink-3 transition-colors hover:bg-black/[0.06] hover:text-ink cursor-pointer"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -383,19 +383,19 @@ export default function AuthForm({
                   />
                 ))}
               </div>
-              <span className="text-[11px] font-medium text-[#6E6E73]">{strength.label}</span>
+              <span className="text-[11px] font-medium text-ink-3">{strength.label}</span>
             </div>
           ) : null}
 
           {fieldErrors.password ? (
-            <span className="text-[12px] text-[#C9241B]">{fieldErrors.password}</span>
+            <span className="text-[12px] text-gap">{fieldErrors.password}</span>
           ) : null}
         </div>
 
         {mode === "register" ? (
           <>
             <div className="flex flex-col gap-1.5">
-              <span className="text-[12.5px] font-medium text-[#1D1D1F]">Who are you?</span>
+              <span className="text-[12.5px] font-medium text-ink">Who are you?</span>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 {ROLE_OPTIONS.map((option) => {
                   const Icon = option.icon;
@@ -406,19 +406,19 @@ export default function AuthForm({
                       type="button"
                       onClick={() => setRole(option.value)}
                       aria-pressed={active}
-                      className={`flex flex-col items-start rounded-[14px] border p-3 text-left transition-all cursor-pointer ${
+                      className={`flex flex-col items-start rounded-card border p-3 text-left transition-all cursor-pointer ${
                         active
-                          ? "border-[#007AFF] bg-[#007AFF]/[0.08] shadow-[0_2px_10px_-4px_rgba(0,122,255,0.3)]"
+                          ? "border-ink bg-ink/[0.08]"
                           : "border-black/[0.07] bg-white/75 hover:border-black/[0.15] hover:bg-white"
                       }`}
                     >
                       <Icon
-                        className={`h-4 w-4 ${active ? "text-[#007AFF]" : "text-[#6E6E73]"}`}
+                        className={`h-4 w-4 ${active ? "text-ink" : "text-ink-3"}`}
                       />
-                      <span className="mt-1.5 text-[12.5px] font-semibold text-[#1D1D1F]">
+                      <span className="mt-1.5 text-[12.5px] font-semibold text-ink">
                         {option.title}
                       </span>
-                      <span className="mt-0.5 text-[11px] leading-snug text-[#6E6E73]">
+                      <span className="mt-0.5 text-[11px] leading-snug text-ink-3">
                         {option.subtitle}
                       </span>
                     </button>
@@ -428,7 +428,7 @@ export default function AuthForm({
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="auth-sector" className="text-[12.5px] font-medium text-[#1D1D1F]">
+              <label htmlFor="auth-sector" className="text-[12.5px] font-medium text-ink">
                 Home sector
               </label>
               <select
@@ -445,9 +445,9 @@ export default function AuthForm({
               </select>
             </div>
 
-            <ul className="flex flex-wrap gap-1.5 text-[11.5px] text-[#48484A]">
+            <ul className="flex flex-wrap gap-1.5 text-[11.5px] text-ink-2">
               {ROLE_COPY[role].canDo.map((item) => (
-                <li key={item} className="rounded-full bg-[#007AFF]/[0.08] px-2.5 py-1">
+                <li key={item} className="rounded-full bg-ink/[0.08] px-2.5 py-1">
                   {item}
                 </li>
               ))}
@@ -456,7 +456,7 @@ export default function AuthForm({
             {role === "verifier" ? (
               <>
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="auth-org" className="text-[12.5px] font-medium text-[#1D1D1F]">
+                  <label htmlFor="auth-org" className="text-[12.5px] font-medium text-ink">
                     Your organisation *
                   </label>
                   <input
@@ -470,12 +470,12 @@ export default function AuthForm({
                     className={inputClasses}
                   />
                   {fieldErrors.organization ? (
-                    <span className="text-[12px] text-[#C9241B]">{fieldErrors.organization}</span>
+                    <span className="text-[12px] text-gap">{fieldErrors.organization}</span>
                   ) : null}
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label htmlFor="auth-reg" className="text-[12.5px] font-medium text-[#1D1D1F]">
-                    Registration number <span className="font-normal text-[#6E6E73]">(optional)</span>
+                  <label htmlFor="auth-reg" className="text-[12.5px] font-medium text-ink">
+                    Registration number <span className="font-normal text-ink-3">(optional)</span>
                   </label>
                   <input
                     id="auth-reg"
@@ -492,7 +492,7 @@ export default function AuthForm({
 
             {role === "official" ? (
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="auth-title" className="text-[12.5px] font-medium text-[#1D1D1F]">
+                <label htmlFor="auth-title" className="text-[12.5px] font-medium text-ink">
                   Your job title *
                 </label>
                 <input
@@ -506,13 +506,13 @@ export default function AuthForm({
                   className={inputClasses}
                 />
                 {fieldErrors.designation ? (
-                  <span className="text-[12px] text-[#C9241B]">{fieldErrors.designation}</span>
+                  <span className="text-[12px] text-gap">{fieldErrors.designation}</span>
                 ) : null}
               </div>
             ) : null}
 
             {role !== "citizen" ? (
-              <p className="flex items-start gap-2 rounded-[14px] border border-[#FF9500]/25 bg-[#FF9500]/[0.08] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#7A4300]">
+              <p className="flex items-start gap-2 rounded-card border border-st-open/25 bg-st-open/[0.08] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-st-open">
                 <Info className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>
                   <strong className="font-semibold">Demo note:</strong> in this demo we do not
@@ -524,7 +524,7 @@ export default function AuthForm({
 
             {role === "official" ? (
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="auth-dept" className="text-[12.5px] font-medium text-[#1D1D1F]">
+                <label htmlFor="auth-dept" className="text-[12.5px] font-medium text-ink">
                   Your department
                 </label>
                 <select
@@ -545,7 +545,7 @@ export default function AuthForm({
         ) : null}
 
         {formError ? (
-          <p className="flex items-start gap-2 rounded-[14px] border border-[#FF3B30]/20 bg-[#FF3B30]/[0.08] px-3.5 py-2.5 text-[13px] text-[#C9241B]">
+          <p className="flex items-start gap-2 rounded-card border border-gap/20 bg-gap/[0.08] px-3.5 py-2.5 text-[13px] text-gap">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             {formError}
           </p>
@@ -554,7 +554,7 @@ export default function AuthForm({
         <button
           type="submit"
           disabled={submitting || demoBusyEmail !== null}
-          className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#007AFF] px-5 py-2.5 text-[14px] font-semibold text-white shadow-[0_6px_18px_-4px_rgba(0,122,255,0.5)] transition-all hover:bg-[#0066D6] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+          className="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[14px] font-semibold text-white transition-all hover:bg-ink-2 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
         >
           {submitting ? (
             <>
@@ -573,11 +573,11 @@ export default function AuthForm({
       {mode === "login" ? (
         <div className="mt-6 border-t border-black/[0.06] pt-5">
           <div className="flex items-center justify-between gap-2">
-            <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1D1D1F]">
-              <Sparkles className="h-3.5 w-3.5 text-[#007AFF]" />
+            <p className="flex items-center gap-1.5 text-[12px] font-semibold text-ink">
+              <Sparkles className="h-3.5 w-3.5 text-ink" />
               Quick Demo Access
             </p>
-            <span className="text-[11px] text-[#6E6E73] tabular-nums">
+            <span className="text-[11px] text-ink-3 tabular-nums">
               Pass: citytrace123
             </span>
           </div>
@@ -591,7 +591,7 @@ export default function AuthForm({
                   type="button"
                   disabled={submitting || demoBusyEmail !== null}
                   onClick={() => void signInDemo(demo.email)}
-                  className="group flex items-center gap-2.5 rounded-[14px] border border-black/[0.07] bg-white/85 px-3 py-2.5 text-left transition-all hover:-translate-y-[1px] hover:border-[#007AFF]/30 hover:bg-white hover:shadow-xs disabled:opacity-60 cursor-pointer"
+                  className="group flex items-center gap-2.5 rounded-card border border-black/[0.07] bg-white/85 px-3 py-2.5 text-left transition-all hover:-translate-y-[1px] hover:border-ink/30 hover:bg-white disabled:opacity-60 cursor-pointer"
                 >
                   <UserAvatar
                     initials={demo.initials}
@@ -600,21 +600,21 @@ export default function AuthForm({
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <span className="truncate text-[12.5px] font-semibold text-[#1D1D1F]">
+                      <span className="truncate text-[12.5px] font-semibold text-ink">
                         {demo.name}
                       </span>
                     </div>
                     <div className="mt-0.5 flex items-center gap-1.5">
                       <RolePill role={demo.role} />
-                      <span className="truncate text-[10.5px] text-[#6E6E73]">
+                      <span className="truncate text-[10.5px] text-ink-3">
                         {demo.sectorLabel}
                       </span>
                     </div>
                   </div>
                   {busy ? (
-                    <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#007AFF]" />
+                    <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-ink" />
                   ) : (
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#86868B] transition-transform group-hover:translate-x-0.5 group-hover:text-[#007AFF]" />
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-3 transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
                   )}
                 </button>
               );

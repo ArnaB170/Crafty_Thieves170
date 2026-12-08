@@ -46,13 +46,13 @@ export default async function VerifyHomePage({
   return (
     <div className="flex flex-col gap-7">
       <header className="flex flex-col gap-1.5">
-        <p className="text-[12.5px] font-medium text-[#7C3AED]">
+        <p className="text-[12.5px] font-medium text-st-progress">
           {user.organization ?? "Independent verifier"}
         </p>
-        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.03em] text-[#1D1D1F] sm:text-[32px]">
+        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-[32px]">
           Welcome back, {firstName(user.name)}
         </h1>
-        <p className="max-w-2xl text-[14.5px] leading-relaxed text-[#6E6E73]">
+        <p className="max-w-2xl text-[14.5px] leading-relaxed text-ink-3">
           You are the independent check on the city&rsquo;s work. Here is what is waiting for you,
           most important first. Records as of {formatDate(queue.asOf)}.
         </p>
@@ -67,7 +67,7 @@ export default async function VerifyHomePage({
             Everywhere
           </Link>
         </div>
-        <p className="text-[13px] text-[#6E6E73]">
+        <p className="text-[13px] text-ink-3">
           {scope === "mine"
             ? `Showing your area: ${areaNames.join(", ")}.`
             : "Showing every sector in the city."}
@@ -106,22 +106,22 @@ export default async function VerifyHomePage({
       </div>
 
       <Panel glow className="p-5 sm:p-6">
-        <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#7C3AED]">
+        <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-st-progress">
           <Eye className="h-4 w-4" aria-hidden="true" />
           Right now
         </p>
-        <p className="mt-2 text-[19px] font-semibold leading-snug tracking-[-0.02em] text-[#1D1D1F] sm:text-[21px]">
+        <p className="mt-2 text-[19px] font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-[21px]">
           {queue.headline}
         </p>
         <ol className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           {STEPS.map((step, index) => (
-            <li key={step.title} className="flex items-start gap-3 rounded-[16px] bg-[#F5F5F7] p-3.5">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#7C3AED] text-[13px] font-semibold text-white">
+            <li key={step.title} className="flex items-start gap-3 rounded-card bg-paper-2 p-3.5">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-st-progress text-[13px] font-semibold text-white">
                 {index + 1}
               </span>
               <div>
-                <p className="text-[14px] font-semibold text-[#1D1D1F]">{step.title}</p>
-                <p className="mt-0.5 text-[13px] leading-relaxed text-[#48484A]">{step.text}</p>
+                <p className="text-[14px] font-semibold text-ink">{step.title}</p>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-ink-2">{step.text}</p>
               </div>
             </li>
           ))}
@@ -130,9 +130,9 @@ export default async function VerifyHomePage({
 
       {queue.tasks.length === 0 ? (
         <Panel className="flex flex-col items-center gap-2 px-6 py-10 text-center">
-          <PartyPopper className="h-8 w-8 text-[#34C759]" aria-hidden="true" />
-          <p className="text-[16px] font-semibold text-[#1D1D1F]">Nothing is waiting for you.</p>
-          <p className="max-w-sm text-[14px] leading-relaxed text-[#6E6E73]">
+          <PartyPopper className="h-8 w-8 text-st-fixed" aria-hidden="true" />
+          <p className="text-[16px] font-semibold text-ink">Nothing is waiting for you.</p>
+          <p className="max-w-sm text-[14px] leading-relaxed text-ink-3">
             {scope === "mine"
               ? "Try “Everywhere” to see if another sector needs a verifier."
               : "New reports and repairs will appear here as they come in."}
@@ -142,9 +142,9 @@ export default async function VerifyHomePage({
 
       {now.length > 0 ? (
         <section aria-labelledby="verify-now">
-          <h2 id="verify-now" className="mb-3 text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+          <h2 id="verify-now" className="mb-3 text-[18px] font-semibold tracking-[-0.02em] text-ink">
             Check these first
-            <span className="ml-2 text-[14px] font-medium text-[#6E6E73]">{now.length}</span>
+            <span className="ml-2 text-[14px] font-medium text-ink-3">{now.length}</span>
           </h2>
           <ul className="flex flex-col gap-3">
             {now.map((task, index) => (
@@ -156,9 +156,9 @@ export default async function VerifyHomePage({
 
       {soon.length > 0 ? (
         <section aria-labelledby="verify-soon">
-          <h2 id="verify-soon" className="mb-3 text-[18px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+          <h2 id="verify-soon" className="mb-3 text-[18px] font-semibold tracking-[-0.02em] text-ink">
             Then these
-            <span className="ml-2 text-[14px] font-medium text-[#6E6E73]">{soon.length}</span>
+            <span className="ml-2 text-[14px] font-medium text-ink-3">{soon.length}</span>
           </h2>
           <ul className="flex flex-col gap-3">
             {soon.map((task, index) => (

@@ -82,10 +82,10 @@ function FactorList({ factors }: { factors: { label: string; points: number }[] 
   return (
     <ul className="mt-2 space-y-1.5">
       {factors.map((factor, index) => (
-        <li key={index} className="flex items-start gap-3 text-[13px] text-[#1D1D1F]">
+        <li key={index} className="flex items-start gap-3 text-[13px] text-ink">
           <span
             className={`w-9 shrink-0 text-right font-semibold tabular-nums ${
-              factor.points < 0 ? "text-[#C9241B]" : "text-[#1D1D1F]"
+              factor.points < 0 ? "text-gap" : "text-ink"
             }`}
           >
             {points(factor.points)}
@@ -110,11 +110,11 @@ function ExplainabilityCard({
   const confidenceRaw = confidence.reduce((sum, factor) => sum + factor.points, CONFIDENCE_BASE);
 
   return (
-    <div className="rounded-[16px] bg-[#F5F5F7] p-4">
-      <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-[#1D1D1F]">
-        <Scale className="h-4 w-4 text-[#007AFF]" /> Why did the AI flag this?
+    <div className="rounded-card bg-paper-2 p-4">
+      <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
+        <Scale className="h-4 w-4 text-ink" /> Why did the AI flag this?
       </p>
-      <p className="mt-1 text-[12.5px] leading-relaxed text-[#6E6E73]">
+      <p className="mt-1 text-[12.5px] leading-relaxed text-ink-3">
         The risk level and confidence score are calculated by fixed rules from the stored
         record — the AI model is never asked for them, so the same record always gets the same
         result.
@@ -122,23 +122,23 @@ function ExplainabilityCard({
 
       <div className="mt-3 grid gap-4 lg:grid-cols-2">
         <div>
-          <p className="text-[12.5px] font-semibold text-[#1D1D1F]">
+          <p className="text-[12.5px] font-semibold text-ink">
             {report.riskLevel.charAt(0) + report.riskLevel.slice(1).toLowerCase()} risk ·{" "}
             <span className="tabular-nums">{riskTotal}</span> points
           </p>
-          <p className="text-[11.5px] text-[#86868B]">High at 8 or more, medium at 4 or more.</p>
+          <p className="text-[11.5px] text-ink-3">High at 8 or more, medium at 4 or more.</p>
           {risk.length ? (
             <FactorList factors={risk} />
           ) : (
-            <p className="mt-2 text-[13px] text-[#1D1D1F]">No risk rule fired for this record.</p>
+            <p className="mt-2 text-[13px] text-ink">No risk rule fired for this record.</p>
           )}
         </div>
 
         <div>
-          <p className="text-[12.5px] font-semibold text-[#1D1D1F]">
+          <p className="text-[12.5px] font-semibold text-ink">
             <span className="tabular-nums">{report.confidenceScore}%</span> confidence
           </p>
-          <p className="text-[11.5px] text-[#86868B]">
+          <p className="text-[11.5px] text-ink-3">
             How well the record supports these findings. Starts at {CONFIDENCE_BASE}; kept
             between 50 and 96.
           </p>
@@ -146,19 +146,19 @@ function ExplainabilityCard({
             <>
               <FactorList factors={confidence} />
               {Math.round(confidenceRaw) !== report.confidenceScore ? (
-                <p className="mt-1.5 text-[11.5px] text-[#86868B]">
+                <p className="mt-1.5 text-[11.5px] text-ink-3">
                   Raw total {Math.round(confidenceRaw)}, kept within the 50–96 range.
                 </p>
               ) : null}
             </>
           ) : (
-            <p className="mt-2 text-[13px] text-[#6E6E73]">Breakdown not available for this report.</p>
+            <p className="mt-2 text-[13px] text-ink-3">Breakdown not available for this report.</p>
           )}
         </div>
       </div>
 
       <div className="mt-4">
-        <p className="text-[12.5px] font-semibold text-[#1D1D1F]">
+        <p className="text-[12.5px] font-semibold text-ink">
           Anomaly rules triggered ({findings.length})
         </p>
         {findings.length ? (
@@ -166,22 +166,22 @@ function ExplainabilityCard({
             {findings.map((finding) => (
               <li
                 key={finding.id}
-                className="rounded-[12px] border border-black/[0.06] bg-white px-3 py-2.5"
+                className="rounded-card border border-black/[0.06] bg-white px-3 py-2.5"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge tone={SEVERITY_TONES[finding.severity]} dot>
                     {finding.severity}
                   </Badge>
-                  <span className="text-[12.5px] font-semibold text-[#1D1D1F]">
+                  <span className="text-[12.5px] font-semibold text-ink">
                     {finding.title}
                   </span>
                 </div>
-                <p className="mt-1 text-[12px] text-[#6E6E73]">{finding.triggerRule}</p>
+                <p className="mt-1 text-[12px] text-ink-3">{finding.triggerRule}</p>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-1.5 text-[13px] text-[#6E6E73]">
+          <p className="mt-1.5 text-[13px] text-ink-3">
             No anomaly rule fired for this record or its linked issues.
           </p>
         )}
@@ -193,11 +193,11 @@ function ExplainabilityCard({
 function HallucinationGuard({ report }: { report: InvestigationReport }) {
   if (report.source !== "gemini") {
     return (
-      <div className="flex items-start gap-3 rounded-[16px] border border-black/[0.06] bg-white p-4">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#34C759]" />
+      <div className="flex items-start gap-3 rounded-card border border-black/[0.06] bg-white p-4">
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-st-fixed" />
         <div>
-          <p className="text-[13.5px] font-semibold text-[#1D1D1F]">Hallucination guard</p>
-          <p className="mt-0.5 text-[13px] text-[#1D1D1F]">
+          <p className="text-[13.5px] font-semibold text-ink">Hallucination guard</p>
+          <p className="mt-0.5 text-[13px] text-ink">
             No AI model wrote this report. Every citation comes straight from the stored record.
           </p>
         </div>
@@ -208,7 +208,7 @@ function HallucinationGuard({ report }: { report: InvestigationReport }) {
   const check = report.citationCheck;
   if (!check) {
     return (
-      <div className="rounded-[16px] border border-black/[0.06] bg-white p-4 text-[13px] text-[#6E6E73]">
+      <div className="rounded-card border border-black/[0.06] bg-white p-4 text-[13px] text-ink-3">
         Citation check result not available for this report.
       </div>
     );
@@ -218,24 +218,24 @@ function HallucinationGuard({ report }: { report: InvestigationReport }) {
   const clean = check.refsRemoved === 0;
   return (
     <div
-      className={`flex items-start gap-3 rounded-[16px] border p-4 ${
-        clean ? "border-[#34C759]/30 bg-[#34C759]/[0.06]" : "border-[#FF9500]/30 bg-[#FF9500]/[0.07]"
+      className={`flex items-start gap-3 rounded-card border p-4 ${
+        clean ? "border-st-fixed/30 bg-st-fixed/[0.06]" : "border-st-open/30 bg-st-open/[0.07]"
       }`}
     >
       {clean ? (
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#34C759]" />
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-st-fixed" />
       ) : (
-        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-[#FF9500]" />
+        <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-st-open" />
       )}
       <div className="min-w-0">
-        <p className="text-[13.5px] font-semibold text-[#1D1D1F]">Hallucination guard</p>
-        <p className="mt-0.5 text-[13px] text-[#1D1D1F]">
+        <p className="text-[13.5px] font-semibold text-ink">Hallucination guard</p>
+        <p className="mt-0.5 text-[13px] text-ink">
           AI cited <span className="font-semibold tabular-nums">{check.refsCited}</span>{" "}
           reference{check.refsCited === 1 ? "" : "s"},{" "}
           <span className="font-semibold tabular-nums">{verified}</span> verified in the dataset.
         </p>
         {check.refsRemoved > 0 ? (
-          <p className="mt-1 text-[12.5px] text-[#6E6E73]">
+          <p className="mt-1 text-[12.5px] text-ink-3">
             {check.refsRemoved} reference{check.refsRemoved === 1 ? " was" : "s were"} not in the
             record the AI was given and {check.refsRemoved === 1 ? "was" : "were"} removed
             {check.citationsRemoved > 0
@@ -244,7 +244,7 @@ function HallucinationGuard({ report }: { report: InvestigationReport }) {
             . Only checked citations are shown above.
           </p>
         ) : (
-          <p className="mt-1 text-[12.5px] text-[#6E6E73]">
+          <p className="mt-1 text-[12.5px] text-ink-3">
             Every record the AI cited exists in the record it was given.
           </p>
         )}
@@ -278,15 +278,15 @@ function PrivacyCard() {
   ];
 
   return (
-    <div className="rounded-[16px] border border-black/[0.06] bg-white p-4">
-      <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-[#1D1D1F]">
-        <Lock className="h-4 w-4 text-[#007AFF]" /> Data privacy
+    <div className="rounded-card border border-black/[0.06] bg-white p-4">
+      <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
+        <Lock className="h-4 w-4 text-ink" /> Data privacy
       </p>
       <dl className="mt-2 grid gap-3 sm:grid-cols-2">
         {items.map((item) => (
           <div key={item.title}>
-            <dt className="text-[12.5px] font-semibold text-[#1D1D1F]">{item.title}</dt>
-            <dd className="mt-0.5 text-[12.5px] leading-relaxed text-[#6E6E73]">{item.body}</dd>
+            <dt className="text-[12.5px] font-semibold text-ink">{item.title}</dt>
+            <dd className="mt-0.5 text-[12.5px] leading-relaxed text-ink-3">{item.body}</dd>
           </div>
         ))}
       </dl>
@@ -328,17 +328,17 @@ function TransparencyLog({ current }: { current?: AiCallRecord }) {
   }, [open, currentId, load]);
 
   return (
-    <div className="rounded-[16px] border border-black/[0.06] bg-white">
+    <div className="rounded-card border border-black/[0.06] bg-white">
       <button
         type="button"
         onClick={() => setOpen((value: boolean) => !value)}
         aria-expanded={open}
         className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left cursor-pointer"
       >
-        <span className="flex items-center gap-1.5 text-[13.5px] font-semibold text-[#1D1D1F]">
-          <Activity className="h-4 w-4 text-[#007AFF]" /> AI transparency log
+        <span className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
+          <Activity className="h-4 w-4 text-ink" /> AI transparency log
         </span>
-        <span className="flex items-center gap-2 text-[12px] text-[#6E6E73]">
+        <span className="flex items-center gap-2 text-[12px] text-ink-3">
           {current ? (
             <span className="hidden sm:inline">
               This report: {current.engine === "gemini" ? current.model : "rules engine"}
@@ -353,31 +353,31 @@ function TransparencyLog({ current }: { current?: AiCallRecord }) {
       {open ? (
         <div className="border-t border-black/[0.06] px-4 pb-4 pt-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[12.5px] text-[#6E6E73]">
+            <p className="text-[12.5px] text-ink-3">
               Every AI request on CityTrace — investigations, questions, document audits and report translations — newest first.
             </p>
             <button
               type="button"
               onClick={() => void load()}
               disabled={loading}
-              className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] px-2.5 py-1 text-[11.5px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] px-2.5 py-1 text-[11.5px] font-medium text-ink hover:bg-paper-2 disabled:opacity-60 cursor-pointer"
             >
               <RefreshCw className={`h-3 w-3 ${loading ? "animate-spin" : ""}`} /> Refresh
             </button>
           </div>
 
           {error ? (
-            <p className="mt-3 text-[12.5px] text-[#C9241B]">{error}</p>
+            <p className="mt-3 text-[12.5px] text-gap">{error}</p>
           ) : entries === null ? (
-            <p className="mt-3 text-[12.5px] text-[#6E6E73]">Loading…</p>
+            <p className="mt-3 text-[12.5px] text-ink-3">Loading…</p>
           ) : entries.length === 0 ? (
-            <p className="mt-3 text-[12.5px] text-[#6E6E73]">No AI requests recorded yet.</p>
+            <p className="mt-3 text-[12.5px] text-ink-3">No AI requests recorded yet.</p>
           ) : (
             <div className="mt-3 overflow-x-auto">
               <table className="w-full min-w-[720px] border-collapse text-left text-[12px]">
                 <caption className="sr-only">Recent AI requests</caption>
                 <thead>
-                  <tr className="border-b border-black/[0.06] text-[11px] uppercase tracking-wide text-[#86868B]">
+                  <tr className="border-b border-black/[0.06] text-[11px] uppercase tracking-wide text-ink-3">
                     <th className="py-2 pr-3 font-medium">Time</th>
                     <th className="py-2 pr-3 font-medium">Feature</th>
                     <th className="py-2 pr-3 font-medium">Answered by</th>
@@ -396,23 +396,23 @@ function TransparencyLog({ current }: { current?: AiCallRecord }) {
                       <tr
                         key={entry.id}
                         className={`border-b border-black/[0.04] align-top ${
-                          entry.id === currentId ? "bg-[#007AFF]/[0.05]" : ""
+                          entry.id === currentId ? "bg-ink/[0.05]" : ""
                         }`}
                       >
-                        <td className="py-2 pr-3 whitespace-nowrap text-[#48484A]">
+                        <td className="py-2 pr-3 whitespace-nowrap text-ink-2">
                           {formatTime(entry.at)}
                         </td>
-                        <td className="py-2 pr-3 text-[#1D1D1F]">
+                        <td className="py-2 pr-3 text-ink">
                           {ROUTE_LABELS[entry.route] ?? entry.route}
                           {entry.language === "bn" ? (
-                            <span className="text-[#86868B]" lang="bn"> · বাংলা</span>
+                            <span className="text-ink-3" lang="bn"> · বাংলা</span>
                           ) : null}
                           {entry.projectId ? (
-                            <span className="text-[#86868B]"> · {entry.projectId}</span>
+                            <span className="text-ink-3"> · {entry.projectId}</span>
                           ) : null}
                         </td>
                         <td className="py-2 pr-3">
-                          <div className="text-[#1D1D1F]">{entry.model}</div>
+                          <div className="text-ink">{entry.model}</div>
                           <div className="mt-1 flex flex-wrap items-center gap-1">
                             <Badge tone={outcome.tone}>{outcome.label}</Badge>
                             {entry.usedFallback ? (
@@ -424,20 +424,20 @@ function TransparencyLog({ current }: { current?: AiCallRecord }) {
                             ) : null}
                           </div>
                           {entry.attempts && entry.attempts > 1 ? (
-                            <div className="mt-0.5 text-[11px] text-[#86868B]">
+                            <div className="mt-0.5 text-[11px] text-ink-3">
                               {entry.attempts} attempts
                             </div>
                           ) : null}
                         </td>
-                        <td className="py-2 pr-3 whitespace-nowrap tabular-nums text-[#48484A]">
+                        <td className="py-2 pr-3 whitespace-nowrap tabular-nums text-ink-2">
                           {tokenSummary(entry)}
                         </td>
-                        <td className="py-2 pr-3 whitespace-nowrap tabular-nums text-[#48484A]">
+                        <td className="py-2 pr-3 whitespace-nowrap tabular-nums text-ink-2">
                           {entry.citations
                             ? `${entry.citations.refsCited - entry.citations.refsRemoved} of ${entry.citations.refsCited} real`
                             : "—"}
                         </td>
-                        <td className="py-2 text-right tabular-nums text-[#48484A]">
+                        <td className="py-2 text-right tabular-nums text-ink-2">
                           {entry.latencyMs.toLocaleString()} ms
                         </td>
                       </tr>

@@ -1,56 +1,65 @@
 import type { ReactNode } from "react";
-import { Info } from "lucide-react";
-import { TONES, type Tone } from "@/utils/formatters";
+import { StatusMark } from "@/components/ds/StatusBadge";
+import type { StatusTone } from "@/lib/status";
+import type { Tone } from "@/utils/formatters";
+
+/** Old tone names → the design system's status tones (one colour and one shape each). */
+const TO_STATUS: Record<Tone, StatusTone> = {
+  danger: "problem",
+  warn: "open",
+  ok: "fixed",
+  info: "progress",
+  purple: "progress",
+  neutral: "neutral",
+};
+
+const TEXT: Record<StatusTone, string> = {
+  problem: "text-gap",
+  open: "text-st-open",
+  progress: "text-st-progress",
+  fixed: "text-st-fixed",
+  neutral: "text-ink-2",
+};
 
 interface BadgeProps {
   children: ReactNode;
   tone?: Tone;
-  /** Leading status dot. */
+  /** Kept for older callers: coloured badges always show their status mark. */
   dot?: boolean;
   className?: string;
   title?: string;
 }
 
-/** Minimal status pill toned by the shared Apple semantic palette. */
-export function Badge({
-  children,
-  tone = "neutral",
-  dot = false,
-  className = "",
-  title,
-}: BadgeProps) {
-  const style = TONES[tone];
+/**
+ * A quiet status label: words with a small mark, not a pill. Neutral badges
+ * (categories, plain labels) show no mark.
+ */
+export function Badge({ children, tone = "neutral", className = "", title }: BadgeProps) {
+  const status = TO_STATUS[tone];
   return (
     <span
       title={title}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium whitespace-nowrap ${style.badge} ${className}`}
+      className={`inline-flex items-center gap-1.5 text-[12.5px] font-semibold whitespace-nowrap ${TEXT[status]} ${className}`}
     >
-      {dot ? <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} /> : null}
+      {status === "neutral" ? null : <StatusMark tone={status} size={10} />}
       {children}
     </span>
   );
 }
 
-/** Subtle disclosure pill marking simulated demonstration records. */
-export function DemoBadge({
-  className = "",
-  label = "Demo data",
-}: {
-  className?: string;
-  label?: string;
-}) {
+/** Marks simulated demonstration records. */
+export function DemoBadge({ className = "", label = "Demo data" }: { className?: string; label?: string }) {
   return (
     <span
-      title="All records, figures and authorities in CityTrace are fictional demonstration data."
-      className={`inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-black/[0.04] px-2.5 py-0.5 text-[11.5px] font-medium text-[#6E6E73] whitespace-nowrap ${className}`}
+      title="All records, figures and authorities in CityTrace are made up for this demonstration."
+      className={`inline-flex items-center rounded-ctl border border-rule px-2 py-0.5 text-[12px] font-semibold text-ink-2 whitespace-nowrap ${className}`}
     >
-      <Info className="h-3 w-3 text-[#86868B]" aria-hidden="true" />
       {label}
     </span>
   );
 }
 
-/** Bare status dot for dense rows. */
+/** A bare status mark for dense rows. */
 export function Dot({ tone = "neutral" }: { tone?: Tone }) {
-  return <span className={`h-2 w-2 shrink-0 rounded-full ${TONES[tone].dot}`} />;
+  return <StatusMark tone={TO_STATUS[tone]} size={9} />;
 }

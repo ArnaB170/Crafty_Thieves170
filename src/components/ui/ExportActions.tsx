@@ -92,16 +92,16 @@ export function LedgerCsvExportButton({ rows }: { rows: LedgerExportRow[] }) {
     <button
       type="button"
       onClick={handleDownload}
-      className={`print-hidden inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium shadow-xs transition-colors cursor-pointer active:scale-[0.98] ${
+      className={`print-hidden inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-colors cursor-pointer active:scale-[0.98] ${
         downloaded
-          ? "border-[#34C759]/30 bg-[#34C759]/[0.10] text-[#1A7F37]"
-          : "border-black/[0.08] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]"
+          ? "border-st-fixed/30 bg-st-fixed/[0.10] text-st-fixed"
+          : "border-black/[0.08] bg-white text-ink hover:bg-paper-2"
       }`}
     >
       {downloaded ? (
-        <Check className="h-3.5 w-3.5 text-[#1A7F37]" />
+        <Check className="h-3.5 w-3.5 text-st-fixed" />
       ) : (
-        <Download className="h-3.5 w-3.5 text-[#007AFF]" />
+        <Download className="h-3.5 w-3.5 text-ink" />
       )}
       {downloaded ? "CSV exported" : "Export CSV"}
     </button>
@@ -113,9 +113,9 @@ export function PrintDossierButton({ label = "Export PDF / Print" }: { label?: s
     <button
       type="button"
       onClick={() => window.print()}
-      className="print-hidden inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-[#1D1D1F] shadow-xs transition-colors hover:bg-[#F5F5F7] cursor-pointer active:scale-[0.98]"
+      className="print-hidden inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-ink transition-colors hover:bg-paper-2 cursor-pointer active:scale-[0.98]"
     >
-      <Printer className="h-3.5 w-3.5 text-[#007AFF]" />
+      <Printer className="h-3.5 w-3.5 text-ink" />
       {label}
     </button>
   );
@@ -146,16 +146,16 @@ export function CopyLinkButton({ label = "Copy link" }: { label?: string }) {
     <button
       type="button"
       onClick={() => void handleCopy()}
-      className={`print-hidden inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium shadow-xs transition-colors cursor-pointer active:scale-[0.98] ${
+      className={`print-hidden inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-colors cursor-pointer active:scale-[0.98] ${
         copied
-          ? "border-[#34C759]/30 bg-[#34C759]/[0.10] text-[#1A7F37]"
-          : "border-black/[0.08] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]"
+          ? "border-st-fixed/30 bg-st-fixed/[0.10] text-st-fixed"
+          : "border-black/[0.08] bg-white text-ink hover:bg-paper-2"
       }`}
     >
       {copied ? (
-        <Check className="h-3.5 w-3.5 text-[#1A7F37]" />
+        <Check className="h-3.5 w-3.5 text-st-fixed" />
       ) : (
-        <Link2 className="h-3.5 w-3.5 text-[#007AFF]" />
+        <Link2 className="h-3.5 w-3.5 text-ink" />
       )}
       {copied ? "Link copied" : label}
     </button>

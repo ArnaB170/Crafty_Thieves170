@@ -85,9 +85,9 @@ export default function ReplyDrafter({
   };
 
   return (
-    <div className="mt-4 rounded-[18px] border border-[#007AFF]/15 bg-[#007AFF]/[0.04] p-4">
+    <div className="mt-4 rounded-card border border-ink/15 bg-ink/[0.04] p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-[#0055CC]">
+        <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink">
           <PenLine className="h-4 w-4" aria-hidden="true" />
           Reply to the citizens
         </p>
@@ -108,7 +108,7 @@ export default function ReplyDrafter({
 
       {text === "" ? (
         <div className="mt-3">
-          <p className="text-[13px] leading-relaxed text-[#48484A]">
+          <p className="text-[13px] leading-relaxed text-ink-2">
             We will write a short, kind first draft. You can change every word before it goes
             anywhere.
           </p>
@@ -116,7 +116,7 @@ export default function ReplyDrafter({
             type="button"
             onClick={() => void write()}
             disabled={busy}
-            className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#007AFF] px-5 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.5)] transition-colors hover:bg-[#0066D6] disabled:opacity-60 cursor-pointer"
+            className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-semibold text-white transition-colors hover:bg-ink-2 disabled:opacity-60 cursor-pointer"
           >
             {busy ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -128,7 +128,7 @@ export default function ReplyDrafter({
         </div>
       ) : (
         <div className="mt-3 flex flex-col gap-3">
-          <label className="flex flex-col gap-1.5 text-[12.5px] font-medium text-[#1D1D1F]">
+          <label className="flex flex-col gap-1.5 text-[12.5px] font-medium text-ink">
             Your draft. Change anything you like.
             <textarea
               value={text}
@@ -137,11 +137,11 @@ export default function ReplyDrafter({
                 setConfirmed(false);
               }}
               rows={11}
-              className="w-full rounded-[14px] border border-black/[0.08] bg-white px-3.5 py-3 text-[14.5px] leading-relaxed text-[#1D1D1F] focus:border-[#007AFF] focus:outline-none focus:ring-3 focus:ring-[#007AFF]/12"
+              className="w-full rounded-card border border-black/[0.08] bg-white px-3.5 py-3 text-[14.5px] leading-relaxed text-ink focus:border-ink focus:outline-none focus:ring-3 focus:ring-ink/12"
             />
           </label>
 
-          <p className="text-[12px] leading-relaxed text-[#6E6E73]">
+          <p className="text-[12px] leading-relaxed text-ink-3">
             {source?.by === "gemini"
               ? `Draft written by AI (${source.model}). `
               : "Draft written by fixed rules, because the AI was not available. "}
@@ -153,12 +153,12 @@ export default function ReplyDrafter({
             ) : null}
           </p>
 
-          <label className="flex min-h-[44px] items-start gap-2.5 rounded-[14px] bg-white px-3.5 py-2.5 text-[13.5px] text-[#1D1D1F]">
+          <label className="flex min-h-[44px] items-start gap-2.5 rounded-card bg-white px-3.5 py-2.5 text-[13.5px] text-ink">
             <input
               type="checkbox"
               checked={confirmed}
               onChange={(event) => setConfirmed(event.target.checked)}
-              className="mt-0.5 h-5 w-5 shrink-0 accent-[#007AFF]"
+              className="mt-0.5 h-5 w-5 shrink-0 accent-ink"
             />
             <span>I have read this reply. It is correct, and I agree to send it as myself.</span>
           </label>
@@ -168,23 +168,23 @@ export default function ReplyDrafter({
               type="button"
               onClick={useReply}
               disabled={!confirmed || text.trim().length < 20}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#007AFF] px-5 text-[14px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.5)] transition-colors hover:bg-[#0066D6] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 text-[14px] font-semibold text-white transition-colors hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer"
             >
               Use this reply on the case
             </button>
             <button
               type="button"
               onClick={() => void copy()}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 text-[14px] font-medium text-[#1D1D1F] transition-colors hover:bg-[#F5F5F7] cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 text-[14px] font-medium text-ink transition-colors hover:bg-paper-2 cursor-pointer"
             >
-              {copied ? <Check className="h-4 w-4 text-[#1F9D4A]" /> : <Copy className="h-4 w-4" />}
+              {copied ? <Check className="h-4 w-4 text-st-fixed" /> : <Copy className="h-4 w-4" />}
               {copied ? "Copied" : "Copy"}
             </button>
             <button
               type="button"
               onClick={() => void write()}
               disabled={busy}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 text-[14px] font-medium text-[#1D1D1F] transition-colors hover:bg-[#F5F5F7] disabled:opacity-60 cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 text-[14px] font-medium text-ink transition-colors hover:bg-paper-2 disabled:opacity-60 cursor-pointer"
             >
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               Write it again
@@ -196,7 +196,7 @@ export default function ReplyDrafter({
       {error ? (
         <p
           role="alert"
-          className="mt-3 flex items-start gap-2 rounded-[14px] border border-[#FF3B30]/20 bg-[#FF3B30]/[0.08] px-3.5 py-2.5 text-[13px] text-[#C9241B]"
+          className="mt-3 flex items-start gap-2 rounded-card border border-gap/20 bg-gap/[0.08] px-3.5 py-2.5 text-[13px] text-gap"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           {error}

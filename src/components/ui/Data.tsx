@@ -1,73 +1,39 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { TONES, type Tone } from "@/utils/formatters";
 
 /* ------------------------------------------------------------------ */
 /* Stat cards                                                          */
 /* ------------------------------------------------------------------ */
 
-const ICON_WELL: Record<Tone, string> = {
-  danger: "bg-[#FF3B30]/[0.09] ring-1 ring-[#FF3B30]/15",
-  warn: "bg-[#FF9500]/[0.10] ring-1 ring-[#FF9500]/15",
-  ok: "bg-[#34C759]/[0.10] ring-1 ring-[#34C759]/15",
-  info: "bg-[#007AFF]/[0.09] ring-1 ring-[#007AFF]/15",
-  purple: "bg-[#AF52DE]/[0.10] ring-1 ring-[#AF52DE]/15",
-  neutral: "bg-[#F0F2F5] ring-1 ring-black/[0.05]",
-};
-
 interface StatCardProps {
   label: string;
   value: string;
   hint?: string;
   tone?: Tone;
+  /** Kept for older callers; the design system does not draw icons on figures. */
   icon?: ReactNode;
   href?: string;
 }
 
-export function StatCard({
-  label,
-  value,
-  hint,
-  tone = "neutral",
-  icon,
-  href,
-}: StatCardProps) {
-  const style = TONES[tone];
-
+/**
+ * A figure with its label, set like a statistic in a newspaper: a heavy rule,
+ * a big serif number, plain words. Red only when the figure is a problem.
+ */
+export function StatCard({ label, value, hint, tone = "neutral", href }: StatCardProps) {
+  const valueColor = tone === "danger" ? TONES.danger.text : "text-ink";
   const body = (
     <>
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-[13px] font-medium text-[#6E6E73]">{label}</p>
-        {icon ? (
-          <span
-            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${ICON_WELL[tone]} ${style.label}`}
-          >
-            {icon}
-          </span>
-        ) : null}
-      </div>
-      <p className="mt-2.5 text-[28px] font-semibold tracking-[-0.03em] leading-none text-[#1D1D1F] tabular-nums">
-        {value}
+      <p className="font-display text-[2.25rem] leading-none font-medium tracking-[-0.025em] tabular-nums">
+        <span className={valueColor}>{value}</span>
       </p>
-      {hint ? (
-        <div className="mt-2 flex items-end justify-between gap-2">
-          <p className="text-[12px] leading-snug text-[#6E6E73]">{hint}</p>
-          {href ? (
-            <ArrowUpRight
-              aria-hidden="true"
-              className="h-3.5 w-3.5 shrink-0 translate-y-0.5 -translate-x-0.5 text-[#007AFF] opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"
-            />
-          ) : null}
-        </div>
-      ) : null}
+      <p className="mt-2 text-[14px] font-semibold text-ink decoration-1 underline-offset-4 group-hover:underline">
+        {label}
+      </p>
+      {hint ? <p className="mt-1 text-[13px] leading-snug text-ink-3">{hint}</p> : null}
     </>
   );
-
-  const shared = `ct-surface flex flex-col rounded-[20px] p-5 ${
-    href ? "group ct-card-interactive" : ""
-  }`;
-
+  const shared = `flex flex-col border-t-2 border-ink pt-3 pb-1 ${href ? "group" : ""}`;
   if (href) {
     return (
       <Link href={href} className={shared} aria-label={`${label}: ${value}`}>
@@ -75,7 +41,6 @@ export function StatCard({
       </Link>
     );
   }
-
   return <div className={shared}>{body}</div>;
 }
 
@@ -106,12 +71,12 @@ export function ProgressBar({
   const width = clampPercent(value);
   return (
     <div
-      className={`h-2 w-full overflow-hidden rounded-full bg-black/[0.06] ${className}`}
+      className={`h-2 w-full overflow-hidden bg-paper-2 ${className}`}
       role="img"
       aria-label={label ?? `${width.toFixed(0)} percent`}
     >
       <div
-        className={`h-full rounded-full transition-all duration-300 ${TONES[tone].bar}`}
+        className={`h-full transition-all duration-300 ${TONES[tone].bar}`}
         style={{ width: `${width}%` }}
       />
     </div>
@@ -144,13 +109,13 @@ export function SpendBar({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-full bg-[#E9ECF0] ${height}`}
+      className={`relative w-full overflow-hidden bg-paper-2 ${height}`}
       role="img"
       aria-label={`Reported spend ${reportedPct.toFixed(0)}% of allocation, ${verifiedLabel}`}
     >
       <div className="ct-hatch absolute inset-y-0 left-0" style={{ width: `${reportedPct}%` }} />
       <div
-        className="absolute inset-y-0 left-0 rounded-l-full bg-[#34C759]"
+        className="absolute inset-y-0 left-0 bg-ink"
         style={{ width: `${verifiedPct}%` }}
       />
     </div>
@@ -178,12 +143,12 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
-      className={`flex flex-col items-center justify-center gap-3 rounded-[18px] border border-black/[0.06] bg-[#F5F5F7]/70 px-6 py-10 text-center ${className}`}
+      className={`flex flex-col items-center justify-center gap-3 rounded-card bg-paper-2 px-6 py-10 text-center ${className}`}
     >
-      {icon ? <span className="text-[#86868B]">{icon}</span> : null}
+      {icon ? <span className="text-ink-3">{icon}</span> : null}
       <div>
-        <p className="text-[14px] font-semibold text-[#1D1D1F]">{title}</p>
-        <p className="mx-auto mt-1 max-w-sm text-[13px] leading-relaxed text-[#6E6E73]">
+        <p className="text-[14px] font-semibold text-ink">{title}</p>
+        <p className="mx-auto mt-1 max-w-sm text-[13px] leading-relaxed text-ink-3">
           {description}
         </p>
       </div>
@@ -206,11 +171,11 @@ export function KeyValue({
   tone?: Tone;
 }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-black/[0.045] py-2 last:border-0">
-      <dt className="text-[12.5px] text-[#6E6E73]">{label}</dt>
+    <div className="flex items-baseline justify-between gap-3 border-b border-rule py-2 last:border-0">
+      <dt className="text-[12.5px] text-ink-3">{label}</dt>
       <dd
         className={`text-right text-[13px] font-medium tabular-nums ${
-          tone ? TONES[tone].text : "text-[#1D1D1F]"
+          tone ? TONES[tone].text : "text-ink"
         }`}
       >
         {value}

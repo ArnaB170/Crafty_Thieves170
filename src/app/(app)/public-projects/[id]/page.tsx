@@ -102,7 +102,7 @@ export default async function ProjectDetailPage({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           href="/public-projects"
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#6E6E73] hover:text-[#1D1D1F]"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-3 hover:text-ink"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Public Projects
@@ -119,13 +119,13 @@ export default async function ProjectDetailPage({
           <PrintDossierButton />
           <Link
             href={`/city-explorer?feature=project:${project.id}`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-[#1D1D1F] shadow-sm hover:bg-[#F9FAFB]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-[12.5px] font-medium text-ink hover:bg-paper"
           >
-            <MapPin className="h-3.5 w-3.5 text-[#007AFF]" /> Locate on 3D map
+            <MapPin className="h-3.5 w-3.5 text-ink" /> Locate on 3D map
           </Link>
           <Link
             href={`/ai-investigation?project=${project.id}`}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-1.5 text-[12.5px] font-semibold text-white shadow-sm hover:bg-[#0066D6]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-[12.5px] font-semibold text-white hover:bg-ink-2"
           >
             <Sparkles className="h-3.5 w-3.5" /> Investigate
           </Link>
@@ -158,11 +158,11 @@ export default async function ProjectDetailPage({
             />
 
             <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2">
-              <p className="text-[13px] text-[#48484A] tabular-nums">
+              <p className="text-[13px] text-ink-2 tabular-nums">
                 {formatBdt(project.reportedExpenditureBdt)} reported of{" "}
                 {formatBdt(project.allocatedBudgetBdt)} allocated
               </p>
-              <p className="text-[15px] font-semibold text-[#0055CC] tabular-nums">
+              <p className="text-[15px] font-semibold text-ink tabular-nums">
                 {formatPercent(budget.reportedPercent)}
               </p>
             </div>
@@ -177,25 +177,25 @@ export default async function ProjectDetailPage({
             </div>
 
             <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="ct-surface-inset rounded-[14px] px-3.5 py-2.5">
-                <dt className="text-[11.5px] text-[#6E6E73]">Allocated</dt>
-                <dd className="mt-0.5 text-[15px] font-semibold text-[#1D1D1F] tabular-nums">
+              <div className="ct-surface-inset rounded-card px-3.5 py-2.5">
+                <dt className="text-[11.5px] text-ink-3">Allocated</dt>
+                <dd className="mt-0.5 text-[15px] font-semibold text-ink tabular-nums">
                   {formatBdtCompact(project.allocatedBudgetBdt)}
                 </dd>
               </div>
-              <div className="ct-surface-inset rounded-[14px] px-3.5 py-2.5">
-                <dt className="text-[11.5px] text-[#6E6E73]">Reported</dt>
-                <dd className="mt-0.5 text-[15px] font-semibold text-[#0055CC] tabular-nums">
+              <div className="ct-surface-inset rounded-card px-3.5 py-2.5">
+                <dt className="text-[11.5px] text-ink-3">Reported</dt>
+                <dd className="mt-0.5 text-[15px] font-semibold text-ink tabular-nums">
                   {formatBdtCompact(project.reportedExpenditureBdt)}
                 </dd>
               </div>
-              <div className="ct-surface-inset rounded-[14px] px-3.5 py-2.5">
-                <dt className="text-[11.5px] text-[#6E6E73]">Verified</dt>
+              <div className="ct-surface-inset rounded-card px-3.5 py-2.5">
+                <dt className="text-[11.5px] text-ink-3">Verified</dt>
                 <dd
                   className={`mt-0.5 text-[15px] font-semibold tabular-nums ${
                     project.verifiedExpenditureBdt === undefined
-                      ? "text-[#B25000]"
-                      : "text-[#1A7F37]"
+                      ? "text-st-open"
+                      : "text-st-fixed"
                   }`}
                 >
                   {project.verifiedExpenditureBdt === undefined
@@ -203,9 +203,9 @@ export default async function ProjectDetailPage({
                     : formatBdtCompact(project.verifiedExpenditureBdt)}
                 </dd>
               </div>
-              <div className="rounded-[14px] border border-[#FF9500]/25 bg-[#FF9500]/[0.08] px-3.5 py-2.5">
-                <dt className="text-[11.5px] text-[#B25000]">Unverified</dt>
-                <dd className="mt-0.5 text-[15px] font-semibold text-[#B25000] tabular-nums">
+              <div className="rounded-card border border-st-open/25 bg-st-open/[0.08] px-3.5 py-2.5">
+                <dt className="text-[11.5px] text-st-open">Unverified</dt>
+                <dd className="mt-0.5 text-[15px] font-semibold text-st-open tabular-nums">
                   {formatBdtCompact(
                     (project.verifiedExpenditureBdt === undefined
                       ? project.reportedExpenditureBdt
@@ -232,69 +232,69 @@ export default async function ProjectDetailPage({
             />
 
             <div className="mt-4 flex flex-wrap items-center gap-2 text-[11.5px] font-medium">
-              <span className="rounded-full bg-[#007AFF]/[0.1] px-2.5 py-1 font-semibold text-[#0055CC]">
+              <span className="rounded-full bg-ink/[0.1] px-2.5 py-1 font-semibold text-ink">
                 1. {project.code} ({formatPercent(budget.reportedPercent, 0)} spent)
               </span>
-              <span className="text-[#86868B]">→</span>
-              <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[#1D1D1F] tabular-nums">
+              <span className="text-ink-3">→</span>
+              <span className="rounded-full bg-paper-2 px-2.5 py-1 text-ink tabular-nums">
                 2. Work Orders ({outcome.workOrders.length})
               </span>
-              <span className="text-[#86868B]">→</span>
-              <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[#1D1D1F] tabular-nums">
+              <span className="text-ink-3">→</span>
+              <span className="rounded-full bg-paper-2 px-2.5 py-1 text-ink tabular-nums">
                 3. Civic Issues ({outcome.linkedIssues.length})
               </span>
-              <span className="text-[#86868B]">→</span>
-              <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[#1D1D1F] tabular-nums">
+              <span className="text-ink-3">→</span>
+              <span className="rounded-full bg-paper-2 px-2.5 py-1 text-ink tabular-nums">
                 4. Evidence ({outcome.verifiedEvidenceCount}/{outcome.repairEvidenceCount} verified)
               </span>
-              <span className="text-[#86868B]">→</span>
-              <span className="rounded-full bg-[#34C759]/[0.12] px-2.5 py-1 font-semibold text-[#1A7F37] tabular-nums">
+              <span className="text-ink-3">→</span>
+              <span className="rounded-full bg-st-fixed/[0.12] px-2.5 py-1 font-semibold text-st-fixed tabular-nums">
                 5. Verified Outcomes ({outcome.verifiedRepairsCount})
               </span>
             </div>
 
             <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
-              <div className="ct-surface-inset rounded-[12px] px-3 py-2">
-                <dt className="text-[11px] text-[#6E6E73]">Active repairs</dt>
-                <dd className="mt-0.5 text-[16px] font-semibold text-[#0055CC] tabular-nums">
+              <div className="ct-surface-inset rounded-card px-3 py-2">
+                <dt className="text-[11px] text-ink-3">Active repairs</dt>
+                <dd className="mt-0.5 text-[16px] font-semibold text-ink tabular-nums">
                   {outcome.activeRepairsCount}
                 </dd>
               </div>
-              <div className="ct-surface-inset rounded-[12px] px-3 py-2">
-                <dt className="text-[11px] text-[#6E6E73]">Overdue</dt>
-                <dd className="mt-0.5 text-[16px] font-semibold text-[#C9241B] tabular-nums">
+              <div className="ct-surface-inset rounded-card px-3 py-2">
+                <dt className="text-[11px] text-ink-3">Overdue</dt>
+                <dd className="mt-0.5 text-[16px] font-semibold text-gap tabular-nums">
                   {outcome.overdueRepairsCount}
                 </dd>
               </div>
-              <div className="ct-surface-inset rounded-[12px] px-3 py-2">
-                <dt className="text-[11px] text-[#6E6E73]">Awaiting verify</dt>
-                <dd className="mt-0.5 text-[16px] font-semibold text-[#B25000] tabular-nums">
+              <div className="ct-surface-inset rounded-card px-3 py-2">
+                <dt className="text-[11px] text-ink-3">Awaiting verify</dt>
+                <dd className="mt-0.5 text-[16px] font-semibold text-st-open tabular-nums">
                   {outcome.awaitingVerificationCount}
                 </dd>
               </div>
-              <div className="ct-surface-inset rounded-[12px] px-3 py-2">
-                <dt className="text-[11px] text-[#6E6E73]">Verified fixes</dt>
-                <dd className="mt-0.5 text-[16px] font-semibold text-[#1A7F37] tabular-nums">
+              <div className="ct-surface-inset rounded-card px-3 py-2">
+                <dt className="text-[11px] text-ink-3">Verified fixes</dt>
+                <dd className="mt-0.5 text-[16px] font-semibold text-st-fixed tabular-nums">
                   {outcome.verifiedRepairsCount}
                 </dd>
               </div>
-              <div className="ct-surface-inset rounded-[12px] px-3 py-2">
-                <dt className="text-[11px] text-[#6E6E73]">Reopened / failed</dt>
-                <dd className="mt-0.5 text-[16px] font-semibold text-[#C9241B] tabular-nums">
+              <div className="ct-surface-inset rounded-card px-3 py-2">
+                <dt className="text-[11px] text-ink-3">Reopened / failed</dt>
+                <dd className="mt-0.5 text-[16px] font-semibold text-gap tabular-nums">
                   {outcome.reopenedOrFailedCount}
                 </dd>
               </div>
             </dl>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[12px]">
-              <span className="text-[#6E6E73]">
+              <span className="text-ink-3">
                 {outcome.workOrders.length > 0
                   ? `Work orders: ${outcome.workOrders.join(", ")}`
                   : "No digital work-order ref linked yet"}
               </span>
               <Link
                 href={`/ai-investigation?project=${project.id}`}
-                className="font-semibold text-[#007AFF] hover:underline"
+                className="font-semibold text-ink hover:underline"
               >
                 Inspect linked findings →
               </Link>
@@ -322,7 +322,7 @@ export default async function ProjectDetailPage({
                       className={`absolute top-1.5 -left-[21px] h-2.5 w-2.5 rounded-full ring-2 ring-white ${TONES[tone].dot}`}
                     />
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[14px] font-semibold text-[#1D1D1F]">
+                      <span className="text-[14px] font-semibold text-ink">
                         {milestone.title}
                       </span>
                       <Badge tone={tone}>
@@ -339,7 +339,7 @@ export default async function ProjectDetailPage({
                         )}
                       </Badge>
                     </div>
-                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12px] text-[#6E6E73] tabular-nums">
+                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12px] text-ink-3 tabular-nums">
                       <span className="inline-flex items-center gap-1">
                         <Clock className="h-3 w-3" /> Planned {formatDate(milestone.plannedDate)}
                       </span>
@@ -353,7 +353,7 @@ export default async function ProjectDetailPage({
                       ) : null}
                     </div>
                     {milestone.note ? (
-                      <p className="mt-1 text-[13px] leading-relaxed text-[#48484A]">
+                      <p className="mt-1 text-[13px] leading-relaxed text-ink-2">
                         {milestone.note}
                       </p>
                     ) : null}
@@ -381,7 +381,7 @@ export default async function ProjectDetailPage({
               icon={<Wrench className="h-4 w-4" />}
             />
             {linkedIssues.length === 0 ? (
-              <p className="mt-3 rounded-[14px] bg-[#F5F5F7] p-3.5 text-[13px] text-[#6E6E73]">
+              <p className="mt-3 rounded-card bg-paper-2 p-3.5 text-[13px] text-ink-3">
                 No civic issue has been recorded against this work.
               </p>
             ) : (
@@ -390,16 +390,16 @@ export default async function ProjectDetailPage({
                   <li key={issue.id}>
                     <Link
                       href={`/civic-issues/${issue.id}`}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-black/[0.06] bg-[#F9FAFB] px-3.5 py-3 transition-colors hover:bg-[#F0F2F5]"
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-black/[0.06] bg-paper px-3.5 py-3 transition-colors hover:bg-paper-2"
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
                         <span
                           className={`h-2 w-2 shrink-0 rounded-full ${TONES[issueStatusTone(issue.status)].dot}`}
                         />
-                        <span className="text-[12px] font-semibold text-[#0055CC] tabular-nums">
+                        <span className="text-[12px] font-semibold text-ink tabular-nums">
                           {issue.code}
                         </span>
-                        <span className="truncate text-[13px] font-medium text-[#1D1D1F]">
+                        <span className="truncate text-[13px] font-medium text-ink">
                           {issue.title}
                         </span>
                       </span>
@@ -407,7 +407,7 @@ export default async function ProjectDetailPage({
                         <Badge tone={issueStatusTone(issue.status)}>
                           {ISSUE_STATUS_LABELS[issue.status]}
                         </Badge>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#86868B]" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-ink-3" />
                       </span>
                     </Link>
                   </li>
@@ -421,9 +421,9 @@ export default async function ProjectDetailPage({
           <Panel className="p-5">
             <PanelHeader title="Delivery Summary" description="Schedule and verified progress." />
             <div className="mt-3.5">
-              <div className="flex items-center justify-between text-[12.5px] text-[#6E6E73]">
+              <div className="flex items-center justify-between text-[12.5px] text-ink-3">
                 <span>Verified physical progress</span>
-                <span className="font-semibold text-[#1D1D1F] tabular-nums">
+                <span className="font-semibold text-ink tabular-nums">
                   {project.verifiedProgressPercent}%
                 </span>
               </div>
@@ -464,11 +464,11 @@ export default async function ProjectDetailPage({
 
           <Panel className="p-5">
             <PanelHeader title="Scope & Notes" icon={<Building2 className="h-4 w-4" />} />
-            <p className="mt-2.5 text-[13px] leading-relaxed text-[#48484A]">
+            <p className="mt-2.5 text-[13px] leading-relaxed text-ink-2">
               {project.description}
             </p>
             {project.workNote ? (
-              <p className="mt-3 rounded-[12px] bg-[#F5F5F7] p-3 text-[12px] leading-relaxed text-[#6E6E73]">
+              <p className="mt-3 rounded-card bg-paper-2 p-3 text-[12px] leading-relaxed text-ink-3">
                 Work note: {project.workNote}
               </p>
             ) : null}

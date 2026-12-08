@@ -112,9 +112,9 @@ export default function CitizenConfirmButton({
   return (
     <div className="flex flex-col gap-3.5">
       {/* Total & avatar stack */}
-      <div className="flex items-center justify-between gap-2 rounded-[14px] bg-[#F5F5F7] px-3.5 py-2.5">
+      <div className="flex items-center justify-between gap-2 rounded-card bg-paper-2 px-3.5 py-2.5">
         <div>
-          <span className="block text-[12px] font-medium text-[#6E6E73]">
+          <span className="block text-[12px] font-medium text-ink-3">
             Verified confirmations
           </span>
           {voteList.length > 0 ? (
@@ -131,25 +131,25 @@ export default function CitizenConfirmButton({
                 ))}
               </div>
               {extraCommunityCount > 0 ? (
-                <span className="ml-2 text-[11px] text-[#6E6E73] tabular-nums">
+                <span className="ml-2 text-[11px] text-ink-3 tabular-nums">
                   +{extraCommunityCount} walk-in reports
                 </span>
               ) : null}
             </div>
           ) : null}
         </div>
-        <span className="text-[20px] font-semibold text-[#1D1D1F] tabular-nums">{count}</span>
+        <span className="text-[20px] font-semibold text-ink tabular-nums">{count}</span>
       </div>
 
       {/* Action controls */}
       {!currentUser ? (
-        <div className="flex flex-col gap-2 rounded-[14px] border border-[#007AFF]/20 bg-[#007AFF]/[0.06] p-3">
-          <p className="text-[12px] leading-snug text-[#48484A]">
+        <div className="flex flex-col gap-2 rounded-card border border-ink/20 bg-ink/[0.06] p-3">
+          <p className="text-[12px] leading-snug text-ink-2">
             Sign in so your confirmation vote and on-site observation are credited publicly.
           </p>
           <Link
             href={`/login?next=/civic-issues/${issueId}`}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[12.5px] font-semibold text-white shadow-xs transition-all hover:bg-[#0066D6]"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12.5px] font-semibold text-white transition-all hover:bg-ink-2"
           >
             <LogIn className="h-3.5 w-3.5" />
             Sign in to confirm (+1)
@@ -167,7 +167,7 @@ export default function CitizenConfirmButton({
         />
       ) : hasVoted ? (
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-2 rounded-[12px] border border-[#34C759]/25 bg-[#34C759]/[0.1] px-3 py-2 text-[12.5px] font-medium text-[#1A7F37]">
+          <div className="flex items-center justify-between gap-2 rounded-card border border-st-fixed/25 bg-st-fixed/[0.1] px-3 py-2 text-[12.5px] font-medium text-st-fixed">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
               You confirmed this issue
@@ -177,7 +177,7 @@ export default function CitizenConfirmButton({
             type="button"
             onClick={() => void handleWithdraw()}
             disabled={submitting}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-[12px] font-medium text-[#6E6E73] transition-colors hover:bg-[#F5F5F7] hover:text-[#1D1D1F] disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-[12px] font-medium text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink disabled:opacity-60 cursor-pointer"
           >
             {submitting ? (
               <Loader2 className="h-3 w-3 animate-spin" />
@@ -196,22 +196,22 @@ export default function CitizenConfirmButton({
             maxLength={200}
             placeholder="Brief on-site note (optional)…"
             aria-label="Optional citizen verification note"
-            className="w-full rounded-[12px] border border-black/[0.08] bg-[#F5F5F7] px-3 py-2 text-[12.5px] text-[#1D1D1F] placeholder:text-[#86868B] transition-colors focus:border-[#007AFF] focus:bg-white focus:outline-none"
+            className="w-full rounded-card border border-black/[0.08] bg-paper-2 px-3 py-2 text-[12.5px] text-ink placeholder:text-ink-3 transition-colors focus:border-ink focus:bg-white focus:outline-none"
           />
 
           <button
             type="button"
             onClick={() => void handleConfirm()}
             disabled={submitting}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-semibold text-[#1D1D1F] shadow-sm transition-all hover:bg-[#F5F5F7] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-semibold text-ink transition-all hover:bg-paper-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
           >
             {submitting ? (
               <>
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#007AFF]" /> Recording…
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-ink" /> Recording…
               </>
             ) : (
               <>
-                <ThumbsUp className="h-3.5 w-3.5 text-[#007AFF]" />
+                <ThumbsUp className="h-3.5 w-3.5 text-ink" />
                 {isResolved ? "Report issue returned (+1)" : "Confirm still exists (+1)"}
               </>
             )}
@@ -220,13 +220,13 @@ export default function CitizenConfirmButton({
       )}
 
       {error ? (
-        <p className="rounded-[12px] border border-[#FF3B30]/20 bg-[#FF3B30]/[0.08] px-3 py-2 text-[12px] text-[#C9241B]">
+        <p className="rounded-card border border-gap/20 bg-gap/[0.08] px-3 py-2 text-[12px] text-gap">
           {error}
         </p>
       ) : null}
 
       {confirmedFlash ? (
-        <p className="flex items-center gap-1.5 rounded-[12px] border border-[#34C759]/25 bg-[#34C759]/[0.1] px-3 py-2 text-[12px] text-[#1A7F37]">
+        <p className="flex items-center gap-1.5 rounded-card border border-st-fixed/25 bg-st-fixed/[0.1] px-3 py-2 text-[12px] text-st-fixed">
           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
           Confirmation added to the permanent trail.
         </p>
@@ -235,14 +235,14 @@ export default function CitizenConfirmButton({
       {/* Named voters list */}
       {voteList.length > 0 ? (
         <div className="border-t border-black/[0.06] pt-3">
-          <p className="text-[11.5px] font-semibold text-[#6E6E73]">
+          <p className="text-[11.5px] font-semibold text-ink-3">
             Confirmed by ({voteList.length} named)
           </p>
           <ul className="mt-2 space-y-2">
             {voteList.map((vote) => (
               <li
                 key={vote.userId}
-                className="flex items-start gap-2 rounded-[12px] bg-[#F9FAFB] px-2.5 py-2"
+                className="flex items-start gap-2 rounded-card bg-paper px-2.5 py-2"
               >
                 <UserAvatar
                   initials={vote.userInitials}
@@ -252,17 +252,17 @@ export default function CitizenConfirmButton({
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <span className="truncate text-[12px] font-semibold text-[#1D1D1F]">
+                    <span className="truncate text-[12px] font-semibold text-ink">
                       {vote.userName}
                     </span>
                     <RolePill role={vote.userRole} />
                   </div>
                   {vote.note ? (
-                    <p className="mt-0.5 text-[11.5px] leading-snug text-[#48484A]">
+                    <p className="mt-0.5 text-[11.5px] leading-snug text-ink-2">
                       “{vote.note}”
                     </p>
                   ) : null}
-                  <p className="mt-0.5 text-[10.5px] text-[#86868B] tabular-nums">
+                  <p className="mt-0.5 text-[10.5px] text-ink-3 tabular-nums">
                     {formatDate(vote.votedAt)}
                   </p>
                 </div>

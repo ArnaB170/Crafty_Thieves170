@@ -117,7 +117,7 @@ function LanguageToggle({
     <div
       role="radiogroup"
       aria-label={strings.languageLabel}
-      className="inline-flex rounded-full border border-black/[0.08] bg-[#F5F5F7] p-0.5"
+      className="inline-flex rounded-full border border-black/[0.08] bg-paper-2 p-0.5"
     >
       {(
         [
@@ -135,8 +135,8 @@ function LanguageToggle({
           onClick={() => onChange(value)}
           className={`rounded-full px-3.5 py-1 text-[12.5px] font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed ${
             language === value
-              ? "bg-white text-[#1D1D1F] shadow-xs"
-              : "text-[#6E6E73] hover:text-[#1D1D1F]"
+              ? "bg-white text-ink"
+              : "text-ink-3 hover:text-ink"
           }`}
         >
           {label}
@@ -397,20 +397,20 @@ export default function ReportIssueForm({
   };
 
   const fieldClasses =
-    "w-full rounded-[12px] border border-black/[0.08] bg-[#F5F5F7] px-3.5 py-2.5 text-[13.5px] text-[#1D1D1F] placeholder:text-[#86868B] transition-colors focus:border-[#007AFF] focus:bg-white focus:outline-none";
+    "w-full rounded-card border border-black/[0.08] bg-paper-2 px-3.5 py-2.5 text-[13.5px] text-ink placeholder:text-ink-3 transition-colors focus:border-ink focus:bg-white focus:outline-none";
 
   if (!currentUser) {
     return (
       <div className="flex flex-col items-start gap-5 py-2">
         <div className="flex items-start gap-3.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#007AFF]/[0.1] text-[#007AFF]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-card bg-ink/[0.1] text-ink">
             <LogIn className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-[#1D1D1F]">
+            <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-ink">
               Sign in to file an attributed civic report
             </h2>
-            <p className="mt-1 max-w-xl text-[13.5px] leading-relaxed text-[#6E6E73]">
+            <p className="mt-1 max-w-xl text-[13.5px] leading-relaxed text-ink-3">
               CityTrace links every street complaint to a named resident, verifier, or
               municipal profile so neighbours and investigators can see who reported the hazard.
             </p>
@@ -420,16 +420,16 @@ export default function ReportIssueForm({
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             href="/login?next=/civic-issues/report"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-all hover:bg-[#0066D6]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-semibold text-white transition-all hover:bg-ink-2"
           >
             <LogIn className="h-4 w-4" />
             Sign in to report
           </Link>
           <Link
             href="/register?next=/civic-issues/report"
-            className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#1D1D1F] shadow-xs transition-colors hover:bg-[#F5F5F7]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-5 py-2.5 text-[13.5px] font-semibold text-ink transition-colors hover:bg-paper-2"
           >
-            <UserPlus className="h-4 w-4 text-[#007AFF]" />
+            <UserPlus className="h-4 w-4 text-ink" />
             Create account
           </Link>
         </div>
@@ -451,7 +451,7 @@ export default function ReportIssueForm({
   return (
     <form onSubmit={submit} lang={language} className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="max-w-xl text-[12px] leading-relaxed text-[#6E6E73]">{t.languageNote}</p>
+        <p className="max-w-xl text-[12px] leading-relaxed text-ink-3">{t.languageNote}</p>
         <LanguageToggle
           language={language}
           strings={t}
@@ -459,7 +459,7 @@ export default function ReportIssueForm({
           disabled={submitting}
         />
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-black/[0.06] bg-[#F5F5F7] px-3.5 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-black/[0.06] bg-paper-2 px-3.5 py-2.5">
         <div className="flex items-center gap-2.5">
           <UserAvatar
             initials={currentUser.initials}
@@ -467,25 +467,25 @@ export default function ReportIssueForm({
             size="sm"
           />
           <div className="flex flex-wrap items-center gap-2 text-[12.5px]">
-            <span className="text-[#6E6E73]">{t.filingAs}</span>
-            <span className="font-semibold text-[#1D1D1F]">{currentUser.name}</span>
+            <span className="text-ink-3">{t.filingAs}</span>
+            <span className="font-semibold text-ink">{currentUser.name}</span>
             <RolePill role={currentUser.role} />
           </div>
         </div>
-        <Link href="/profile" className="text-[12px] font-medium text-[#007AFF] hover:underline">
+        <Link href="/profile" className="text-[12px] font-medium text-ink hover:underline">
           {t.viewProfile}
         </Link>
       </div>
       {pinnedCoordinates ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[14px] border border-[#007AFF]/20 bg-[#007AFF]/[0.07] px-3.5 py-2.5">
-          <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#0055CC] tabular-nums">
-            <MapPin className="h-3.5 w-3.5 text-[#007AFF]" />
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-ink/20 bg-ink/[0.07] px-3.5 py-2.5">
+          <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-ink tabular-nums">
+            <MapPin className="h-3.5 w-3.5 text-ink" />
             {t.pinnedFrom} ({pinnedCoordinates[0]}, {pinnedCoordinates[1]})
           </span>
           <button
             type="button"
             onClick={() => setPinnedCoordinates(undefined)}
-            className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-[#6E6E73] shadow-xs hover:text-[#1D1D1F] cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-ink-3 hover:text-ink cursor-pointer"
           >
             <X className="h-3 w-3" /> {t.clearPin}
           </button>
@@ -494,7 +494,7 @@ export default function ReportIssueForm({
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1.5 sm:col-span-2">
-          <label htmlFor="issue-title" className="text-[12.5px] font-medium text-[#1D1D1F]">
+          <label htmlFor="issue-title" className="text-[12.5px] font-medium text-ink">
             {t.titleLabel}
           </label>
           <input
@@ -507,12 +507,12 @@ export default function ReportIssueForm({
             className={fieldClasses}
           />
           {errors.title ? (
-            <span className="text-[12px] text-[#C9241B]">{errors.title}</span>
+            <span className="text-[12px] text-gap">{errors.title}</span>
           ) : null}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="issue-category" className="text-[12.5px] font-medium text-[#1D1D1F]">
+          <label htmlFor="issue-category" className="text-[12.5px] font-medium text-ink">
             {t.categoryLabel}
           </label>
           <select
@@ -532,12 +532,12 @@ export default function ReportIssueForm({
             ))}
           </select>
           {errors.category ? (
-            <span className="text-[12px] text-[#C9241B]">{errors.category}</span>
+            <span className="text-[12px] text-gap">{errors.category}</span>
           ) : null}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="issue-sector" className="text-[12.5px] font-medium text-[#1D1D1F]">
+          <label htmlFor="issue-sector" className="text-[12.5px] font-medium text-ink">
             {t.sectorLabel}
           </label>
           <select
@@ -554,16 +554,16 @@ export default function ReportIssueForm({
             ))}
           </select>
           {errors.sectorId ? (
-            <span className="text-[12px] text-[#C9241B]">{errors.sectorId}</span>
+            <span className="text-[12px] text-gap">{errors.sectorId}</span>
           ) : null}
         </div>
 
         <div className="flex flex-col gap-2 sm:col-span-2">
-          <label htmlFor="issue-location" className="text-[12.5px] font-medium text-[#1D1D1F]">
+          <label htmlFor="issue-location" className="text-[12.5px] font-medium text-ink">
             {t.locationLabel}
           </label>
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[12px] text-[#6E6E73]">{t.quickSelect}</span>
+            <span className="text-[12px] text-ink-3">{t.quickSelect}</span>
             {CORRIDOR_PRESETS.map((preset) => {
               const active = locationKey === preset.locationKey;
               return (
@@ -577,8 +577,8 @@ export default function ReportIssueForm({
                   }}
                   className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#1D1D1F] text-white"
-                      : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08]"
+                      ? "bg-ink text-white"
+                      : "bg-paper-2 text-ink-2 hover:bg-black/[0.08]"
                   }`}
                 >
                   {preset.label}
@@ -599,12 +599,12 @@ export default function ReportIssueForm({
             className={fieldClasses}
           />
           {errors.location ? (
-            <span className="text-[12px] text-[#C9241B]">{errors.location}</span>
+            <span className="text-[12px] text-gap">{errors.location}</span>
           ) : null}
         </div>
 
         <div className="flex flex-col gap-1.5 sm:col-span-2">
-          <label htmlFor="issue-description" className="text-[12.5px] font-medium text-[#1D1D1F]">
+          <label htmlFor="issue-description" className="text-[12.5px] font-medium text-ink">
             {t.descriptionLabel}
           </label>
           <textarea
@@ -617,10 +617,10 @@ export default function ReportIssueForm({
             placeholder={t.descriptionPlaceholder}
             className={`${fieldClasses} resize-y`}
           />
-          <span className="flex items-center justify-between text-[12px] text-[#6E6E73]">
+          <span className="flex items-center justify-between text-[12px] text-ink-3">
             <span>
               {errors.description ? (
-                <span className="text-[#C9241B]">{errors.description}</span>
+                <span className="text-gap">{errors.description}</span>
               ) : (
                 t.descriptionHint
               )}
@@ -632,21 +632,21 @@ export default function ReportIssueForm({
 
       {/* Photo attachment */}
       <div className="flex flex-col gap-2">
-        <span className="text-[12.5px] font-medium text-[#1D1D1F]">
+        <span className="text-[12.5px] font-medium text-ink">
           {t.photoLabel}
         </span>
 
         {photo ? (
-          <div className="flex items-start gap-3 rounded-[14px] border border-black/[0.06] bg-[#F5F5F7] p-3">
+          <div className="flex items-start gap-3 rounded-card border border-black/[0.06] bg-paper-2 p-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={photo.dataUrl}
               alt={t.photoPreviewAlt}
-              className="h-20 w-32 shrink-0 rounded-xl border border-black/[0.08] object-cover"
+              className="h-20 w-32 shrink-0 rounded-card border border-black/[0.08] object-cover"
             />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-semibold text-[#1D1D1F]">{photo.name}</p>
-              <p className="mt-0.5 text-[12px] text-[#6E6E73]">
+              <p className="truncate text-[13px] font-semibold text-ink">{photo.name}</p>
+              <p className="mt-0.5 text-[12px] text-ink-3">
                 {t.photoStoredNote}
               </p>
               <button
@@ -657,14 +657,14 @@ export default function ReportIssueForm({
                   setTriage({ status: "idle" });
                   if (fileInputRef.current) fileInputRef.current.value = "";
                 }}
-                className="mt-2 inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11.5px] font-medium text-[#1D1D1F] shadow-sm hover:text-[#C9241B] cursor-pointer"
+                className="mt-2 inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink hover:text-gap cursor-pointer"
               >
                 <X className="h-3 w-3" /> {t.photoRemove}
               </button>
             </div>
           </div>
         ) : (
-          <label className="flex cursor-pointer items-center justify-center gap-2 rounded-[14px] border border-dashed border-black/[0.14] bg-[#F5F5F7]/70 px-4 py-5 text-[13px] font-medium text-[#6E6E73] transition-colors hover:border-[#007AFF]/50 hover:text-[#007AFF]">
+          <label className="flex cursor-pointer items-center justify-center gap-2 rounded-card border border-dashed border-black/[0.14] bg-paper-2/70 px-4 py-5 text-[13px] font-medium text-ink-3 transition-colors hover:border-ink/50 hover:text-ink">
             {preparingPhoto ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" /> {t.photoPreparing}
@@ -685,7 +685,7 @@ export default function ReportIssueForm({
           </label>
         )}
         {errors.photo ? (
-          <span className="text-[12px] text-[#C9241B]">{errors.photo}</span>
+          <span className="text-[12px] text-gap">{errors.photo}</span>
         ) : null}
         <PhotoTriagePanel state={triage} t={t} onUndo={undoTriage} />
       </div>
@@ -697,28 +697,28 @@ export default function ReportIssueForm({
       />
 
       {formError ? (
-        <p className="flex items-start gap-2 rounded-[14px] border border-[#FF3B30]/20 bg-[#FF3B30]/[0.08] px-3.5 py-2.5 text-[13px] text-[#C9241B]">
+        <p className="flex items-start gap-2 rounded-card border border-gap/20 bg-gap/[0.08] px-3.5 py-2.5 text-[13px] text-gap">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           {formError}
         </p>
       ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-black/[0.06] pt-4">
-        <p className="flex items-center gap-1.5 text-[12px] text-[#6E6E73]">
-          <CheckCircle2 className="h-3.5 w-3.5 text-[#34C759]" />
+        <p className="flex items-center gap-1.5 text-[12px] text-ink-3">
+          <CheckCircle2 className="h-3.5 w-3.5 text-st-fixed" />
           {t.permanentNote}
         </p>
         <div className="flex items-center gap-2.5">
           <Link
             href="/civic-issues"
-            className="rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
+            className="rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-medium text-ink hover:bg-paper-2"
           >
             {t.cancel}
           </Link>
           <button
             type="submit"
             disabled={submitting || preparingPhoto}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-5 py-2 text-[13px] font-semibold text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)] transition-all hover:bg-[#0066D6] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-[13px] font-semibold text-white transition-all hover:bg-ink-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
           >
             {submitting ? (
               <>

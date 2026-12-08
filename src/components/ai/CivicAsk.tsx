@@ -84,22 +84,22 @@ export default function CivicAsk({ initialQuestion }: { initialQuestion?: string
         }}
         className="flex flex-wrap items-center gap-2.5"
       >
-        <label className="flex min-w-[240px] flex-1 items-center gap-2.5 rounded-full border border-black/[0.08] bg-[#F5F5F7] px-4 py-2.5 transition-colors focus-within:border-[#007AFF] focus-within:bg-white">
-          <Sparkles className="h-4 w-4 shrink-0 text-[#007AFF]" />
+        <label className="flex min-w-[240px] flex-1 items-center gap-2.5 rounded-full border border-black/[0.08] bg-paper-2 px-4 py-2.5 transition-colors focus-within:border-ink focus-within:bg-white">
+          <Sparkles className="h-4 w-4 shrink-0 text-ink" />
           <input
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
             placeholder="e.g. Why has the link road been repaired three times? / লিংক রোড কেন বারবার মেরামত হয়?"
             aria-label="Ask a civic question"
             maxLength={300}
-            className="w-full bg-transparent text-[14px] text-[#1D1D1F] placeholder:text-[#86868B] focus:outline-none"
+            className="w-full bg-transparent text-[14px] text-ink placeholder:text-ink-3 focus:outline-none"
           />
-          <CornerDownLeft className="h-3.5 w-3.5 shrink-0 text-[#86868B]" />
+          <CornerDownLeft className="h-3.5 w-3.5 shrink-0 text-ink-3" />
         </label>
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-full bg-[#007AFF] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)] transition-all hover:bg-[#0066D6] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-semibold text-white transition-all hover:bg-ink-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
         >
           {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
           {loading ? "Analyzing…" : "Ask"}
@@ -107,7 +107,7 @@ export default function CivicAsk({ initialQuestion }: { initialQuestion?: string
       </form>
 
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 text-[12px] font-medium text-[#6E6E73]">Suggested</span>
+        <span className="mr-1 text-[12px] font-medium text-ink-3">Suggested</span>
         {SUGGESTED_QUESTIONS.map((suggestion) => (
           <button
             key={suggestion}
@@ -117,7 +117,7 @@ export default function CivicAsk({ initialQuestion }: { initialQuestion?: string
               void ask(suggestion);
             }}
             lang={/[\u0980-\u09FF]/.test(suggestion) ? "bn" : undefined}
-            className="rounded-full bg-[#F0F2F5] px-3 py-1 text-[12px] font-medium text-[#48484A] transition-colors hover:bg-black/[0.08] hover:text-[#1D1D1F] cursor-pointer"
+            className="rounded-full bg-paper-2 px-3 py-1 text-[12px] font-medium text-ink-2 transition-colors hover:bg-black/[0.08] hover:text-ink cursor-pointer"
           >
             {suggestion}
           </button>
@@ -125,14 +125,14 @@ export default function CivicAsk({ initialQuestion }: { initialQuestion?: string
       </div>
 
       {error ? (
-        <p className="flex items-start gap-2 rounded-[14px] border border-[#FF3B30]/20 bg-[#FF3B30]/[0.08] px-3.5 py-2.5 text-[13px] text-[#C9241B]">
+        <p className="flex items-start gap-2 rounded-card border border-gap/20 bg-gap/[0.08] px-3.5 py-2.5 text-[13px] text-gap">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           {error}
         </p>
       ) : null}
 
       {history.length === 0 && !loading ? (
-        <p className="rounded-[16px] bg-[#F5F5F7] px-4 py-7 text-center text-[13px] text-[#6E6E73]">
+        <p className="rounded-card bg-paper-2 px-4 py-7 text-center text-[13px] text-ink-3">
           Ask a question or pick a prompt above. Every answer links directly to its source records.
         </p>
       ) : null}
@@ -141,20 +141,20 @@ export default function CivicAsk({ initialQuestion }: { initialQuestion?: string
         {history.map((entry, index) => (
           <li
             key={`${entry.question}-${index}`}
-            className="ct-fade-up rounded-[16px] border border-black/[0.06] bg-[#F9FAFB] p-4"
+            className="ct-fade-up rounded-card border border-black/[0.06] bg-paper p-4"
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <p
                 lang={entry.language === "bn" ? "bn" : undefined}
-                className="text-[13.5px] font-semibold text-[#1D1D1F]"
+                className="text-[13.5px] font-semibold text-ink"
               >
                 {entry.question}
               </p>
               <span
                 className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
                   entry.source === "gemini"
-                    ? "bg-[#007AFF]/[0.1] text-[#0055CC]"
-                    : "bg-black/[0.05] text-[#6E6E73]"
+                    ? "bg-ink/[0.1] text-ink"
+                    : "bg-black/[0.05] text-ink-3"
                 }`}
               >
                 {entry.source === "gemini"
@@ -166,26 +166,26 @@ export default function CivicAsk({ initialQuestion }: { initialQuestion?: string
             </div>
 
             {entry.notice ? (
-              <p lang="bn" className="mt-2 rounded-[10px] bg-[#FF9500]/[0.08] px-3 py-1.5 text-[12px] text-[#8A4B00]">
+              <p lang="bn" className="mt-2 rounded-card bg-st-open/[0.08] px-3 py-1.5 text-[12px] text-st-open">
                 {entry.notice}
               </p>
             ) : null}
             <p
               lang={entry.language === "bn" && entry.source === "gemini" ? "bn" : undefined}
-              className="mt-2 text-[13.5px] leading-relaxed text-[#1D1D1F]"
+              className="mt-2 text-[13.5px] leading-relaxed text-ink"
             >
               {entry.answer}
             </p>
 
             {entry.citations.length > 0 ? (
               <div className="mt-3 border-t border-black/[0.05] pt-2.5">
-                <p className="text-[11.5px] font-medium text-[#6E6E73]">Sources</p>
+                <p className="text-[11.5px] font-medium text-ink-3">Sources</p>
                 <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">
                   {entry.citations.map((citation) => (
                     <li key={citation.href}>
                       <Link
                         href={citation.href}
-                        className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#007AFF] hover:underline"
+                        className="inline-flex items-center gap-1 text-[12.5px] font-medium text-ink hover:underline"
                       >
                         {citation.label}
                         <ArrowUpRight className="h-3 w-3" />

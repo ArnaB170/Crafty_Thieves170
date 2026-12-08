@@ -30,11 +30,11 @@ export default function FollowButton({
       <Link
         href={`/login${loginNext ? `?next=${encodeURIComponent(loginNext)}` : ""}`}
         title="Sign in to follow updates in your watchlist"
-        className={`inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white font-medium text-[#6E6E73] shadow-2xs transition-colors hover:bg-[#F5F5F7] hover:text-[#1D1D1F] ${
+        className={`inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white font-medium text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink ${
           compact ? "px-2.5 py-1 text-[11.5px]" : "px-3.5 py-1.5 text-[12.5px]"
         }`}
       >
-        <Bookmark className="h-3.5 w-3.5 text-[#007AFF]" />
+        <Bookmark className="h-3.5 w-3.5 text-ink" />
         Follow
       </Link>
     );
@@ -64,20 +64,20 @@ export default function FollowButton({
       disabled={busy}
       onClick={() => void toggle()}
       aria-pressed={following}
-      className={`inline-flex items-center gap-1.5 rounded-full border font-medium shadow-2xs transition-all active:scale-[0.98] disabled:opacity-60 cursor-pointer ${
+      className={`inline-flex items-center gap-1.5 rounded-full border font-medium transition-all active:scale-[0.98] disabled:opacity-60 cursor-pointer ${
         compact ? "px-2.5 py-1 text-[11.5px]" : "px-3.5 py-1.5 text-[12.5px]"
       } ${
         following
-          ? "border-[#007AFF]/30 bg-[#007AFF]/[0.1] font-semibold text-[#0055CC] hover:bg-[#007AFF]/[0.15]"
-          : "border-black/[0.08] bg-white text-[#1D1D1F] hover:bg-[#F5F5F7]"
+          ? "border-ink/30 bg-ink/[0.1] font-semibold text-ink hover:bg-ink/[0.15]"
+          : "border-black/[0.08] bg-white text-ink hover:bg-paper-2"
       }`}
     >
       {busy ? (
-        <Loader2 className="h-3.5 w-3.5 animate-spin text-[#007AFF]" />
+        <Loader2 className="h-3.5 w-3.5 animate-spin text-ink" />
       ) : following ? (
-        <BookmarkCheck className="h-3.5 w-3.5 text-[#007AFF]" />
+        <BookmarkCheck className="h-3.5 w-3.5 text-ink" />
       ) : (
-        <Bookmark className="h-3.5 w-3.5 text-[#6E6E73]" />
+        <Bookmark className="h-3.5 w-3.5 text-ink-3" />
       )}
       {following ? "Following" : "Follow"}
     </button>

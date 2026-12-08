@@ -44,14 +44,14 @@ export default function MyArea({
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#007AFF]">
+          <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink">
             <MapPin className="h-4 w-4" aria-hidden="true" />
             {words.kicker}
           </p>
-          <h2 id="my-area-title" className="mt-1 text-[24px] font-semibold tracking-[-0.03em] text-[#1D1D1F] sm:text-[28px]">
+          <h2 id="my-area-title" className="mt-1 text-[24px] font-semibold tracking-[-0.03em] text-ink sm:text-[28px]">
             {words.title}
           </h2>
-          <p className="mt-1 max-w-2xl text-[14.5px] leading-relaxed text-[#6E6E73]">
+          <p className="mt-1 max-w-2xl text-[14.5px] leading-relaxed text-ink-3">
             {words.intro}
             {isHome ? ` ${words.homeNote}` : ""}
           </p>
@@ -69,8 +69,8 @@ export default function MyArea({
               aria-current={active ? "true" : undefined}
               className={`inline-flex min-h-[40px] items-center rounded-full px-4 text-[14px] font-medium transition-colors ${
                 active
-                  ? "bg-[#1D1D1F] text-white shadow-sm"
-                  : "bg-white text-[#1D1D1F] ring-1 ring-black/[0.08] hover:bg-[#F5F5F7]"
+                  ? "bg-ink text-white"
+                  : "bg-white text-ink ring-1 ring-black/[0.08] hover:bg-paper-2"
               }`}
             >
               {item.name}
@@ -82,9 +82,9 @@ export default function MyArea({
       {summary ? (
         <AreaSummaryCard summary={summary} lang={lang} />
       ) : (
-        <div className="ct-surface rounded-[20px] p-6 text-center">
-          <p className="text-[16px] font-semibold text-[#1D1D1F]">{words.pickTitle}</p>
-          <p className="mx-auto mt-1 max-w-md text-[14px] leading-relaxed text-[#6E6E73]">
+        <div className="ct-surface rounded-card p-6 text-center">
+          <p className="text-[16px] font-semibold text-ink">{words.pickTitle}</p>
+          <p className="mx-auto mt-1 max-w-md text-[14px] leading-relaxed text-ink-3">
             {words.pickText(openEverywhere)}
           </p>
         </div>

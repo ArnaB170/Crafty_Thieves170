@@ -50,10 +50,10 @@ export default async function ProfilePage() {
         <Panel glow className="flex flex-col gap-6 p-6 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-xl">
-              <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+              <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
                 Every voice on CityTrace is accountable
               </h2>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-[#6E6E73]">
+              <p className="mt-1.5 text-[14px] leading-relaxed text-ink-3">
                 Signing in links your reports and site confirmations to your public civic
                 profile, prevents duplicate votes, and keeps a personal record of every street
                 issue you helped surface.
@@ -62,16 +62,16 @@ export default async function ProfilePage() {
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href="/login?next=/profile"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_4px_14px_-4px_rgba(0,122,255,0.45)] transition-all hover:bg-[#0066D6]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-semibold text-white transition-all hover:bg-ink-2"
               >
                 <LogIn className="h-4 w-4" />
                 Sign in
               </Link>
               <Link
                 href="/register?next=/profile"
-                className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-5 py-2.5 text-[13.5px] font-semibold text-[#1D1D1F] shadow-xs transition-colors hover:bg-[#F5F5F7]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-5 py-2.5 text-[13.5px] font-semibold text-ink transition-colors hover:bg-paper-2"
               >
-                <UserPlus className="h-4 w-4 text-[#007AFF]" />
+                <UserPlus className="h-4 w-4 text-ink" />
                 Create account
               </Link>
             </div>
@@ -99,13 +99,13 @@ export default async function ProfilePage() {
               return (
                 <div
                   key={item.title}
-                  className="ct-surface-inset flex flex-col gap-2 rounded-[16px] p-4"
+                  className="ct-surface-inset flex flex-col gap-2 rounded-card p-4"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[#007AFF] shadow-2xs">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-card bg-white text-ink">
                     <Icon className="h-4 w-4" />
                   </span>
-                  <p className="text-[13.5px] font-semibold text-[#1D1D1F]">{item.title}</p>
-                  <p className="text-[12.5px] leading-relaxed text-[#6E6E73]">{item.text}</p>
+                  <p className="text-[13.5px] font-semibold text-ink">{item.title}</p>
+                  <p className="text-[12.5px] leading-relaxed text-ink-3">{item.text}</p>
                 </div>
               );
             })}
@@ -156,7 +156,7 @@ export default async function ProfilePage() {
             {canReport ? (
               <Link
                 href="/civic-issues/report"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)] transition-all hover:bg-[#0066D6]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white transition-all hover:bg-ink-2"
               >
                 <Plus className="h-4 w-4" /> Report an issue
               </Link>
@@ -173,27 +173,27 @@ export default async function ProfilePage() {
             <UserAvatar initials={user.initials} color={user.avatarColor} size="lg" />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+                <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
                   {user.name}
                 </h2>
                 <RolePill role={user.role} />
-                <span className="rounded-full bg-black/[0.05] px-2 py-0.5 text-[11px] font-semibold text-[#6E6E73] tabular-nums">
+                <span className="rounded-full bg-black/[0.05] px-2 py-0.5 text-[11px] font-semibold text-ink-3 tabular-nums">
                   {user.id}
                 </span>
               </div>
-              <p className="mt-0.5 text-[13px] text-[#6E6E73]">{user.email}</p>
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[#6E6E73]">
+              <p className="mt-0.5 text-[13px] text-ink-3">{user.email}</p>
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-ink-3">
                 {dept ? (
-                  <span className="inline-flex items-center gap-1 font-medium text-[#B25000]">
+                  <span className="inline-flex items-center gap-1 font-medium text-st-open">
                     {dept.code} · {dept.shortName}
                   </span>
                 ) : null}
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5 text-[#007AFF]" />
+                  <MapPin className="h-3.5 w-3.5 text-ink" />
                   {sector ? `${sector.code} · ${sector.name} (${sector.ward})` : user.sectorId}
                 </span>
                 <span className="inline-flex items-center gap-1 tabular-nums">
-                  <Calendar className="h-3.5 w-3.5 text-[#007AFF]" />
+                  <Calendar className="h-3.5 w-3.5 text-ink" />
                   Member since {formatDate(user.joinedAt)}
                 </span>
               </div>
@@ -248,7 +248,7 @@ export default async function ProfilePage() {
                 canReport ? (
                   <Link
                     href="/civic-issues/report"
-                    className="rounded-full bg-[#007AFF] px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-[#0066D6]"
+                    className="rounded-full bg-ink px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-ink-2"
                   >
                     File your first report
                   </Link>
@@ -261,20 +261,20 @@ export default async function ProfilePage() {
                 <li key={issue.id}>
                   <Link
                     href={`/civic-issues/${issue.id}`}
-                    className="block rounded-[14px] border border-black/[0.06] bg-[#F9FAFB] p-3.5 transition-colors hover:bg-[#F0F2F5]"
+                    className="block rounded-card border border-black/[0.06] bg-paper p-3.5 transition-colors hover:bg-paper-2"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[12px] font-semibold text-[#0055CC] tabular-nums">
+                      <span className="text-[12px] font-semibold text-ink tabular-nums">
                         {issue.code}
                       </span>
                       <Badge tone={issueStatusTone(issue.status)} dot>
                         {ISSUE_STATUS_LABELS[issue.status]}
                       </Badge>
                     </div>
-                    <p className="mt-1 text-[13.5px] font-semibold text-[#1D1D1F]">
+                    <p className="mt-1 text-[13.5px] font-semibold text-ink">
                       {issue.title}
                     </p>
-                    <div className="mt-1.5 flex items-center justify-between text-[12px] text-[#6E6E73] tabular-nums">
+                    <div className="mt-1.5 flex items-center justify-between text-[12px] text-ink-3 tabular-nums">
                       <span>
                         {issue.reportCount}{" "}
                         {issue.reportCount === 1 ? "confirmation" : "confirmations"}
@@ -302,7 +302,7 @@ export default async function ProfilePage() {
               action={
                 <Link
                   href="/civic-issues"
-                  className="rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#1D1D1F] hover:bg-[#F5F5F7]"
+                  className="rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-paper-2"
                 >
                   Browse civic issues
                 </Link>
@@ -314,14 +314,14 @@ export default async function ProfilePage() {
                 <li key={issue.id}>
                   <Link
                     href={`/civic-issues/${issue.id}`}
-                    className="block rounded-[14px] border border-black/[0.06] bg-[#F9FAFB] p-3.5 transition-colors hover:bg-[#F0F2F5]"
+                    className="block rounded-card border border-black/[0.06] bg-paper p-3.5 transition-colors hover:bg-paper-2"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[12px] font-semibold text-[#0055CC] tabular-nums">
+                      <span className="text-[12px] font-semibold text-ink tabular-nums">
                         {issue.code}
                       </span>
                       <div className="flex items-center gap-2">
-                        <span className="text-[11.5px] text-[#6E6E73] tabular-nums">
+                        <span className="text-[11.5px] text-ink-3 tabular-nums">
                           Confirmed {formatDate(votedAt)}
                         </span>
                         <Badge tone={issueStatusTone(issue.status)}>
@@ -329,11 +329,11 @@ export default async function ProfilePage() {
                         </Badge>
                       </div>
                     </div>
-                    <p className="mt-1 text-[13.5px] font-semibold text-[#1D1D1F]">
+                    <p className="mt-1 text-[13.5px] font-semibold text-ink">
                       {issue.title}
                     </p>
                     {note ? (
-                      <p className="mt-1 line-clamp-2 text-[12px] text-[#48484A]">
+                      <p className="mt-1 line-clamp-2 text-[12px] text-ink-2">
                         “{note}”
                       </p>
                     ) : null}
@@ -352,14 +352,14 @@ export default async function ProfilePage() {
           description="Follow sectors, civic issues, and sanctioned projects to receive targeted notifications."
         />
         <div>
-          <p className="text-[12px] font-semibold text-[#6E6E73]">Follow Dhaka Sectors</p>
+          <p className="text-[12px] font-semibold text-ink-3">Follow Dhaka Sectors</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {SECTORS.map((s) => (
               <div
                 key={s.id}
-                className="flex items-center gap-2 rounded-full border border-black/[0.07] bg-[#F9FAFB] py-1 pl-3 pr-1.5"
+                className="flex items-center gap-2 rounded-full border border-black/[0.07] bg-paper py-1 pl-3 pr-1.5"
               >
-                <span className="text-[12px] font-medium text-[#1D1D1F]">
+                <span className="text-[12px] font-medium text-ink">
                   {s.code} · {s.name}
                 </span>
                 <FollowButton
@@ -376,11 +376,11 @@ export default async function ProfilePage() {
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
-            <p className="text-[12px] font-semibold text-[#6E6E73]">
+            <p className="text-[12px] font-semibold text-ink-3">
               Followed Issues ({followedIssues.length})
             </p>
             {followedIssues.length === 0 ? (
-              <p className="mt-2 rounded-[12px] bg-[#F5F5F7] px-3 py-4 text-[12.5px] text-[#6E6E73]">
+              <p className="mt-2 rounded-card bg-paper-2 px-3 py-4 text-[12.5px] text-ink-3">
                 No issues followed yet. Click Follow on any issue file.
               </p>
             ) : (
@@ -389,10 +389,10 @@ export default async function ProfilePage() {
                   <li key={iss.id}>
                     <Link
                       href={`/civic-issues/${iss.id}`}
-                      className="flex items-center justify-between gap-2 rounded-[12px] border border-black/[0.06] bg-[#F9FAFB] px-3 py-2 text-[12.5px] hover:bg-[#F0F2F5]"
+                      className="flex items-center justify-between gap-2 rounded-card border border-black/[0.06] bg-paper px-3 py-2 text-[12.5px] hover:bg-paper-2"
                     >
-                      <span className="truncate font-medium text-[#1D1D1F]">
-                        <span className="mr-1.5 font-semibold text-[#0055CC] tabular-nums">
+                      <span className="truncate font-medium text-ink">
+                        <span className="mr-1.5 font-semibold text-ink tabular-nums">
                           {iss.code}
                         </span>
                         {iss.title}
@@ -408,11 +408,11 @@ export default async function ProfilePage() {
           </div>
 
           <div>
-            <p className="text-[12px] font-semibold text-[#6E6E73]">
+            <p className="text-[12px] font-semibold text-ink-3">
               Followed Sanctioned Projects ({followedProjects.length})
             </p>
             {followedProjects.length === 0 ? (
-              <p className="mt-2 rounded-[12px] bg-[#F5F5F7] px-3 py-4 text-[12.5px] text-[#6E6E73]">
+              <p className="mt-2 rounded-card bg-paper-2 px-3 py-4 text-[12.5px] text-ink-3">
                 No sanctioned projects followed yet. Click Follow on any project ledger.
               </p>
             ) : (
@@ -421,15 +421,15 @@ export default async function ProfilePage() {
                   <li key={proj.id}>
                     <Link
                       href={`/public-projects/${proj.id}`}
-                      className="flex items-center justify-between gap-2 rounded-[12px] border border-black/[0.06] bg-[#F9FAFB] px-3 py-2 text-[12.5px] hover:bg-[#F0F2F5]"
+                      className="flex items-center justify-between gap-2 rounded-card border border-black/[0.06] bg-paper px-3 py-2 text-[12.5px] hover:bg-paper-2"
                     >
-                      <span className="truncate font-medium text-[#1D1D1F]">
-                        <span className="mr-1.5 font-semibold text-[#0055CC] tabular-nums">
+                      <span className="truncate font-medium text-ink">
+                        <span className="mr-1.5 font-semibold text-ink tabular-nums">
                           {proj.code}
                         </span>
                         {proj.name}
                       </span>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#86868B]" />
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-3" />
                     </Link>
                   </li>
                 ))}
@@ -448,7 +448,7 @@ export default async function ProfilePage() {
         />
 
         {authoredEvents.length === 0 ? (
-          <p className="mt-4 rounded-[14px] bg-[#F5F5F7] px-4 py-7 text-center text-[13px] text-[#6E6E73]">
+          <p className="mt-4 rounded-card bg-paper-2 px-4 py-7 text-center text-[13px] text-ink-3">
             No timeline events authored under this profile yet.
           </p>
         ) : (
@@ -463,14 +463,14 @@ export default async function ProfilePage() {
                   <div className="flex flex-wrap items-center gap-2 text-[12px]">
                     <Link
                       href={`/civic-issues/${issue.id}`}
-                      className="inline-flex items-center gap-1 font-semibold text-[#0055CC] hover:underline tabular-nums"
+                      className="inline-flex items-center gap-1 font-semibold text-ink hover:underline tabular-nums"
                     >
                       {issue.code} <ArrowRight className="h-3 w-3" />
                     </Link>
-                    <span className="text-[#6E6E73] tabular-nums">{formatDate(event.at)}</span>
+                    <span className="text-ink-3 tabular-nums">{formatDate(event.at)}</span>
                     <Badge tone={tone}>{ISSUE_STATUS_LABELS[event.status]}</Badge>
                   </div>
-                  <p className="mt-1 text-[13px] leading-relaxed text-[#48484A]">{event.note}</p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-ink-2">{event.note}</p>
                 </li>
               );
             })}

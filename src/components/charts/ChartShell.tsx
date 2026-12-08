@@ -11,39 +11,42 @@ import { formatBdtCompact } from "@/utils/formatters";
  * inside an error boundary that falls back to a clean value list.
  */
 
-export const AXIS_STYLE = { fill: "#6E6E73", fontSize: 11 } as const;
-export const GRID_STROKE = "#E8EAEE";
-export const LEGEND_STYLE = { fontSize: 11, color: "#6E6E73" } as const;
+/* Charts use the design system's colours (see src/lib/status.ts): ink for the
+   main series, ochre for reported/waiting, green for fixed/verified, red for
+   problems. Thin rules, no shadows. */
+export const AXIS_STYLE = { fill: "#6B665C", fontSize: 12 } as const;
+export const GRID_STROKE = "#E4DFD3";
+export const LEGEND_STYLE = { fontSize: 12, color: "#4F4B42" } as const;
 export const TOOLTIP_STYLE = {
-  background: "rgba(255, 255, 255, 0.96)",
-  backdropFilter: "blur(12px)",
-  border: "1px solid rgba(15, 23, 42, 0.09)",
-  borderRadius: 14,
-  boxShadow: "0 10px 28px -6px rgba(15, 23, 42, 0.14)",
+  background: "#F7F5F0",
+  border: "1px solid #15140F",
+  borderRadius: 4,
+  boxShadow: "none",
   padding: "10px 12px",
   lineHeight: 1.45,
-  fontSize: 12,
-  color: "#1D1D1F",
+  fontSize: 13,
+  color: "#15140F",
 } as const;
 
 export const BAR_TOOLTIP_CURSOR = {
-  fill: "rgba(0, 122, 255, 0.055)",
-  radius: 8,
+  fill: "rgba(21, 20, 15, 0.05)",
+  radius: 0,
 } as const;
 
 export const AREA_TOOLTIP_CURSOR = {
-  stroke: "rgba(0, 122, 255, 0.28)",
-  strokeWidth: 1.5,
-  strokeDasharray: "4 4",
+  stroke: "rgba(21, 20, 15, 0.35)",
+  strokeWidth: 1,
+  strokeDasharray: "3 3",
 } as const;
 
+/** Names kept for older callers; values are the design system's colours. */
 export const PALETTE = {
-  orange: "#FF9500",
-  amber: "#FF9500",
-  blue: "#007AFF",
-  cyan: "#007AFF",
-  green: "#34C759",
-  emerald: "#34C759",
+  orange: "#8A4B00",
+  amber: "#8A4B00",
+  blue: "#15140F",
+  cyan: "#15140F",
+  green: "#2D6A39",
+  emerald: "#2D6A39",
 } as const;
 
 export const GRAPH_COLORS = [
@@ -60,8 +63,8 @@ export const formatDayCount = (value: unknown): string =>
 
 export function DataFallback({ rows }: { rows: Array<[string, string]> }) {
   return (
-    <div className="ct-surface-inset rounded-[14px] p-3">
-      <p className="text-[11px] font-medium text-[#6E6E73]">
+    <div className="ct-surface-inset rounded-card p-3">
+      <p className="text-[11px] font-medium text-ink-3">
         Chart unavailable — values shown below
       </p>
       <ul className="mt-2 space-y-1.5">
@@ -70,8 +73,8 @@ export function DataFallback({ rows }: { rows: Array<[string, string]> }) {
             key={label}
             className="flex items-baseline justify-between gap-3 text-[12px]"
           >
-            <span className="truncate text-[#48484A]">{label}</span>
-            <span className="shrink-0 font-semibold text-[#1D1D1F] tabular-nums">{value}</span>
+            <span className="truncate text-ink-2">{label}</span>
+            <span className="shrink-0 font-semibold text-ink tabular-nums">{value}</span>
           </li>
         ))}
       </ul>
@@ -111,7 +114,7 @@ export function useMounted(): boolean {
 export function ChartFrame({ height, children }: { height: number; children: ReactNode }) {
   const mounted = useMounted();
   if (!mounted) {
-    return <div className="ct-skeleton rounded-2xl" style={{ height }} aria-hidden="true" />;
+    return <div className="ct-skeleton rounded-card" style={{ height }} aria-hidden="true" />;
   }
   return (
     <div style={{ width: "100%", height }}>

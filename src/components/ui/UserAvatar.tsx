@@ -26,7 +26,7 @@ export function UserAvatar({
       title={title}
       aria-hidden={title ? undefined : true}
       style={{ backgroundColor: color }}
-      className={`inline-flex shrink-0 select-none items-center justify-center rounded-full font-semibold tracking-tight text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_1px_2px_rgba(15,23,42,0.16)] ring-2 ring-white ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex shrink-0 select-none items-center justify-center rounded-full font-semibold tracking-tight text-white ring-2 ring-white ${SIZE_CLASSES[size]} ${className}`}
     >
       {initials}
     </span>
@@ -34,9 +34,9 @@ export function UserAvatar({
 }
 
 const ROLE_STYLES: Record<UserRole, string> = {
-  citizen: "border-[#007AFF]/20 bg-[#007AFF]/[0.08] text-[#0055CC]",
-  verifier: "border-[#AF52DE]/25 bg-[#AF52DE]/[0.10] text-[#7C3AED]",
-  official: "border-[#FF9500]/25 bg-[#FF9500]/[0.10] text-[#B25000]",
+  citizen: "border-ink/20 bg-ink/[0.08] text-ink",
+  verifier: "border-st-progress/25 bg-st-progress/[0.10] text-st-progress",
+  official: "border-st-open/25 bg-st-open/[0.10] text-st-open",
 };
 
 export function RolePill({

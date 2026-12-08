@@ -116,7 +116,7 @@ export default async function MoneyTrackerPage() {
             <PrintDossierButton />
             <Link
               href="/public-projects"
-              className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-semibold text-[#007AFF] shadow-sm hover:bg-[#F9FAFB]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-4 py-2 text-[13px] font-semibold text-ink hover:bg-paper"
             >
               Project list <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -132,13 +132,13 @@ export default async function MoneyTrackerPage() {
             icon={<Wallet className="h-4 w-4" />}
           />
 
-          <div className="ct-surface-inset rounded-[16px] p-4">
+          <div className="ct-surface-inset rounded-card p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="text-[13px] text-[#48484A] tabular-nums">
+              <p className="text-[13px] text-ink-2 tabular-nums">
                 {formatBdt(totals.reportedBdt)} reported against{" "}
                 {formatBdt(totals.allocatedBdt)} allocated
               </p>
-              <p className="text-[15px] font-semibold text-[#0055CC] tabular-nums">
+              <p className="text-[15px] font-semibold text-ink tabular-nums">
                 {formatPercent(totals.reportedUtilisationPercent)}
               </p>
             </div>
@@ -150,47 +150,47 @@ export default async function MoneyTrackerPage() {
                 height="h-3.5"
               />
             </div>
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-[#6E6E73]">
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-ink-3">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#34C759]" /> Verified
+                <span className="h-2.5 w-2.5 rounded-full bg-st-fixed" /> Verified
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="ct-hatch h-2.5 w-2.5 rounded-sm" /> Reported, unverified
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#E5E7EB]" /> Unspent
+                <span className="h-2.5 w-2.5 rounded-full bg-paper-2" /> Unspent
               </span>
             </div>
           </div>
 
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="ct-surface-inset rounded-[14px] px-3.5 py-2.5">
-              <dt className="text-[11.5px] text-[#6E6E73]">Allocated</dt>
-              <dd className="mt-0.5 text-[16px] font-semibold text-[#1D1D1F] tabular-nums">
+            <div className="ct-surface-inset rounded-card px-3.5 py-2.5">
+              <dt className="text-[11.5px] text-ink-3">Allocated</dt>
+              <dd className="mt-0.5 text-[16px] font-semibold text-ink tabular-nums">
                 {formatBdtCompact(totals.allocatedBdt)}
               </dd>
             </div>
-            <div className="ct-surface-inset rounded-[14px] px-3.5 py-2.5">
-              <dt className="text-[11.5px] text-[#6E6E73]">Reported</dt>
-              <dd className="mt-0.5 text-[16px] font-semibold text-[#0055CC] tabular-nums">
+            <div className="ct-surface-inset rounded-card px-3.5 py-2.5">
+              <dt className="text-[11.5px] text-ink-3">Reported</dt>
+              <dd className="mt-0.5 text-[16px] font-semibold text-ink tabular-nums">
                 {formatBdtCompact(totals.reportedBdt)}
               </dd>
             </div>
-            <div className="ct-surface-inset rounded-[14px] px-3.5 py-2.5">
-              <dt className="text-[11.5px] text-[#6E6E73]">Verified</dt>
-              <dd className="mt-0.5 text-[16px] font-semibold text-[#1A7F37] tabular-nums">
+            <div className="ct-surface-inset rounded-card px-3.5 py-2.5">
+              <dt className="text-[11.5px] text-ink-3">Verified</dt>
+              <dd className="mt-0.5 text-[16px] font-semibold text-st-fixed tabular-nums">
                 {formatBdtCompact(totals.verifiedBdt)}
               </dd>
             </div>
-            <div className="rounded-[14px] border border-[#FF9500]/25 bg-[#FF9500]/[0.08] px-3.5 py-2.5">
-              <dt className="text-[11.5px] text-[#B25000]">Unverified</dt>
-              <dd className="mt-0.5 text-[16px] font-semibold text-[#B25000] tabular-nums">
+            <div className="rounded-card border border-st-open/25 bg-st-open/[0.08] px-3.5 py-2.5">
+              <dt className="text-[11.5px] text-st-open">Unverified</dt>
+              <dd className="mt-0.5 text-[16px] font-semibold text-st-open tabular-nums">
                 {formatBdtCompact(totals.unverifiedBdt)}
               </dd>
             </div>
           </dl>
 
-          <p className="text-[12.5px] leading-relaxed text-[#6E6E73]">
+          <p className="text-[12.5px] leading-relaxed text-ink-3">
             Unverified spend is the gap between executing-office reports and independent
             financial records. It indicates missing documentation rather than proof of
             wrongdoing.
@@ -204,16 +204,16 @@ export default async function MoneyTrackerPage() {
             icon={<FileWarning className="h-4 w-4" />}
           />
 
-          <div className="rounded-[16px] border border-[#FF9500]/25 bg-[#FF9500]/[0.08] p-4">
-            <p className="text-[12px] font-medium text-[#B25000]">Projects affected</p>
-            <p className="mt-1 text-[28px] font-semibold tracking-tight text-[#B25000] tabular-nums">
+          <div className="rounded-card border border-st-open/25 bg-st-open/[0.08] p-4">
+            <p className="text-[12px] font-medium text-st-open">Projects affected</p>
+            <p className="mt-1 text-[28px] font-semibold tracking-tight text-st-open tabular-nums">
               {missingVerification.length}
-              <span className="text-[16px] font-medium text-[#B25000]/70">
+              <span className="text-[16px] font-medium text-st-open/70">
                 {" "}
                 / {totals.projectsTotal}
               </span>
             </p>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#48484A]">
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-2">
               Reported as spent with no verified financial record attached.
             </p>
           </div>
@@ -223,20 +223,20 @@ export default async function MoneyTrackerPage() {
               <li key={project.id}>
                 <Link
                   href={`/public-projects/${project.id}`}
-                  className="block rounded-[14px] border border-black/[0.06] bg-[#F9FAFB] p-3 transition-colors hover:bg-[#F0F2F5]"
+                  className="block rounded-card border border-black/[0.06] bg-paper p-3 transition-colors hover:bg-paper-2"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[12px] font-semibold text-[#0055CC] tabular-nums">
+                    <span className="text-[12px] font-semibold text-ink tabular-nums">
                       {project.code}
                     </span>
                     <Badge tone={projectStatusTone(project.status)}>
                       {PROJECT_STATUS_LABELS[project.status]}
                     </Badge>
                   </div>
-                  <p className="mt-1 line-clamp-2 text-[13px] font-semibold text-[#1D1D1F]">
+                  <p className="mt-1 line-clamp-2 text-[13px] font-semibold text-ink">
                     {project.name}
                   </p>
-                  <p className="mt-1 text-[12px] text-[#B25000] tabular-nums">
+                  <p className="mt-1 text-[12px] text-st-open tabular-nums">
                     {formatBdtCompact(project.reportedExpenditureBdt)} reported · no verification
                   </p>
                 </Link>
@@ -311,8 +311,8 @@ export default async function MoneyTrackerPage() {
             <caption className="sr-only">
               {`Financial ledger of all ${PROJECTS.length} sanctioned works comparing allocated, reported, and verified spend`}
             </caption>
-            <thead className="sticky top-0 z-10 bg-[#F9FAFB]">
-              <tr className="border-b border-black/[0.06] text-[12px] font-medium text-[#6E6E73]">
+            <thead className="sticky top-0 z-10 bg-paper">
+              <tr className="border-b border-black/[0.06] text-[12px] font-medium text-ink-3">
                 <th scope="col" className="px-5 py-3">Project</th>
                 <th scope="col" className="px-3 py-3">Authority</th>
                 <th scope="col" className="px-3 py-3 text-right">Allocated</th>
@@ -332,36 +332,36 @@ export default async function MoneyTrackerPage() {
                   (project.reportedExpenditureBdt / project.allocatedBudgetBdt) * 100;
 
                 return (
-                  <tr key={project.id} className="transition-colors hover:bg-[#F9FAFB]">
+                  <tr key={project.id} className="transition-colors hover:bg-paper">
                     <th scope="row" className="px-5 py-3.5 align-top font-normal">
                       <Link
                         href={`/public-projects/${project.id}`}
-                        className="text-[12px] font-semibold text-[#0055CC] hover:underline tabular-nums"
+                        className="text-[12px] font-semibold text-ink hover:underline tabular-nums"
                       >
                         {project.code}
                       </Link>
-                      <p className="mt-0.5 max-w-[20rem] text-[13px] font-semibold leading-snug text-[#1D1D1F]">
+                      <p className="mt-0.5 max-w-[20rem] text-[13px] font-semibold leading-snug text-ink">
                         {project.name}
                       </p>
-                      <p className="mt-0.5 text-[11.5px] text-[#6E6E73] tabular-nums">
+                      <p className="mt-0.5 text-[11.5px] text-ink-3 tabular-nums">
                         {sector?.code ?? project.sectorId} · {outcome.linkedIssues.length} linked issues
                         {overdue > 0 ? ` · ${overdue}d overdue` : ""}
                       </p>
                     </th>
-                    <td className="max-w-[14rem] px-3 py-3.5 align-top text-[12px] leading-snug text-[#6E6E73]">
+                    <td className="max-w-[14rem] px-3 py-3.5 align-top text-[12px] leading-snug text-ink-3">
                       {project.authority}
                     </td>
-                    <td className="px-3 py-3.5 text-right align-top text-[12.5px] text-[#1D1D1F] tabular-nums">
+                    <td className="px-3 py-3.5 text-right align-top text-[12.5px] text-ink tabular-nums">
                       {formatBdtCompact(project.allocatedBudgetBdt)}
                     </td>
-                    <td className="px-3 py-3.5 text-right align-top text-[12.5px] font-medium text-[#0055CC] tabular-nums">
+                    <td className="px-3 py-3.5 text-right align-top text-[12.5px] font-medium text-ink tabular-nums">
                       {formatBdtCompact(project.reportedExpenditureBdt)}
                     </td>
                     <td className="px-3 py-3.5 text-right align-top text-[12.5px] font-medium tabular-nums">
                       {project.verifiedExpenditureBdt === undefined ? (
                         <span className={TONES.warn.label}>Missing</span>
                       ) : (
-                        <span className="text-[#1A7F37]">
+                        <span className="text-st-fixed">
                           {formatBdtCompact(project.verifiedExpenditureBdt)}
                         </span>
                       )}
@@ -374,7 +374,7 @@ export default async function MoneyTrackerPage() {
                           verified={project.verifiedExpenditureBdt}
                           height="h-1.5"
                         />
-                        <p className="mt-1 text-[11px] text-[#6E6E73] tabular-nums">
+                        <p className="mt-1 text-[11px] text-ink-3 tabular-nums">
                           {formatPercent(reportedPct, 0)} reported
                         </p>
                       </div>
@@ -387,7 +387,7 @@ export default async function MoneyTrackerPage() {
                           className="h-1.5"
                           label={`${project.verifiedProgressPercent} percent verified progress`}
                         />
-                        <p className="mt-1 text-[11px] text-[#6E6E73] tabular-nums">
+                        <p className="mt-1 text-[11px] text-ink-3 tabular-nums">
                           {project.verifiedProgressPercent}%
                         </p>
                       </div>
@@ -395,27 +395,27 @@ export default async function MoneyTrackerPage() {
                     <td className="px-5 py-3.5 align-top text-[11.5px] tabular-nums">
                       <div className="flex flex-wrap gap-1">
                         {outcome.verifiedRepairsCount > 0 ? (
-                          <span className="rounded-full bg-[#34C759]/[0.12] px-2 py-0.5 font-semibold text-[#1A7F37]">
+                          <span className="rounded-full bg-st-fixed/[0.12] px-2 py-0.5 font-semibold text-st-fixed">
                             {outcome.verifiedRepairsCount} verified
                           </span>
                         ) : null}
                         {outcome.activeRepairsCount > 0 ? (
-                          <span className="rounded-full bg-[#007AFF]/[0.1] px-2 py-0.5 font-semibold text-[#0055CC]">
+                          <span className="rounded-full bg-ink/[0.1] px-2 py-0.5 font-semibold text-ink">
                             {outcome.activeRepairsCount} active
                           </span>
                         ) : null}
                         {outcome.overdueRepairsCount > 0 ? (
-                          <span className="rounded-full bg-[#FF3B30]/[0.1] px-2 py-0.5 font-semibold text-[#C9241B]">
+                          <span className="rounded-full bg-gap/[0.1] px-2 py-0.5 font-semibold text-gap">
                             {outcome.overdueRepairsCount} overdue
                           </span>
                         ) : null}
                         {outcome.reopenedOrFailedCount > 0 ? (
-                          <span className="rounded-full bg-[#FF9500]/[0.12] px-2 py-0.5 font-semibold text-[#B25000]">
+                          <span className="rounded-full bg-st-open/[0.12] px-2 py-0.5 font-semibold text-st-open">
                             {outcome.reopenedOrFailedCount} reopened
                           </span>
                         ) : null}
                         {outcome.linkedIssues.length === 0 ? (
-                          <span className="text-[#86868B]">No linked issues</span>
+                          <span className="text-ink-3">No linked issues</span>
                         ) : null}
                       </div>
                     </td>
@@ -449,14 +449,14 @@ export default async function MoneyTrackerPage() {
             return (
               <div
                 key={card.authority}
-                className="flex flex-col gap-3 rounded-[16px] border border-black/[0.06] bg-[#F9FAFB] p-4"
+                className="flex flex-col gap-3 rounded-card border border-black/[0.06] bg-paper p-4"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-[13.5px] font-semibold leading-snug text-[#1D1D1F]">
+                    <p className="text-[13.5px] font-semibold leading-snug text-ink">
                       {card.authority}
                     </p>
-                    <p className="mt-0.5 text-[12px] text-[#6E6E73] tabular-nums">
+                    <p className="mt-0.5 text-[12px] text-ink-3 tabular-nums">
                       {card.projectCount} work{card.projectCount === 1 ? "" : "s"} ·{" "}
                       {formatBdtCompact(card.allocatedBdt)} allocated
                     </p>
@@ -466,8 +466,8 @@ export default async function MoneyTrackerPage() {
 
                 <div className="space-y-1">
                   <div className="flex items-center justify-between text-[12px] tabular-nums">
-                    <span className="text-[#6E6E73]">Verified spend coverage</span>
-                    <span className="font-semibold text-[#1D1D1F]">
+                    <span className="text-ink-3">Verified spend coverage</span>
+                    <span className="font-semibold text-ink">
                       {formatPercent(card.verifiedSpendSharePercent, 0)}
                     </span>
                   </div>
@@ -481,26 +481,26 @@ export default async function MoneyTrackerPage() {
 
                 <dl className="grid grid-cols-3 gap-2 border-t border-black/[0.05] pt-2.5 text-[11.5px] tabular-nums">
                   <div>
-                    <dt className="text-[#6E6E73]">On-schedule</dt>
-                    <dd className="font-semibold text-[#1D1D1F]">
+                    <dt className="text-ink-3">On-schedule</dt>
+                    <dd className="font-semibold text-ink">
                       {formatPercent(card.onTimeRatePercent, 0)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#6E6E73]">Avg overdue</dt>
+                    <dt className="text-ink-3">Avg overdue</dt>
                     <dd
                       className={`font-semibold ${
-                        card.avgOverdueDays > 0 ? "text-[#B25000]" : "text-[#1A7F37]"
+                        card.avgOverdueDays > 0 ? "text-st-open" : "text-st-fixed"
                       }`}
                     >
                       {card.avgOverdueDays}d
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#6E6E73]">Recurring sites</dt>
+                    <dt className="text-ink-3">Recurring sites</dt>
                     <dd
                       className={`font-semibold ${
-                        card.recurringLocationsCount > 0 ? "text-[#C9241B]" : "text-[#1D1D1F]"
+                        card.recurringLocationsCount > 0 ? "text-gap" : "text-ink"
                       }`}
                     >
                       {card.recurringLocationsCount}

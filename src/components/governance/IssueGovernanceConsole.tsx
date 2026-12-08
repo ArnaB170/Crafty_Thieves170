@@ -188,7 +188,7 @@ export default function IssueGovernanceConsole({
   };
 
   const fieldCls =
-    "w-full rounded-[12px] border border-black/[0.08] bg-[#F5F5F7] px-3 py-2 text-[12.5px] text-[#1D1D1F] placeholder:text-[#86868B] focus:border-[#007AFF] focus:bg-white focus:outline-none";
+    "w-full rounded-card border border-black/[0.08] bg-paper-2 px-3 py-2 text-[12.5px] text-ink placeholder:text-ink-3 focus:border-ink focus:bg-white focus:outline-none";
 
   const reviewPerm = canUserPerform(currentUser, "review_issue", { issue });
   const startPerm = canUserPerform(currentUser, "start_repair", {
@@ -208,9 +208,9 @@ export default function IssueGovernanceConsole({
   return (
     <div className="flex flex-col gap-4">
       {/* Lifecycle step indicator & SLA pill */}
-      <div className="rounded-[14px] bg-[#F5F5F7] p-3">
+      <div className="rounded-card bg-paper-2 p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11.5px] font-semibold text-[#6E6E73]">
+          <span className="text-[11.5px] font-semibold text-ink-3">
             Governance Stage · {dept.shortName}
           </span>
           <Badge tone={sla.tone}>{sla.label}</Badge>
@@ -222,10 +222,10 @@ export default function IssueGovernanceConsole({
             return (
               <div
                 key={st}
-                className={`rounded-lg px-2 py-1.5 text-center text-[10.5px] font-semibold transition-colors ${
+                className={`rounded-ctl px-2 py-1.5 text-center text-[10.5px] font-semibold transition-colors ${
                   active
-                    ? "bg-[#007AFF] text-white shadow-2xs"
-                    : "bg-white/75 text-[#6E6E73]"
+                    ? "bg-ink text-white"
+                    : "bg-white/75 text-ink-3"
                 }`}
               >
                 {ISSUE_STATUS_LABELS[st]}
@@ -237,20 +237,20 @@ export default function IssueGovernanceConsole({
 
       {/* Deadline History summary if any */}
       {issue.deadlineHistory && issue.deadlineHistory.length > 0 ? (
-        <div className="rounded-[12px] border border-black/[0.06] bg-[#F9FAFB] p-3 text-[11.5px]">
-          <p className="flex items-center gap-1.5 font-semibold text-[#1D1D1F]">
-            <CalendarClock className="h-3.5 w-3.5 text-[#007AFF]" />
+        <div className="rounded-card border border-black/[0.06] bg-paper p-3 text-[11.5px]">
+          <p className="flex items-center gap-1.5 font-semibold text-ink">
+            <CalendarClock className="h-3.5 w-3.5 text-ink" />
             SLA Deadline Log ({issue.deadlineHistory.length})
             {sla.hasHistoricalBreach ? (
-              <span className="rounded-full bg-[#FF3B30]/[0.1] px-2 py-0.5 text-[10px] font-semibold text-[#C9241B]">
+              <span className="rounded-full bg-gap/[0.1] px-2 py-0.5 text-[10px] font-semibold text-gap">
                 Prior SLA breach preserved
               </span>
             ) : null}
           </p>
-          <ul className="mt-1.5 space-y-1 text-[#48484A]">
+          <ul className="mt-1.5 space-y-1 text-ink-2">
             {issue.deadlineHistory.map((d) => (
               <li key={d.id}>
-                <span className="font-medium text-[#1D1D1F] tabular-nums">
+                <span className="font-medium text-ink tabular-nums">
                   {d.previousDate ? `${formatDate(d.previousDate)} → ` : ""}
                   {formatDate(d.newDate)}
                 </span>{" "}
@@ -263,13 +263,13 @@ export default function IssueGovernanceConsole({
 
       {/* Feedback alerts */}
       {error ? (
-        <p className="flex items-start gap-2 rounded-[12px] border border-[#FF3B30]/20 bg-[#FF3B30]/[0.08] px-3 py-2 text-[12px] text-[#C9241B]">
+        <p className="flex items-start gap-2 rounded-card border border-gap/20 bg-gap/[0.08] px-3 py-2 text-[12px] text-gap">
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           {error}
         </p>
       ) : null}
       {success ? (
-        <p className="flex items-start gap-2 rounded-[12px] border border-[#34C759]/25 bg-[#34C759]/[0.1] px-3 py-2 text-[12px] text-[#1A7F37]">
+        <p className="flex items-start gap-2 rounded-card border border-st-fixed/25 bg-st-fixed/[0.1] px-3 py-2 text-[12px] text-st-fixed">
           <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           {success}
         </p>
@@ -278,8 +278,8 @@ export default function IssueGovernanceConsole({
       {/* ---------------- STAGE 1: REPORTED -> UNDER REVIEW (Verifier) ---------------- */}
       {issue.status === "reported" ? (
         reviewPerm.allowed ? (
-          <div className="flex flex-col gap-2.5 rounded-[14px] border border-[#AF52DE]/25 bg-[#AF52DE]/[0.06] p-3.5">
-            <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#7C3AED]">
+          <div className="flex flex-col gap-2.5 rounded-card border border-st-progress/25 bg-st-progress/[0.06] p-3.5">
+            <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-st-progress">
               <ShieldCheck className="h-4 w-4" />
               Verifier Intake Review
             </p>
@@ -299,7 +299,7 @@ export default function IssueGovernanceConsole({
                   "Moved to Under Review and routed to department."
                 )
               }
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#AF52DE] px-4 py-2 text-[12.5px] font-semibold text-white shadow-xs hover:bg-[#9333EA] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-st-progress px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-st-progress disabled:opacity-60 cursor-pointer"
             >
               {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
               Move to Under Review
@@ -337,22 +337,22 @@ export default function IssueGovernanceConsole({
               );
             }}
             id="respond"
-            className="flex scroll-mt-24 flex-col gap-2.5 rounded-[14px] border border-[#007AFF]/20 bg-[#007AFF]/[0.05] p-3.5"
+            className="flex scroll-mt-24 flex-col gap-2.5 rounded-card border border-ink/20 bg-ink/[0.05] p-3.5"
           >
-            <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0055CC]">
+            <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink">
               <Wrench className="h-4 w-4" />
               Assign Team &amp; Publish Official Response
             </p>
 
             {draftLoaded ? (
-              <p className="rounded-[12px] border border-[#FF9500]/25 bg-[#FF9500]/[0.08] px-3 py-2 text-[12px] leading-relaxed text-[#7A4300]">
+              <p className="rounded-card border border-st-open/25 bg-st-open/[0.08] px-3 py-2 text-[12px] leading-relaxed text-st-open">
                 <strong className="font-semibold">Draft from your workspace.</strong> Read it,
                 change anything you like, and check the repair date. Nothing is sent until you
                 press the button below.
               </p>
             ) : null}
 
-            <label className="text-[11.5px] font-medium text-[#6E6E73]">
+            <label className="text-[11.5px] font-medium text-ink-3">
               Responsible department
               <select
                 value={selectedDept}
@@ -368,7 +368,7 @@ export default function IssueGovernanceConsole({
             </label>
 
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <label className="text-[11.5px] font-medium text-[#6E6E73]">
+              <label className="text-[11.5px] font-medium text-ink-3">
                 Assigned team
                 <input
                   value={assignedTeam}
@@ -376,7 +376,7 @@ export default function IssueGovernanceConsole({
                   className={`${fieldCls} mt-1`}
                 />
               </label>
-              <label className="text-[11.5px] font-medium text-[#6E6E73]">
+              <label className="text-[11.5px] font-medium text-ink-3">
                 Work-order ref
                 <input
                   value={workOrderRef}
@@ -388,7 +388,7 @@ export default function IssueGovernanceConsole({
             </div>
 
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <label className="text-[11.5px] font-medium text-[#6E6E73]">
+              <label className="text-[11.5px] font-medium text-ink-3">
                 Estimated repair date *
                 <input
                   type="date"
@@ -398,7 +398,7 @@ export default function IssueGovernanceConsole({
                   className={`${fieldCls} mt-1`}
                 />
               </label>
-              <label className="text-[11.5px] font-medium text-[#6E6E73]">
+              <label className="text-[11.5px] font-medium text-ink-3">
                 Linked project (optional)
                 <select
                   value={projectId}
@@ -415,7 +415,7 @@ export default function IssueGovernanceConsole({
               </label>
             </div>
 
-            <label className="text-[11.5px] font-medium text-[#6E6E73]">
+            <label className="text-[11.5px] font-medium text-ink-3">
               Official response *
               <textarea
                 required
@@ -430,7 +430,7 @@ export default function IssueGovernanceConsole({
             <button
               type="submit"
               disabled={busy || preparingPhoto}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[12.5px] font-semibold text-white shadow-xs hover:bg-[#0066D6] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-ink-2 disabled:opacity-60 cursor-pointer"
             >
               {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
               Move to In Progress
@@ -455,17 +455,17 @@ export default function IssueGovernanceConsole({
           <div className="flex flex-col gap-3">
             {/* Deadline extension toggle */}
             {deadlinePerm.allowed ? (
-              <div className="rounded-[12px] border border-black/[0.08] bg-white p-3">
+              <div className="rounded-card border border-black/[0.08] bg-white p-3">
                 <button
                   type="button"
                   onClick={() => setDeadlineOpen((o) => !o)}
-                  className="flex w-full items-center justify-between text-[12px] font-semibold text-[#1D1D1F] cursor-pointer"
+                  className="flex w-full items-center justify-between text-[12px] font-semibold text-ink cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <CalendarClock className="h-3.5 w-3.5 text-[#FF9500]" />
+                    <CalendarClock className="h-3.5 w-3.5 text-st-open" />
                     Revise Repair Deadline
                   </span>
-                  <span className="text-[#007AFF]">{deadlineOpen ? "Hide" : "Edit SLA"}</span>
+                  <span className="text-ink">{deadlineOpen ? "Hide" : "Edit SLA"}</span>
                 </button>
                 {deadlineOpen ? (
                   <div className="mt-2.5 flex flex-col gap-2">
@@ -495,7 +495,7 @@ export default function IssueGovernanceConsole({
                           "Repair deadline updated and logged in SLA history."
                         )
                       }
-                      className="rounded-full bg-[#FF9500] px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-[#E08600] cursor-pointer"
+                      className="rounded-full bg-st-open px-3.5 py-1.5 text-[12px] font-semibold text-white hover:bg-st-open cursor-pointer"
                     >
                       Save deadline change
                     </button>
@@ -520,15 +520,15 @@ export default function IssueGovernanceConsole({
                   "Repair completion submitted for independent verification."
                 );
               }}
-              className="flex flex-col gap-2.5 rounded-[14px] border border-[#007AFF]/20 bg-[#007AFF]/[0.05] p-3.5"
+              className="flex flex-col gap-2.5 rounded-card border border-ink/20 bg-ink/[0.05] p-3.5"
             >
-              <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0055CC]">
+              <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-ink">
                 <ClipboardCheck className="h-4 w-4" />
                 Submit Completed Repair for Verification
               </p>
 
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <label className="text-[11.5px] font-medium text-[#6E6E73]">
+                <label className="text-[11.5px] font-medium text-ink-3">
                   Completion date *
                   <input
                     type="date"
@@ -538,7 +538,7 @@ export default function IssueGovernanceConsole({
                     className={`${fieldCls} mt-1`}
                   />
                 </label>
-                <label className="text-[11.5px] font-medium text-[#6E6E73]">
+                <label className="text-[11.5px] font-medium text-ink-3">
                   Work-order ref
                   <input
                     value={workOrderRef}
@@ -548,7 +548,7 @@ export default function IssueGovernanceConsole({
                 </label>
               </div>
 
-              <label className="text-[11.5px] font-medium text-[#6E6E73]">
+              <label className="text-[11.5px] font-medium text-ink-3">
                 Resolution notes *
                 <textarea
                   required
@@ -560,7 +560,7 @@ export default function IssueGovernanceConsole({
                 />
               </label>
 
-              <label className="text-[11.5px] font-medium text-[#6E6E73]">
+              <label className="text-[11.5px] font-medium text-ink-3">
                 Supporting repair evidence title *
                 <input
                   required
@@ -570,7 +570,7 @@ export default function IssueGovernanceConsole({
                 />
               </label>
 
-              <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border border-dashed border-black/[0.15] bg-white/75 px-3 py-2 text-[11.5px] font-medium text-[#6E6E73] hover:text-[#007AFF]">
+              <label className="flex cursor-pointer items-center justify-center gap-1.5 rounded-card border border-dashed border-black/[0.15] bg-white/75 px-3 py-2 text-[11.5px] font-medium text-ink-3 hover:text-ink">
                 <Camera className="h-3.5 w-3.5" />
                 {preparingPhoto
                   ? "Preparing photo…"
@@ -590,7 +590,7 @@ export default function IssueGovernanceConsole({
               <button
                 type="submit"
                 disabled={busy || preparingPhoto}
-                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[12.5px] font-semibold text-white shadow-xs hover:bg-[#0066D6] disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-ink-2 disabled:opacity-60 cursor-pointer"
               >
                 {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
                 Submit for Independent Verification
@@ -615,22 +615,22 @@ export default function IssueGovernanceConsole({
         inspectPerm.allowed ? (
           <div
             id="inspect"
-            className="flex scroll-mt-24 flex-col gap-3 rounded-[14px] border border-[#AF52DE]/25 bg-[#AF52DE]/[0.06] p-3.5"
+            className="flex scroll-mt-24 flex-col gap-3 rounded-card border border-st-progress/25 bg-st-progress/[0.06] p-3.5"
           >
-            <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#7C3AED]">
+            <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-st-progress">
               <ShieldCheck className="h-4 w-4" />
               Independent Repair Inspection
             </p>
             {inspectionDraftLoaded ? (
-              <p className="rounded-[12px] border border-[#FF9500]/25 bg-[#FF9500]/[0.08] px-3 py-2 text-[12px] leading-relaxed text-[#7A4300]">
+              <p className="rounded-card border border-st-open/25 bg-st-open/[0.08] px-3 py-2 text-[12px] leading-relaxed text-st-open">
                 <strong className="font-semibold">Your note from the inspection helper.</strong> Read
                 it and change anything you like. Then choose Approve or Reject yourself. Nothing is
                 decided until you press a button.
               </p>
             ) : null}
             {latestAttempt ? (
-              <div className="rounded-[10px] bg-white/85 p-2.5 text-[11.5px] text-[#48484A]">
-                <p className="font-semibold text-[#1D1D1F]">
+              <div className="rounded-card bg-white/85 p-2.5 text-[11.5px] text-ink-2">
+                <p className="font-semibold text-ink">
                   Attempt #{latestAttempt.attemptNumber} by {latestAttempt.submittedBy.name} (
                   {formatDate(latestAttempt.completionDate)})
                 </p>
@@ -667,7 +667,7 @@ export default function IssueGovernanceConsole({
                     "Repair certified! Issue marked Verified Resolved."
                   )
                 }
-                className="inline-flex items-center justify-center gap-1 rounded-full bg-[#34C759] px-3 py-2 text-[12px] font-semibold text-white hover:bg-[#28A745] disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1 rounded-full bg-st-fixed px-3 py-2 text-[12px] font-semibold text-white hover:bg-st-fixed disabled:opacity-60 cursor-pointer"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Approve Repair
@@ -686,7 +686,7 @@ export default function IssueGovernanceConsole({
                     "Repair rejected — issue reopened and flagged in AI Investigation."
                   )
                 }
-                className="inline-flex items-center justify-center gap-1 rounded-full bg-[#FF3B30] px-3 py-2 text-[12px] font-semibold text-white hover:bg-[#DC2626] disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1 rounded-full bg-gap px-3 py-2 text-[12px] font-semibold text-white hover:bg-gap disabled:opacity-60 cursor-pointer"
               >
                 <XCircle className="h-3.5 w-3.5" />
                 Reject Repair
@@ -711,15 +711,15 @@ export default function IssueGovernanceConsole({
       {/* ---------------- STAGE 5: RESOLVED -> RECURRENCE REQUEST & VERIFIER REVIEW ---------------- */}
       {issue.status === "resolved" ? (
         <div className="flex flex-col gap-3">
-          <div className="rounded-[12px] border border-black/[0.06] bg-[#F9FAFB] p-3 text-[12px]">
-            <p className="font-semibold text-[#1D1D1F]">
+          <div className="rounded-card border border-black/[0.06] bg-paper p-3 text-[12px]">
+            <p className="font-semibold text-ink">
               {issue.resolutionVerification === "verified" ? (
-                <span className="inline-flex items-center gap-1 text-[#1A7F37]">
+                <span className="inline-flex items-center gap-1 text-st-fixed">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   Independently Verified Resolution
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1 text-[#6E6E73]">
+                <span className="inline-flex items-center gap-1 text-ink-3">
                   <ShieldAlert className="h-3.5 w-3.5" />
                   Legacy Historical Resolution (Unverified)
                 </span>
@@ -728,11 +728,11 @@ export default function IssueGovernanceConsole({
           </div>
 
           {pendingRecurrence ? (
-            <div className="rounded-[14px] border border-[#FF9500]/25 bg-[#FF9500]/[0.07] p-3.5 text-[12px]">
-              <p className="font-semibold text-[#B25000]">
+            <div className="rounded-card border border-st-open/25 bg-st-open/[0.07] p-3.5 text-[12px]">
+              <p className="font-semibold text-st-open">
                 Pending Recurrence Request ({pendingRecurrence.requestedBy.name})
               </p>
-              <p className="mt-1 text-[#48484A]">“{pendingRecurrence.reason}”</p>
+              <p className="mt-1 text-ink-2">“{pendingRecurrence.reason}”</p>
               {recurrenceReviewPerm.allowed ? (
                 <div className="mt-2.5 flex flex-col gap-2">
                   <input
@@ -757,7 +757,7 @@ export default function IssueGovernanceConsole({
                           "Recurrence substantiated — issue reopened."
                         )
                       }
-                      className="rounded-full bg-[#FF3B30] px-3 py-1.5 text-[11.5px] font-semibold text-white cursor-pointer"
+                      className="rounded-full bg-gap px-3 py-1.5 text-[11.5px] font-semibold text-white cursor-pointer"
                     >
                       Substantiate &amp; Reopen
                     </button>
@@ -775,7 +775,7 @@ export default function IssueGovernanceConsole({
                           "Recurrence request declined."
                         )
                       }
-                      className="rounded-full border border-black/[0.1] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-[#1D1D1F] cursor-pointer"
+                      className="rounded-full border border-black/[0.1] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-ink cursor-pointer"
                     >
                       Decline
                     </button>
@@ -797,9 +797,9 @@ export default function IssueGovernanceConsole({
           ) : null}
 
           {recurrenceSubmitPerm.allowed ? (
-            <div className="rounded-[12px] border border-black/[0.07] bg-white p-3">
-              <p className="flex items-center gap-1.5 text-[12px] font-semibold text-[#1D1D1F]">
-                <RefreshCw className="h-3.5 w-3.5 text-[#FF9500]" />
+            <div className="rounded-card border border-black/[0.07] bg-white p-3">
+              <p className="flex items-center gap-1.5 text-[12px] font-semibold text-ink">
+                <RefreshCw className="h-3.5 w-3.5 text-st-open" />
                 Problem Returned? Submit Recurrence Report
               </p>
               <textarea
@@ -818,7 +818,7 @@ export default function IssueGovernanceConsole({
                     "Recurrence request filed for independent Civic Verifier review."
                   )
                 }
-                className="mt-2 w-full rounded-full border border-[#FF9500]/30 bg-[#FF9500]/[0.08] px-3.5 py-1.5 text-[12px] font-semibold text-[#B25000] hover:bg-[#FF9500]/[0.15] cursor-pointer"
+                className="mt-2 w-full rounded-full border border-st-open/30 bg-st-open/[0.08] px-3.5 py-1.5 text-[12px] font-semibold text-st-open hover:bg-st-open/[0.15] cursor-pointer"
               >
                 Submit Recurrence Request
               </button>

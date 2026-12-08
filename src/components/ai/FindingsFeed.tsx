@@ -68,14 +68,14 @@ export default function FindingsFeed({
         description="Deterministic rule-based observations requiring verification — never allegations."
         icon={<AlertTriangle className="h-4 w-4" />}
         actions={
-          <span className="text-[12px] font-medium text-[#6E6E73] tabular-nums">
+          <span className="text-[12px] font-medium text-ink-3 tabular-nums">
             {visible.length} of {findings.length}
           </span>
         }
       />
 
       {findings.length === 0 ? (
-        <p className="rounded-[14px] bg-[#F5F5F7] px-4 py-8 text-center text-[13px] text-[#6E6E73]">
+        <p className="rounded-card bg-paper-2 px-4 py-8 text-center text-[13px] text-ink-3">
           No inconsistencies detected in the current record.
         </p>
       ) : (
@@ -88,30 +88,30 @@ export default function FindingsFeed({
             return (
               <li
                 key={finding.id}
-                className="flex flex-col gap-2 rounded-[16px] border border-black/[0.06] bg-[#F9FAFB] p-4"
+                className="flex flex-col gap-2 rounded-card border border-black/[0.06] bg-paper p-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="flex items-center gap-1.5 text-[12px] font-medium text-[#6E6E73]">
-                    <Icon className="h-3.5 w-3.5 text-[#007AFF]" />
+                  <span className="flex items-center gap-1.5 text-[12px] font-medium text-ink-3">
+                    <Icon className="h-3.5 w-3.5 text-ink" />
                     {anomalyKindLabel(finding.kind)}
                   </span>
                   <span className="flex items-center gap-2">
                     <Badge tone={tone} dot>
                       {SEVERITY_LABEL[finding.severity]}
                     </Badge>
-                    <span className="text-[11.5px] text-[#6E6E73] tabular-nums">
+                    <span className="text-[11.5px] text-ink-3 tabular-nums">
                       {finding.confidence}% conf.
                     </span>
                   </span>
                 </div>
 
-                <p className="text-[14px] font-semibold leading-snug text-[#1D1D1F]">
+                <p className="text-[14px] font-semibold leading-snug text-ink">
                   {finding.title}
                 </p>
-                <p className="text-[12.5px] leading-relaxed text-[#48484A]">{finding.detail}</p>
+                <p className="text-[12.5px] leading-relaxed text-ink-2">{finding.detail}</p>
 
-                <div className="rounded-[10px] bg-white px-2.5 py-1.5 text-[11px] text-[#6E6E73]">
-                  <p className="font-medium text-[#48484A]">{finding.triggerRule}</p>
+                <div className="rounded-card bg-white px-2.5 py-1.5 text-[11px] text-ink-3">
+                  <p className="font-medium text-ink-2">{finding.triggerRule}</p>
                   <p className="mt-0.5">Next: {finding.suggestedAction}</p>
                 </div>
 
@@ -120,7 +120,7 @@ export default function FindingsFeed({
                     {projectHref && finding.projectId ? (
                       <Link
                         href={projectHref}
-                        className="inline-flex items-center gap-1 font-semibold text-[#007AFF] hover:underline tabular-nums"
+                        className="inline-flex items-center gap-1 font-semibold text-ink hover:underline tabular-nums"
                       >
                         {finding.projectId}
                         <ArrowUpRight className="h-3 w-3" />
@@ -133,19 +133,19 @@ export default function FindingsFeed({
                         <Link
                           key={issueId}
                           href={href}
-                          className="font-medium text-[#6E6E73] hover:text-[#1D1D1F] tabular-nums"
+                          className="font-medium text-ink-3 hover:text-ink tabular-nums"
                         >
                           {issueId}
                         </Link>
                       );
                     })}
                     {finding.issueIds.length > 3 ? (
-                      <span className="text-[11.5px] text-[#86868B] tabular-nums">
+                      <span className="text-[11.5px] text-ink-3 tabular-nums">
                         +{finding.issueIds.length - 3} more
                       </span>
                     ) : null}
                   </span>
-                  <span className="text-[11px] text-[#86868B] tabular-nums">
+                  <span className="text-[11px] text-ink-3 tabular-nums">
                     {formatDate(finding.detectedAt)}
                   </span>
                 </div>

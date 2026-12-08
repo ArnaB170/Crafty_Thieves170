@@ -26,7 +26,7 @@ export default async function WorkDocumentsPage() {
       {first ? (
         <DocumentAudit defaultProjectId={first.id} />
       ) : (
-        <p className="text-[14px] text-[#6E6E73]">No projects are linked to your department yet.</p>
+        <p className="text-[14px] text-ink-3">No projects are linked to your department yet.</p>
       )}
     </div>
   );

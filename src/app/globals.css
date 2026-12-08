@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-inter), var(--font-bengali), system-ui, sans-serif;
+  --font-sans: var(--font-public-sans), var(--font-bengali), system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* CityTrace design system (see src/components/ds). Headlines: Newsreader. Everything else: Public Sans. */
   --font-display: var(--font-newsreader), var(--font-serif-bengali), Georgia, "Times New Roman", serif;
@@ -44,17 +44,17 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #F5F5F7;
+  --bg-canvas: var(--ct-paper);
   --surface-primary: #FFFFFF;
-  --surface-secondary: #F0F2F5;
-  --text-primary: #1D1D1F;
-  --text-secondary: #6E6E73;
-  --text-tertiary: #86868B;
-  --accent: #007AFF;
-  --success: #34C759;
-  --warning: #FF9500;
-  --danger: #FF3B30;
-  --border-subtle: rgba(0, 0, 0, 0.06);
+  --surface-secondary: var(--ct-paper-2);
+  --text-primary: var(--ct-ink);
+  --text-secondary: var(--ct-ink-2);
+  --text-tertiary: var(--ct-ink-3);
+  --accent: var(--ct-ink);
+  --success: var(--ct-st-fixed);
+  --warning: var(--ct-st-open);
+  --danger: var(--ct-gap);
+  --border-subtle: var(--ct-rule);
   --border-medium: rgba(0, 0, 0, 0.11);
   --in-oklab: ;
 
@@ -103,6 +103,14 @@ h2 {
   text-wrap: balance;
 }
 
+/* Headlines across the app are set in the serif, like the public pages. */
+:where(#main-content) :where(h1, h2) {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  font-optical-sizing: auto;
+}
+
 /* Crisp Apple-style tabular numerals for currency, dates, codes, and counts */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
@@ -110,7 +118,7 @@ h2 {
 
 /* Consistent keyboard focus ring */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid #007AFF;
+  outline: 3px solid var(--ct-st-progress);
   outline-offset: 2px;
 }
 
@@ -134,173 +142,97 @@ h2 {
 }
 
 /* ------------------------------------------------------------------ */
-/* Surfaces & Apple Liquid Glass                                       */
+/* Surfaces (design system: paper, ink, rules; no glass, no soft shadows) */
 /* ------------------------------------------------------------------ */
 
 .ct-surface {
-  background: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.065);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-rule);
 }
 
+/* The one surface on a page that matters most: a heavy ink rule on top. */
 .ct-surface-elevated {
-  background: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 2px 6px rgba(15, 23, 42, 0.05),
-    0 18px 38px -14px rgba(15, 23, 42, 0.13);
+  background: var(--ct-surface);
+  border: 1px solid var(--ct-rule);
+  border-top: 2px solid var(--ct-ink);
 }
 
 .ct-card-interactive {
-  transition:
-    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 200ms ease;
+  transition: border-color 150ms ease;
 }
 
 .ct-card-interactive:hover {
-  transform: translateY(-2px);
-  border-color: rgba(0, 122, 255, 0.18);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 4px 10px rgba(15, 23, 42, 0.05),
-    0 14px 30px -12px rgba(15, 23, 42, 0.14);
-}
-
-.ct-card-interactive:active {
-  transform: scale(0.99);
+  border-color: var(--ct-ink);
 }
 
 .ct-surface-inset {
-  background: #F5F5F7;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: var(--ct-paper-2);
+  border: 1px solid transparent;
 }
 
+/* Menus, popovers, dialogs: printed-card look, ink border and a hard offset shadow. */
 .ct-glass {
-  background: rgba(255, 255, 255, 0.94);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  backdrop-filter: blur(28px) saturate(190%);
-  border: 1px solid rgba(15, 23, 42, 0.09);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    0 6px 16px rgba(15, 23, 42, 0.08),
-    0 24px 48px -14px rgba(15, 23, 42, 0.22);
+  background: var(--ct-paper);
+  border: 2px solid var(--ct-ink);
+  box-shadow: 6px 6px 0 var(--ct-ink);
 }
 
 .ct-glass-pill {
-  background: rgba(255, 255, 255, 0.85);
-  -webkit-backdrop-filter: blur(20px) saturate(185%);
-  backdrop-filter: blur(20px) saturate(185%);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 2px 8px rgba(0, 0, 0, 0.06),
-    0 12px 28px -10px rgba(15, 23, 42, 0.14);
+  background: var(--ct-paper);
+  border: 1px solid var(--ct-rule);
 }
 
 .ct-sidebar-glass {
-  background: linear-gradient(
-    160deg var(--in-oklab),
-    rgba(255, 255, 255, 0.56) 0%,
-    rgba(255, 255, 255, 0.34) 48%,
-    rgba(242, 247, 255, 0.48) 100%
-  );
-  -webkit-backdrop-filter: blur(36px) saturate(220%) brightness(1.04);
-  backdrop-filter: blur(36px) saturate(220%) brightness(1.04);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
-    inset 1px 0 0 rgba(255, 255, 255, 0.62),
-    inset -1px 0 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.38),
-    0 0 0 1px rgba(15, 23, 42, 0.06),
-    0 12px 36px -12px rgba(15, 23, 42, 0.14),
-    0 4px 12px -4px rgba(15, 23, 42, 0.05);
-}
-
-.ct-sidebar-glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(
-    125% 42% at 15% 0%,
-    rgba(255, 255, 255, 0.68) 0%,
-    rgba(255, 255, 255, 0.14) 46%,
-    transparent 72%
-  );
+  background: var(--ct-paper);
+  border: 0;
+  border-right: 1px solid var(--ct-rule);
+  box-shadow: none;
 }
 
 .ct-sidebar-glass-overlay {
-  background: linear-gradient(
-    160deg var(--in-oklab),
-    rgba(255, 255, 255, 0.66) 0%,
-    rgba(255, 255, 255, 0.44) 50%,
-    rgba(244, 248, 255, 0.56) 100%
-  );
-  -webkit-backdrop-filter: blur(42px) saturate(240%) brightness(1.06);
-  backdrop-filter: blur(42px) saturate(240%) brightness(1.06);
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
-    inset 1px 0 0 rgba(255, 255, 255, 0.7),
-    inset -1px 0 0 rgba(255, 255, 255, 0.52),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.42),
-    0 0 0 1px rgba(15, 23, 42, 0.07),
-    0 24px 56px -14px rgba(15, 23, 42, 0.22),
-    0 8px 20px -6px rgba(15, 23, 42, 0.09);
+  background: var(--ct-paper);
+  border: 2px solid var(--ct-ink);
+  box-shadow: 6px 6px 0 var(--ct-ink);
 }
 
-/* Segmented control track & active thumb */
+/* Segmented control: ink on paper, small corners. */
 .ct-segmented {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 9999px;
-  background: rgba(0, 0, 0, 0.055);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  gap: 0;
+  padding: 2px;
+  border-radius: var(--radius-ctl);
+  background: transparent;
+  border: 1px solid var(--ct-ink);
 }
 
 .ct-segmented-item {
-  border-radius: 9999px;
+  border-radius: 2px;
   padding: 5px 12px;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  transition:
-    background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 150ms ease-out;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ct-ink-2);
+  transition: background-color 150ms ease, color 150ms ease;
   cursor: pointer;
 }
 
 .ct-segmented-item:hover {
-  color: var(--text-primary);
+  color: var(--ct-ink);
+  background: var(--ct-paper-2);
 }
 
 .ct-segmented-item[aria-pressed="true"],
 .ct-segmented-item[aria-current="page"] {
-  background: #FFFFFF;
-  color: var(--text-primary);
-  font-weight: 600;
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.08),
-    0 1px 1px rgba(0, 0, 0, 0.04);
+  background: var(--ct-ink);
+  color: var(--ct-paper);
 }
 
 /* Subtle diagonal stripe for unverified reported spend */
 .ct-hatch {
   background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 149, 0, 0.42) 0 5px,
-    rgba(255, 149, 0, 0.14) 5px 10px
+    45deg,
+    var(--ct-gap) 0 2.5px,
+    var(--ct-gap-soft) 2.5px 7px
   );
 }
 

@@ -75,12 +75,12 @@ export default function TopBar({
   const pageTitle = pathname === "/profile" ? "My Civic Profile" : current?.label ?? "CityTrace";
 
   return (
-    <header className="sticky top-0 z-30 border-b border-black/[0.05] bg-[#F5F5F7]/78 backdrop-blur-2xl backdrop-saturate-[180%]">
+    <header className="sticky top-0 z-30 border-b border-rule bg-paper">
       <div className="mx-auto flex h-[60px] max-w-[1680px] items-center gap-3 px-4 sm:px-6 lg:px-8">
         <button
           type="button"
           onClick={onOpenMobileNav}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.08] bg-white/85 text-[#1D1D1F] transition-colors hover:bg-white lg:hidden cursor-pointer"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/[0.08] bg-white/85 text-ink transition-colors hover:bg-white lg:hidden cursor-pointer"
           aria-label="Open navigation menu"
         >
           <Menu className="h-4 w-4" strokeWidth={1.75} />
@@ -92,17 +92,17 @@ export default function TopBar({
               <li className="shrink-0">
                 <Link
                   href={breadcrumb.parentHref}
-                  className="font-medium text-[#6E6E73] transition-colors hover:text-[#1D1D1F]"
+                  className="font-medium text-ink-3 transition-colors hover:text-ink"
                 >
                   {breadcrumb.parentLabel}
                 </Link>
               </li>
-              <li aria-hidden="true" className="shrink-0 text-[#86868B]">
+              <li aria-hidden="true" className="shrink-0 text-ink-3">
                 <ChevronRight className="h-3.5 w-3.5" />
               </li>
               <li
                 aria-current="page"
-                className={`truncate font-semibold text-[#1D1D1F] ${
+                className={`truncate font-semibold text-ink ${
                   breadcrumb.tabular ? "tabular-nums" : ""
                 }`}
               >
@@ -110,7 +110,7 @@ export default function TopBar({
               </li>
             </ol>
           ) : (
-            <p className="truncate text-[16px] font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+            <p className="truncate text-[16px] font-semibold tracking-[-0.02em] text-ink">
               {pageTitle}
             </p>
           )}
@@ -118,11 +118,10 @@ export default function TopBar({
 
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <GlobalSearch issues={searchIssues} />
-          <NotificationsMenu
-            events={recentEvents}
-            userNotifications={currentUser ? userNotifications : undefined}
-            signedIn={Boolean(currentUser)}
-          />
+          {/* Notifications are personal: only for people who are signed in. */}
+          {currentUser ? (
+            <NotificationsMenu events={recentEvents} userNotifications={userNotifications} signedIn />
+          ) : null}
 
           {currentUser ? (
             <div className="flex items-center gap-1.5">
@@ -133,15 +132,9 @@ export default function TopBar({
             <div className="flex items-center gap-1.5">
               <Link
                 href="/login"
-                className="hidden h-9 items-center rounded-full border border-black/[0.08] bg-white/85 px-3.5 text-[12.5px] font-semibold text-[#1D1D1F] shadow-2xs transition-colors hover:bg-white sm:inline-flex"
+                className="inline-flex h-10 items-center rounded-ctl bg-ink px-4 text-[14px] font-semibold text-paper transition-colors hover:bg-ink-2"
               >
                 Sign in
-              </Link>
-              <Link
-                href="/register"
-                className="inline-flex h-9 items-center rounded-full bg-[#007AFF] px-3.5 text-[12.5px] font-semibold text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)] transition-all hover:bg-[#0066D6] active:scale-[0.98]"
-              >
-                Register
               </Link>
               <SessionMenu user={null} demoAccounts={demoAccounts} />
             </div>

@@ -62,13 +62,13 @@ export default function SidebarRoleSwitcher({
 
   return (
     <div className="px-1 pb-2.5">
-      <p className="mb-1.5 truncate text-[11px] font-medium text-[#525257]" aria-live="polite">
+      <p className="mb-1.5 truncate text-[11px] font-medium text-ink-2" aria-live="polite">
         {status}
       </p>
       <div
         role="group"
         aria-label="Switch demo role"
-        className="grid grid-cols-3 gap-0.5 rounded-[11px] border border-white/65 bg-white/45 p-0.5"
+        className="grid grid-cols-3 gap-0.5 rounded-card border border-white/65 bg-white/45 p-0.5"
       >
         {ROLE_ORDER.map(({ role, short }) => {
           const active = currentUser?.role === role;
@@ -87,10 +87,10 @@ export default function SidebarRoleSwitcher({
                     : `Switch to ${target.name} (${USER_ROLE_LABELS[role]}, demo account)`
                   : undefined
               }
-              className={`flex items-center justify-center gap-1 rounded-[9px] px-1 py-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer disabled:cursor-default ${
+              className={`flex items-center justify-center gap-1 rounded-ctl px-1 py-1.5 text-[11.5px] font-semibold transition-colors cursor-pointer disabled:cursor-default ${
                 active
-                  ? "bg-white text-[#0055CC] shadow-[0_1px_3px_rgba(15,23,42,0.1)] ring-1 ring-[#007AFF]/20"
-                  : "text-[#48484A] hover:bg-white/70 hover:text-[#1D1D1F]"
+                  ? "bg-white text-ink ring-1 ring-ink/20"
+                  : "text-ink-2 hover:bg-white/70 hover:text-ink"
               }`}
             >
               {switchingRole === role ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
@@ -99,7 +99,7 @@ export default function SidebarRoleSwitcher({
           );
         })}
       </div>
-      {error ? <p className="mt-1 text-[11px] text-[#C9241B]">{error}</p> : null}
+      {error ? <p className="mt-1 text-[11px] text-gap">{error}</p> : null}
     </div>
   );
 }

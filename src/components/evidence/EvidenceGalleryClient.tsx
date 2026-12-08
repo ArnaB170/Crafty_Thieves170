@@ -38,18 +38,11 @@ const KIND_META: Record<
   sensor: { label: "Sensor log", icon: Radio, hue: 262 },
 };
 
-function hashOf(value: string): number {
-  let hash = 0;
-  for (let index = 0; index < value.length; index += 1) {
-    hash = (hash * 31 + value.charCodeAt(index)) % 100_000;
-  }
-  return hash;
-}
 
 const STATUS_PILL = {
-  verified: "border-[#34C759]/30 bg-white/92 text-[#1A7F37]",
-  flagged: "border-[#FF3B30]/35 bg-white/94 text-[#C9241B]",
-  unverified: "border-[#FF9500]/30 bg-white/92 text-[#B25000]",
+  verified: "border-st-fixed/30 bg-white/92 text-st-fixed",
+  flagged: "border-gap/35 bg-white/94 text-gap",
+  unverified: "border-st-open/30 bg-white/92 text-st-open",
 } as const;
 
 const STATUS_LABEL = {
@@ -76,7 +69,7 @@ export default function EvidenceGalleryClient({
 
   if (items.length === 0) {
     return (
-      <p className="rounded-[14px] border border-[#FF9500]/25 bg-[#FF9500]/[0.07] px-3 py-2.5 text-[12px] leading-relaxed text-[#B25000]">
+      <p className="rounded-card border border-st-open/25 bg-st-open/[0.07] px-3 py-2.5 text-[12px] leading-relaxed text-st-open">
         No evidence has been filed for this record yet.
       </p>
     );
@@ -114,8 +107,6 @@ export default function EvidenceGalleryClient({
       {items.map((item) => {
         const meta = KIND_META[item.kind];
         const Icon = meta.icon;
-        const hash = hashOf(item.id);
-        const hue = (meta.hue + (hash % 18) - 9 + 360) % 360;
         const status = item.status ?? (item.verified ? "verified" : "unverified");
         const perm = canUserPerform(currentUser, "verify_evidence", { evidence: item });
         const isOwnUpload =
@@ -126,13 +117,13 @@ export default function EvidenceGalleryClient({
         return (
           <figure
             key={item.id}
-            className="flex flex-col overflow-hidden rounded-[16px] border border-black/[0.07] bg-white shadow-[0_1px_4px_rgba(0,0,0,0.03)]"
+            className="flex flex-col overflow-hidden rounded-card border border-black/[0.07] bg-white"
           >
             <div
               className="relative w-full overflow-hidden"
               style={{
                 aspectRatio: "16 / 9",
-                background: `linear-gradient(135deg var(--in-oklab), hsl(${hue} 45% 94%) 0%, hsl(${(hue + 12) % 360} 38% 89%) 100%)`,
+                background: "var(--ct-paper-2)",
               }}
             >
               <EvidenceImage
@@ -140,19 +131,19 @@ export default function EvidenceGalleryClient({
                 fallback={
                   <>
                     <div className="absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(15,23,42,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.06)_1px,transparent_1px)] [background-size:20px_20px]" />
-                    <Icon className="absolute right-2.5 bottom-2.5 h-6 w-6 text-[#1D1D1F]/15" />
+                    <Icon className="absolute right-2.5 bottom-2.5 h-6 w-6 text-ink/15" />
                   </>
                 }
               />
 
               <div className="absolute top-2 left-2 flex flex-wrap gap-1.5">
-                <span className="rounded-full border border-black/[0.07] bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-[#1D1D1F] backdrop-blur-sm">
+                <span className="rounded-full border border-black/[0.07] bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-ink">
                   {item.category ? EVIDENCE_CATEGORY_LABELS[item.category] : meta.label}
                 </span>
               </div>
 
               <span
-                className={`absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold backdrop-blur-sm ${STATUS_PILL[status]}`}
+                className={`absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10.5px] font-semibold ${STATUS_PILL[status]}`}
                 title={item.verificationReason}
               >
                 {status === "verified" ? (
@@ -168,18 +159,18 @@ export default function EvidenceGalleryClient({
 
             <figcaption className="flex flex-1 flex-col gap-2 p-3.5">
               <div>
-                <p className="text-[13px] font-semibold leading-snug text-[#1D1D1F]">
+                <p className="text-[13px] font-semibold leading-snug text-ink">
                   {item.title}
                 </p>
-                <p className="mt-1 text-[12px] leading-relaxed text-[#48484A]">
+                <p className="mt-1 text-[12px] leading-relaxed text-ink-2">
                   {item.description}
                 </p>
               </div>
 
               {/* Uploader & Timestamp */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.05] pt-2 text-[11px] text-[#6E6E73]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.05] pt-2 text-[11px] text-ink-3">
                 {item.uploadedBy ? (
-                  <span className="inline-flex items-center gap-1.5 font-medium text-[#1D1D1F]">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-ink">
                     <UserAvatar
                       initials={item.uploadedBy.initials}
                       color={item.uploadedBy.avatarColor}
@@ -201,10 +192,10 @@ export default function EvidenceGalleryClient({
               {/* Verification metadata */}
               {item.verifiedBy ? (
                 <div
-                  className={`rounded-[10px] px-2.5 py-2 text-[11.5px] ${
+                  className={`rounded-card px-2.5 py-2 text-[11.5px] ${
                     status === "flagged"
-                      ? "border border-[#FF3B30]/20 bg-[#FF3B30]/[0.06] text-[#C9241B]"
-                      : "border border-[#34C759]/20 bg-[#34C759]/[0.07] text-[#1A7F37]"
+                      ? "border border-gap/20 bg-gap/[0.06] text-gap"
+                      : "border border-st-fixed/20 bg-st-fixed/[0.07] text-st-fixed"
                   }`}
                 >
                   <p className="font-semibold">
@@ -212,7 +203,7 @@ export default function EvidenceGalleryClient({
                     {formatDate(item.verifiedAt ?? item.capturedAt)})
                   </p>
                   {item.verificationReason ? (
-                    <p className="mt-0.5 text-[#48484A]">“{item.verificationReason}”</p>
+                    <p className="mt-0.5 text-ink-2">“{item.verificationReason}”</p>
                   ) : null}
                 </div>
               ) : null}
@@ -224,7 +215,7 @@ export default function EvidenceGalleryClient({
                   onClick={() =>
                     setExpandedHistoryId(historyOpen ? null : item.id)
                   }
-                  className="inline-flex w-fit items-center gap-1 text-[11px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer"
+                  className="inline-flex w-fit items-center gap-1 text-[11px] font-medium text-ink-3 hover:text-ink cursor-pointer"
                 >
                   <ChevronDown
                     className={`h-3 w-3 transition-transform ${
@@ -236,10 +227,10 @@ export default function EvidenceGalleryClient({
               ) : null}
 
               {historyOpen && item.verificationHistory ? (
-                <ul className="space-y-1.5 rounded-[10px] bg-[#F5F5F7] p-2.5 text-[11px]">
+                <ul className="space-y-1.5 rounded-card bg-paper-2 p-2.5 text-[11px]">
                   {item.verificationHistory.map((ev) => (
-                    <li key={ev.id} className="text-[#48484A]">
-                      <span className="font-semibold text-[#1D1D1F]">{ev.action}</span> by{" "}
+                    <li key={ev.id} className="text-ink-2">
+                      <span className="font-semibold text-ink">{ev.action}</span> by{" "}
                       {ev.actor.name} · {formatDate(ev.at)} — “{ev.reason}”
                     </li>
                   ))}
@@ -249,7 +240,7 @@ export default function EvidenceGalleryClient({
               {/* Verifier moderation bar */}
               {currentUser?.role === "verifier" ? (
                 isOwnUpload ? (
-                  <p className="mt-auto rounded-[10px] border border-black/[0.06] bg-[#F5F5F7] px-2.5 py-1.5 text-[11px] text-[#6E6E73]">
+                  <p className="mt-auto rounded-card border border-black/[0.06] bg-paper-2 px-2.5 py-1.5 text-[11px] text-ink-3">
                     Self-verification blocked — you uploaded this item.
                   </p>
                 ) : perm.allowed ? (
@@ -272,8 +263,8 @@ export default function EvidenceGalleryClient({
                               onClick={() => setAction(opt)}
                               className={`rounded-full px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
                                 action === opt
-                                  ? "bg-[#1D1D1F] text-white"
-                                  : "bg-[#F0F2F5] text-[#48484A]"
+                                  ? "bg-ink text-white"
+                                  : "bg-paper-2 text-ink-2"
                               }`}
                             >
                               {label}
@@ -285,17 +276,17 @@ export default function EvidenceGalleryClient({
                           value={reason}
                           onChange={(e) => setReason(e.target.value)}
                           placeholder="Mandatory verification/flag reason…"
-                          className="w-full rounded-[10px] border border-black/[0.08] bg-[#F5F5F7] px-2.5 py-1.5 text-[11.5px] text-[#1D1D1F] focus:border-[#007AFF] focus:bg-white focus:outline-none"
+                          className="w-full rounded-card border border-black/[0.08] bg-paper-2 px-2.5 py-1.5 text-[11.5px] text-ink focus:border-ink focus:bg-white focus:outline-none"
                         />
                         {error ? (
-                          <p className="text-[11px] text-[#C9241B]">{error}</p>
+                          <p className="text-[11px] text-gap">{error}</p>
                         ) : null}
                         <div className="flex items-center gap-1.5">
                           <button
                             type="button"
                             disabled={busy}
                             onClick={() => void submitModeration(item.id)}
-                            className="inline-flex items-center gap-1 rounded-full bg-[#007AFF] px-3 py-1 text-[11.5px] font-semibold text-white hover:bg-[#0066D6] disabled:opacity-60 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1 text-[11.5px] font-semibold text-white hover:bg-ink-2 disabled:opacity-60 cursor-pointer"
                           >
                             {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : null}
                             Save
@@ -306,7 +297,7 @@ export default function EvidenceGalleryClient({
                               setActiveId(null);
                               setError(null);
                             }}
-                            className="rounded-full px-2.5 py-1 text-[11.5px] text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer"
+                            className="rounded-full px-2.5 py-1 text-[11.5px] text-ink-3 hover:text-ink cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -322,7 +313,7 @@ export default function EvidenceGalleryClient({
                             setReason("");
                             setError(null);
                           }}
-                          className="inline-flex items-center gap-1 rounded-full border border-[#34C759]/25 bg-[#34C759]/[0.08] px-2.5 py-1 text-[11px] font-semibold text-[#1A7F37] hover:bg-[#34C759]/[0.15] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-full border border-st-fixed/25 bg-st-fixed/[0.08] px-2.5 py-1 text-[11px] font-semibold text-st-fixed hover:bg-st-fixed/[0.15] cursor-pointer"
                         >
                           <CheckCircle2 className="h-3 w-3" /> Verify
                         </button>
@@ -334,7 +325,7 @@ export default function EvidenceGalleryClient({
                             setReason("");
                             setError(null);
                           }}
-                          className="inline-flex items-center gap-1 rounded-full border border-[#FF3B30]/25 bg-[#FF3B30]/[0.08] px-2.5 py-1 text-[11px] font-semibold text-[#C9241B] hover:bg-[#FF3B30]/[0.15] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-full border border-gap/25 bg-gap/[0.08] px-2.5 py-1 text-[11px] font-semibold text-gap hover:bg-gap/[0.15] cursor-pointer"
                         >
                           <Flag className="h-3 w-3" /> Flag
                         </button>
@@ -347,7 +338,7 @@ export default function EvidenceGalleryClient({
                               setReason("");
                               setError(null);
                             }}
-                            className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-white px-2.5 py-1 text-[11px] font-medium text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-white px-2.5 py-1 text-[11px] font-medium text-ink-3 hover:text-ink cursor-pointer"
                           >
                             <Undo2 className="h-3 w-3" /> Revoke
                           </button>

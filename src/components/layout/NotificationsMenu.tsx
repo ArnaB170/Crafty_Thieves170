@@ -180,13 +180,13 @@ export default function NotificationsMenu({
         }
         className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all cursor-pointer ${
           open
-            ? "border-[#007AFF]/40 bg-white text-[#007AFF] shadow-sm"
-            : "border-black/[0.08] bg-white/85 text-[#1D1D1F] shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:bg-white"
+            ? "border-ink/40 bg-white text-ink"
+            : "border-black/[0.08] bg-white/85 text-ink hover:bg-white"
         }`}
       >
         <Bell className="h-4 w-4" strokeWidth={1.75} />
         {unreadCount > 0 ? (
-          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#007AFF] px-1 text-[10px] font-semibold text-white tabular-nums">
+          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-semibold text-white tabular-nums">
             {unreadCount}
           </span>
         ) : null}
@@ -196,15 +196,15 @@ export default function NotificationsMenu({
         <div
           role="dialog"
           aria-label="Recent civic updates"
-          className="ct-glass ct-fade-up absolute right-0 z-50 mt-2.5 w-[min(23rem,calc(100vw-2rem))] overflow-hidden rounded-[20px]"
+          className="ct-glass ct-fade-up absolute right-0 z-50 mt-2.5 w-[min(23rem,calc(100vw-2rem))] overflow-hidden rounded-card"
         >
           <div className="flex items-center justify-between gap-2 border-b border-black/[0.06] px-4 py-3">
             <div className="flex items-center gap-2">
-              <p className="text-[13px] font-semibold text-[#1D1D1F]">
+              <p className="text-[13px] font-semibold text-ink">
                 {signedIn ? "Your civic notifications" : "Recent civic updates"}
               </p>
               {unreadCount > 0 ? (
-                <span className="rounded-full bg-[#007AFF]/[0.1] px-2 py-0.5 text-[10.5px] font-semibold text-[#0055CC] tabular-nums">
+                <span className="rounded-full bg-ink/[0.1] px-2 py-0.5 text-[10.5px] font-semibold text-ink tabular-nums">
                   {unreadCount} new
                 </span>
               ) : null}
@@ -214,7 +214,7 @@ export default function NotificationsMenu({
                 <button
                   type="button"
                   onClick={markAllRead}
-                  className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium text-[#007AFF] transition-colors hover:bg-[#007AFF]/[0.08] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium text-ink transition-colors hover:bg-ink/[0.08] cursor-pointer"
                 >
                   <CheckCheck className="h-3 w-3" />
                   Mark all read
@@ -223,7 +223,7 @@ export default function NotificationsMenu({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-full p-1 text-[#6E6E73] transition-colors hover:bg-black/[0.06] hover:text-[#1D1D1F] cursor-pointer"
+                className="rounded-full p-1 text-ink-3 transition-colors hover:bg-black/[0.06] hover:text-ink cursor-pointer"
                 aria-label="Close notifications"
               >
                 <X className="h-3.5 w-3.5" />
@@ -234,7 +234,7 @@ export default function NotificationsMenu({
           <ul className="ct-scroll max-h-80 divide-y divide-black/[0.05] overflow-y-auto">
             {signedIn ? (
               personalItems.length === 0 ? (
-                <li className="px-4 py-8 text-center text-[12.5px] text-[#6E6E73]">
+                <li className="px-4 py-8 text-center text-[12.5px] text-ink-3">
                   Follow issues, sectors, or projects to receive targeted alerts here.
                 </li>
               ) : (
@@ -247,37 +247,37 @@ export default function NotificationsMenu({
                         setOpen(false);
                       }}
                       className={`flex items-start gap-2.5 px-4 py-3 transition-colors hover:bg-black/[0.035] ${
-                        item.read ? "opacity-75" : "bg-[#007AFF]/[0.025]"
+                        item.read ? "opacity-75" : "bg-ink/[0.025]"
                       }`}
                     >
                       <span
                         className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
                           item.category === "sla_breach" || item.category === "reopened_issue"
-                            ? "bg-[#FF3B30]"
+                            ? "bg-gap"
                             : item.category === "verification_outcome"
-                              ? "bg-[#34C759]"
-                              : "bg-[#007AFF]"
+                              ? "bg-st-fixed"
+                              : "bg-ink"
                         }`}
                       />
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center justify-between gap-2">
-                          <span className="rounded-full bg-black/[0.05] px-2 py-0.5 text-[10.5px] font-semibold text-[#48484A]">
+                          <span className="rounded-full bg-black/[0.05] px-2 py-0.5 text-[10.5px] font-semibold text-ink-2">
                             {CATEGORY_LABEL[item.category]}
                           </span>
                           {!item.read ? (
                             <span
                               aria-label="Unread"
-                              className="h-1.5 w-1.5 rounded-full bg-[#007AFF]"
+                              className="h-1.5 w-1.5 rounded-full bg-ink"
                             />
                           ) : null}
                         </span>
-                        <span className="mt-1 block text-[12.5px] font-semibold leading-snug text-[#1D1D1F]">
+                        <span className="mt-1 block text-[12.5px] font-semibold leading-snug text-ink">
                           {item.title}
                         </span>
-                        <span className="mt-0.5 block text-[12px] leading-snug text-[#48484A]">
+                        <span className="mt-0.5 block text-[12px] leading-snug text-ink-2">
                           {item.message}
                         </span>
-                        <span className="mt-1 block text-[11px] text-[#6E6E73] tabular-nums">
+                        <span className="mt-1 block text-[11px] text-ink-3 tabular-nums">
                           {formatDate(item.at)}
                         </span>
                       </span>
@@ -298,21 +298,21 @@ export default function NotificationsMenu({
                         setOpen(false);
                       }}
                       className={`flex items-start gap-2.5 px-4 py-3 transition-colors hover:bg-black/[0.035] ${
-                        isRead ? "opacity-75" : "bg-[#007AFF]/[0.025]"
+                        isRead ? "opacity-75" : "bg-ink/[0.025]"
                       }`}
                     >
                       <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${TONES[tone].dot}`} />
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center justify-between gap-2">
                           <span className="flex flex-wrap items-center gap-2">
-                            <span className="text-[12px] font-semibold text-[#0055CC] tabular-nums">
+                            <span className="text-[12px] font-semibold text-ink tabular-nums">
                               {event.issueCode}
                             </span>
                             <span className={`text-[11.5px] font-medium ${TONES[tone].label}`}>
                               {ISSUE_STATUS_LABELS[event.status]}
                             </span>
                             {event.actorName ? (
-                              <span className="text-[11px] font-medium text-[#6E6E73]">
+                              <span className="text-[11px] font-medium text-ink-3">
                                 · {event.actorName}
                               </span>
                             ) : null}
@@ -320,14 +320,14 @@ export default function NotificationsMenu({
                           {!isRead ? (
                             <span
                               aria-label="Unread"
-                              className="h-1.5 w-1.5 rounded-full bg-[#007AFF]"
+                              className="h-1.5 w-1.5 rounded-full bg-ink"
                             />
                           ) : null}
                         </span>
-                        <span className="mt-0.5 block text-[12.5px] leading-snug text-[#1D1D1F]">
+                        <span className="mt-0.5 block text-[12.5px] leading-snug text-ink">
                           {event.note}
                         </span>
-                        <span className="mt-1 block text-[11px] text-[#6E6E73] tabular-nums">
+                        <span className="mt-1 block text-[11px] text-ink-3 tabular-nums">
                           {formatDate(event.at)}
                         </span>
                       </span>
@@ -341,7 +341,7 @@ export default function NotificationsMenu({
           <Link
             href={signedIn ? "/profile" : "/civic-issues"}
             onClick={() => setOpen(false)}
-            className="flex items-center justify-between border-t border-black/[0.06] bg-black/[0.02] px-4 py-2.5 text-[12.5px] font-medium text-[#007AFF] hover:bg-black/[0.04]"
+            className="flex items-center justify-between border-t border-black/[0.06] bg-black/[0.02] px-4 py-2.5 text-[12.5px] font-medium text-ink hover:bg-black/[0.04]"
           >
             <span>{signedIn ? "Manage Watchlist & Profile" : "Open civic issue register"}</span>
             <ArrowRight className="h-3.5 w-3.5" />

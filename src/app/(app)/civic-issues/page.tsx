@@ -126,12 +126,12 @@ export default async function CivicIssuesPage({
         description={`${allIssues.length} issue records (${openCount} open). Resolved issues remain permanently visible so citizens can track whether problems return.`}
         actions={
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full border border-black/[0.07] bg-white px-3 py-1.5 text-[12px] font-medium text-[#6E6E73] tabular-nums">
+            <span className="rounded-full border border-black/[0.07] bg-white px-3 py-1.5 text-[12px] font-medium text-ink-3 tabular-nums">
               {filtered.length} shown
             </span>
             <Link
               href="/civic-issues/report"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white shadow-[0_2px_8px_-2px_rgba(0,122,255,0.45)] transition-all hover:bg-[#0066D6] active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white transition-all hover:bg-ink-2 active:scale-[0.98]"
             >
               <Plus className="h-4 w-4" /> Report an issue
             </Link>
@@ -146,7 +146,7 @@ export default async function CivicIssuesPage({
           icon={<Filter className="h-4 w-4" />}
           actions={
             status || category || sector || dept || slaFilter || followedOnly ? (
-              <Link href="/civic-issues" className="text-[12.5px] font-medium text-[#007AFF] hover:underline">
+              <Link href="/civic-issues" className="text-[12.5px] font-medium text-ink hover:underline">
                 Clear all
               </Link>
             ) : null
@@ -155,7 +155,7 @@ export default async function CivicIssuesPage({
 
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="w-20 shrink-0 text-[12px] font-medium text-[#6E6E73]">Status</span>
+            <span className="w-20 shrink-0 text-[12px] font-medium text-ink-3">Status</span>
             <Link
               href={buildHref({
                 category: categoryParam,
@@ -165,8 +165,8 @@ export default async function CivicIssuesPage({
               })}
               className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
                 !status
-                  ? "bg-[#1D1D1F] text-white"
-                  : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08]"
+                  ? "bg-ink text-white"
+                  : "bg-paper-2 text-ink-2 hover:bg-black/[0.08]"
               }`}
             >
               All ({allIssues.length})
@@ -183,8 +183,8 @@ export default async function CivicIssuesPage({
                 })}
                 className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors tabular-nums ${
                   status === value
-                    ? "bg-[#1D1D1F] text-white"
-                    : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08]"
+                    ? "bg-ink text-white"
+                    : "bg-paper-2 text-ink-2 hover:bg-black/[0.08]"
                 }`}
               >
                 {ISSUE_STATUS_LABELS[value]} ({statusCounts(value)})
@@ -193,7 +193,7 @@ export default async function CivicIssuesPage({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="w-20 shrink-0 text-[12px] font-medium text-[#6E6E73]">Dept / SLA</span>
+            <span className="w-20 shrink-0 text-[12px] font-medium text-ink-3">Dept / SLA</span>
             <Link
               href={buildHref({
                 status: statusParam,
@@ -202,8 +202,8 @@ export default async function CivicIssuesPage({
               })}
               className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
                 !dept && !slaFilter
-                  ? "bg-[#1D1D1F] text-white"
-                  : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08]"
+                  ? "bg-ink text-white"
+                  : "bg-paper-2 text-ink-2 hover:bg-black/[0.08]"
               }`}
             >
               All depts
@@ -220,8 +220,8 @@ export default async function CivicIssuesPage({
                 })}
                 className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
                   dept === d.id
-                    ? "bg-[#1D1D1F] text-white"
-                    : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08]"
+                    ? "bg-ink text-white"
+                    : "bg-paper-2 text-ink-2 hover:bg-black/[0.08]"
                 }`}
               >
                 {d.shortName}
@@ -237,8 +237,8 @@ export default async function CivicIssuesPage({
               })}
               className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
                 slaFilter === "overdue"
-                  ? "bg-[#FF3B30] text-white"
-                  : "bg-[#FF3B30]/[0.09] text-[#C9241B] hover:bg-[#FF3B30]/[0.15]"
+                  ? "bg-gap text-white"
+                  : "bg-gap/[0.09] text-gap hover:bg-gap/[0.15]"
               }`}
             >
               Overdue SLA
@@ -246,13 +246,13 @@ export default async function CivicIssuesPage({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="w-20 shrink-0 text-[12px] font-medium text-[#6E6E73]">Category</span>
+            <span className="w-20 shrink-0 text-[12px] font-medium text-ink-3">Category</span>
             <Link
               href={buildHref({ status: statusParam, sector: sectorParam })}
               className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
                 !category
-                  ? "bg-[#1D1D1F] text-white"
-                  : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08]"
+                  ? "bg-ink text-white"
+                  : "bg-paper-2 text-ink-2 hover:bg-black/[0.08]"
               }`}
             >
               All
@@ -263,8 +263,8 @@ export default async function CivicIssuesPage({
                 href={buildHref({ status: statusParam, category: value, sector: sectorParam })}
                 className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors tabular-nums ${
                   category === value
-                    ? "bg-[#1D1D1F] text-white"
-                    : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08]"
+                    ? "bg-ink text-white"
+                    : "bg-paper-2 text-ink-2 hover:bg-black/[0.08]"
                 }`}
               >
                 {CATEGORY_LABELS[value]} ({categoryCounts(value)})
@@ -273,13 +273,13 @@ export default async function CivicIssuesPage({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="w-20 shrink-0 text-[12px] font-medium text-[#6E6E73]">Sector</span>
+            <span className="w-20 shrink-0 text-[12px] font-medium text-ink-3">Sector</span>
             <Link
               href={buildHref({ status: statusParam, category: categoryParam })}
               className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
                 !sector
-                  ? "bg-[#1D1D1F] text-white"
-                  : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08]"
+                  ? "bg-ink text-white"
+                  : "bg-paper-2 text-ink-2 hover:bg-black/[0.08]"
               }`}
             >
               All
@@ -290,8 +290,8 @@ export default async function CivicIssuesPage({
                 href={buildHref({ status: statusParam, category: categoryParam, sector: item.id })}
                 className={`rounded-full px-3 py-1 text-[12px] font-medium transition-colors ${
                   sector === item.id
-                    ? "bg-[#1D1D1F] text-white"
-                    : "bg-[#F0F2F5] text-[#48484A] hover:bg-black/[0.08]"
+                    ? "bg-ink text-white"
+                    : "bg-paper-2 text-ink-2 hover:bg-black/[0.08]"
                 }`}
               >
                 {item.code} · {item.name}
@@ -309,7 +309,7 @@ export default async function CivicIssuesPage({
           action={
             <Link
               href="/civic-issues"
-              className="rounded-full bg-[#007AFF] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#0066D6]"
+              className="rounded-full bg-ink px-4 py-2 text-[13px] font-semibold text-white hover:bg-ink-2"
             >
               Reset filters
             </Link>
@@ -330,13 +330,13 @@ export default async function CivicIssuesPage({
               <Panel
                 key={issue.id}
                 glow={isFocused}
-                className={`flex flex-col gap-3 p-5 transition-all hover:-translate-y-0.5 hover:shadow-md ${
-                  isFocused ? "ring-2 ring-[#007AFF]" : ""
+                className={`flex flex-col gap-3 p-5 transition-all hover:-translate-y-0.5 ${
+                  isFocused ? "ring-2 ring-ink" : ""
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full bg-[#007AFF]/[0.1] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#0055CC] tabular-nums">
+                    <span className="rounded-full bg-ink/[0.1] px-2.5 py-0.5 text-[11.5px] font-semibold text-ink tabular-nums">
                       {issue.code}
                     </span>
                     <Badge tone={tone} dot>
@@ -361,7 +361,7 @@ export default async function CivicIssuesPage({
                       </Badge>
                     ) : null}
                   </div>
-                  <span className="text-[12px] text-[#6E6E73] tabular-nums">
+                  <span className="text-[12px] text-ink-3 tabular-nums">
                     {issueDept.code} · {formatDate(issue.updatedAt)}
                   </span>
                 </div>
@@ -369,15 +369,15 @@ export default async function CivicIssuesPage({
                 <Link href={`/civic-issues/${issue.id}`} className="group block">
                   <h2
                     lang={issue.original ? "bn" : undefined}
-                    className="text-[15px] font-semibold leading-snug text-[#1D1D1F] group-hover:text-[#007AFF]"
+                    className="text-[15px] font-semibold leading-snug text-ink group-hover:text-ink"
                   >
                     {issue.original ? issue.original.title : issue.title}
                   </h2>
                   {issue.original?.translatedBy ? (
-                    <p className="mt-0.5 text-[12.5px] text-[#6E6E73]">{issue.title}</p>
+                    <p className="mt-0.5 text-[12.5px] text-ink-3">{issue.title}</p>
                   ) : null}
-                  <p className="mt-1 flex items-start gap-1.5 text-[12.5px] text-[#6E6E73]">
-                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#007AFF]" />
+                  <p className="mt-1 flex items-start gap-1.5 text-[12.5px] text-ink-3">
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink" />
                     <span className="min-w-0">
                       {issue.location}
                       {issueSector ? ` · ${issueSector.name} (${issueSector.code})` : ""}
@@ -385,14 +385,14 @@ export default async function CivicIssuesPage({
                   </p>
                 </Link>
 
-                <p className="line-clamp-2 text-[13px] leading-relaxed text-[#48484A]">
+                <p className="line-clamp-2 text-[13px] leading-relaxed text-ink-2">
                   {issue.description}
                 </p>
 
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.05] pt-3 text-[12px] text-[#6E6E73] tabular-nums">
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.05] pt-3 text-[12px] text-ink-3 tabular-nums">
                   <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                     {issue.reportedBy ? (
-                      <span className="inline-flex items-center gap-1.5 font-medium text-[#1D1D1F]">
+                      <span className="inline-flex items-center gap-1.5 font-medium text-ink">
                         <UserAvatar
                           initials={issue.reportedBy.initials}
                           color={issue.reportedBy.avatarColor}
@@ -411,14 +411,14 @@ export default async function CivicIssuesPage({
                     {project ? (
                       <Link
                         href={`/public-projects/${project.id}`}
-                        className="inline-flex items-center gap-1 font-medium text-[#1D1D1F] hover:text-[#007AFF]"
+                        className="inline-flex items-center gap-1 font-medium text-ink hover:text-ink"
                       >
-                        <Wrench className="h-3 w-3 text-[#6E6E73]" /> {project.code}
+                        <Wrench className="h-3 w-3 text-ink-3" /> {project.code}
                       </Link>
                     ) : null}
                     <Link
                       href={`/civic-issues/${issue.id}`}
-                      className="inline-flex items-center gap-1 font-semibold text-[#007AFF] hover:underline"
+                      className="inline-flex items-center gap-1 font-semibold text-ink hover:underline"
                     >
                       Open file <ArrowRight className="h-3 w-3" />
                     </Link>
