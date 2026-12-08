@@ -4,6 +4,8 @@
  * The style sheet at /design shows every piece.
  */
 export { GapBar } from "./GapBar";
-export { StatusBadge } from "./StatusBadge";
+export { GapChart } from "./GapChart";
+export { Logo, LogoMark } from "./Logo";
+export { StatusBadge, StatusMark } from "./StatusBadge";
 export { PageTitle, Section, RowList, ListRow } from "./Layout";
 export { Button, ButtonLink, buttonClass, Details, Noticed, Field, inputClass } from "./Controls";

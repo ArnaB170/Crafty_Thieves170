@@ -65,9 +65,10 @@ and stored under random file names.
 
 ## The demo journey
 
-1. **Overview** — the problem in one line (this road was fixed three times and is still
-   broken), one picture of it (96.9% reported spent, 35% verified built) and one action.
-   The numbers live on the **Dashboard** page.
+1. **Home** (public, no sidebar) — opens like an investigation: "This road was fixed three
+   times. It's still broken." with a photo, the road's story in three photos and one gap chart,
+   how CityTrace works, your neighbourhood, the worst gaps, Ask CityTrace and Report a problem.
+   The numbers dashboard is at **/dashboard**; the design system's style sheet is at **/design**.
 2. **City Explorer** — click the red beacon on Begum Rokeya Sarani Link Road.
 3. **Issue file** — the road has been reported **3 separate times** since 2023; the
    latest is reopened. Its permanent history is intact.
@@ -132,7 +133,8 @@ The AI Investigation page shows, for every report, how it was produced and check
 
 | Route | What it does |
 | --- | --- |
-| `/` | Overview: the problem, one picture of it, one action |
+| `/` | Home: the public front page (own header and footer, no sidebar) |
+| `/near-me`, `/projects`, `/projects/[id]`, `/report`, `/ask` | Short addresses; for now they redirect to `/dashboard`, `/public-projects`, `/civic-issues/report` and `/ai-investigation` |
 | `/dashboard` | Transparency dashboard: neighbourhood summary, KPIs, trend, category and sector comparison, money split, evidence coverage, AI insights |
 | `/city-explorer` | Interactive 3D sector with marker filters, sector framing and evidence previews |
 | `/civic-issues` | Permanent issue register with status/category/sector filters |

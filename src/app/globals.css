@@ -551,6 +551,54 @@ h2 {
   max-width: 64ch;
 }
 
+/* Editorial type details: balanced headlines, no lone last words, optical sizes. */
+:where(.paper, .plain) {
+  font-optical-sizing: auto;
+  font-variant-numeric: lining-nums;
+}
+
+:where(.paper, .plain) :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+:where(.paper, .plain) :where(p, li, figcaption) {
+  text-wrap: pretty;
+}
+
+/* The gap chart draws itself once as it scrolls into view (where supported). */
+@keyframes ct-grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes ct-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ct-gapchart {
+      view-timeline-name: --ct-gapchart;
+    }
+    .ct-gapchart .ct-grow {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation: ct-grow-x linear both;
+      animation-timeline: --ct-gapchart;
+      animation-range: entry 30% cover 38%;
+    }
+    .ct-gapchart .ct-grow-late {
+      animation-range: cover 34% cover 48%;
+    }
+    .ct-gapchart .ct-fade {
+      animation: ct-fade-in linear both;
+      animation-timeline: --ct-gapchart;
+      animation-range: cover 46% cover 54%;
+    }
+  }
+}
+
 details.ct-details > summary {
   list-style: none;
 }

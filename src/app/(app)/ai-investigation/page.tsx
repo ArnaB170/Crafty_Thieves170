@@ -27,6 +27,9 @@ export default async function AiInvestigationPage({
   const requested =
     typeof params.project === "string" && params.project.length > 0 ? params.project : null;
   const initialProjectId = requested && projectsById.has(requested) ? requested : null;
+  // A question typed in the home page's Ask box arrives as ?q=.
+  const initialQuestion =
+    typeof params.q === "string" && params.q.trim().length >= 3 ? params.q.trim().slice(0, 500) : undefined;
 
   const issues = await listIssues();
   const allEvidence = await listAllEvidence();
@@ -80,7 +83,7 @@ export default async function AiInvestigationPage({
         />
       </div>
 
-      <CivicAsk />
+      <CivicAsk initialQuestion={initialQuestion} />
 
       <FindingsFeed findings={findings} limit={10} />
 

@@ -25,8 +25,8 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   {
     href: "/",
-    label: "Overview",
-    description: "The problem CityTrace solves",
+    label: "Home",
+    description: "The public front page",
     icon: House,
   },
   {

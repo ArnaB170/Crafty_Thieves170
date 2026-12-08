@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -14,8 +14,13 @@ import { Panel, PanelHeader } from "@/components/ui/Panel";
 import { SUGGESTED_QUESTIONS } from "@/lib/ask-suggestions";
 import type { AskAnswer } from "@/lib/ask";
 
-export default function CivicAsk() {
+/**
+ * `initialQuestion`: a question someone already typed elsewhere (the home
+ * page's Ask box sends it as ?q=). It is asked once when the page opens.
+ */
+export default function CivicAsk({ initialQuestion }: { initialQuestion?: string } = {}) {
   const [question, setQuestion] = useState("");
+  const askedInitial = useRef(false);
   const [history, setHistory] = useState<AskAnswer[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,6 +60,14 @@ export default function CivicAsk() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const text = initialQuestion?.trim();
+    if (!text || askedInitial.current) return;
+    askedInitial.current = true; // once, even when React runs effects twice in development
+    void ask(text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialQuestion]);
 
   return (
     <Panel glow className="flex flex-col gap-4 p-5">

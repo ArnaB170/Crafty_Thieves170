@@ -1,9 +1,9 @@
 import { TONE_COLOR, type StatusInfo, type StatusTone } from "@/lib/status";
 
 /** One shape per tone, so status never depends on colour alone. */
-function Mark({ tone }: { tone: StatusTone }) {
+export function StatusMark({ tone, size = 11 }: { tone: StatusTone; size?: number }) {
   const color = TONE_COLOR[tone];
-  const common = { width: 11, height: 11, viewBox: "0 0 12 12", "aria-hidden": true, focusable: false } as const;
+  const common = { width: size, height: size, viewBox: "0 0 12 12", "aria-hidden": true, focusable: false } as const;
   switch (tone) {
     case "open":
       return (
@@ -49,7 +49,7 @@ export function StatusBadge({ status, className = "" }: { status: StatusInfo; cl
       className={`inline-flex items-center gap-1.5 text-meta font-semibold whitespace-nowrap ${className}`}
       style={{ color: TONE_COLOR[status.tone] }}
     >
-      <Mark tone={status.tone} />
+      <StatusMark tone={status.tone} />
       {status.label}
     </span>
   );

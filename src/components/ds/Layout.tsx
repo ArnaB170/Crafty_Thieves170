@@ -35,6 +35,7 @@ export function Section({
   more,
   children,
   className = "",
+  layout = "stack",
 }: {
   id: string;
   title: ReactNode;
@@ -43,8 +44,33 @@ export function Section({
   more?: { href: string; label: string };
   children: ReactNode;
   className?: string;
+  /**
+   * "side": on wide screens the heading sits in a left column and the content
+   * runs beside it, as in a long-form investigation. "stack": heading above.
+   */
+  layout?: "stack" | "side";
 }) {
   const headingId = `${id}-title`;
+  if (layout === "side") {
+    return (
+      <section id={id} aria-labelledby={headingId} className={`scroll-mt-24 border-t-2 border-ink pt-5 ${className}`}>
+        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
+          <div className="lg:sticky lg:top-8 lg:self-start">
+            <h2 id={headingId} className="font-display text-title font-medium text-ink">
+              {title}
+            </h2>
+            {description ? <p className="mt-3 max-w-[38ch] text-body text-ink-2">{description}</p> : null}
+            {more ? (
+              <Link href={more.href} className="ct-link mt-4 inline-block text-ui">
+                {more.label}
+              </Link>
+            ) : null}
+          </div>
+          <div className="min-w-0">{children}</div>
+        </div>
+      </section>
+    );
+  }
   return (
     <section id={id} aria-labelledby={headingId} className={`scroll-mt-24 border-t-2 border-ink pt-5 ${className}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
