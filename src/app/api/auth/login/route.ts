@@ -1,57 +1,61 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import {
-  REGISTERED_USERS_COOKIE,
-  SESSION_COOKIE,
-  authenticateUser,
-  cookieOptionsForRequest,
-  createSession,
-  noStoreHeaders,
-} from "@/lib/auth-store";
+import { getCurrentSession } from "@/lib/auth-store";
+import { assertSameOrigin, checkRateLimit, getClientIp } from "@/lib/security";
+import { noStoreHeaders } from "@/lib/supabase/config";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-interface LoginBody {
-  email?: unknown;
-  password?: unknown;
-}
-
 export async function POST(request: Request) {
-  let body: LoginBody;
+  const origin = assertSameOrigin(request);
+  if (!origin.ok) return NextResponse.json({ error: origin.reason }, { status: 403, headers: noStoreHeaders() });
+
+  let body: { email?: unknown; password?: unknown };
   try {
-    body = (await request.json()) as LoginBody;
+    body = (await request.json()) as typeof body;
   } catch {
-    return NextResponse.json(
-      { error: "Invalid JSON request body." },
-      { status: 400, headers: noStoreHeaders() }
-    );
+    return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400, headers: noStoreHeaders() });
   }
-
-  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const password = typeof body.password === "string" ? body.password : "";
-
   if (!email || !password) {
+    return NextResponse.json({ error: "Enter both email and password." }, { status: 422, headers: noStoreHeaders() });
+  }
+
+  const limit = checkRateLimit(`login:${getClientIp(request)}:${email}`, 8, 15 * 60_000);
+  if (!limit.allowed) {
     return NextResponse.json(
-      { error: "Enter both email and password." },
-      { status: 422, headers: noStoreHeaders() }
+      { error: `Too many sign-in attempts. Try again in ${Math.ceil(limit.retryAfterSeconds / 60)} minutes.` },
+      { status: 429, headers: { ...noStoreHeaders(), "Retry-After": String(limit.retryAfterSeconds) } }
     );
   }
 
-  const cookieStore = await cookies();
-  const regCookie = cookieStore.get(REGISTERED_USERS_COOKIE)?.value;
-  const user = authenticateUser(email, password, regCookie);
-  if (!user) {
+  const supabase = await createSupabaseServerClient();
+  if (!supabase) {
+    return NextResponse.json({ error: "Sign-in is not set up on this server yet." }, { status: 503, headers: noStoreHeaders() });
+  }
+
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    const unconfirmed = /not confirmed/i.test(error.message);
     return NextResponse.json(
-      { error: "Invalid email or password." },
-      { status: 401, headers: noStoreHeaders() }
+      {
+        error: unconfirmed
+          ? "Confirm your email first: open the link we sent when you signed up."
+          : "Invalid email or password.",
+      },
+      { status: unconfirmed ? 403 : 401, headers: noStoreHeaders() }
     );
   }
 
-  const token = createSession(user);
-  const response = NextResponse.json(
-    { user },
-    { status: 200, headers: noStoreHeaders() }
-  );
-  response.cookies.set(SESSION_COOKIE, token, cookieOptionsForRequest(request));
-  return response;
+  const session = await getCurrentSession();
+  if (!session || session.suspended) {
+    await supabase.auth.signOut();
+    return NextResponse.json(
+      { error: session?.suspended ? "This account is suspended." : "Could not load your profile. Try again." },
+      { status: session?.suspended ? 403 : 500, headers: noStoreHeaders() }
+    );
+  }
+
+  return NextResponse.json({ user: session.user }, { status: 200, headers: noStoreHeaders() });
 }

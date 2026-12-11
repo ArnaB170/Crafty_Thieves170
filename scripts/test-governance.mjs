@@ -2,7 +2,9 @@
  * End-to-end HTTP API & Role-Based Governance Verification Suite (V2)
  *
  * Runs against a live Next.js server (default: http://127.0.0.1:3099) after
- * `npm run reset:demo`. Verifies role permissions, conflict-of-interest guards,
+ * `npm run reset:demo`, with Supabase Auth set up: run the migration and
+ * `node scripts/setup-demo-accounts.mjs`, and give this script the same
+ * CITYTRACE_DEMO_PASSWORD as the server. Verifies role permissions, conflict-of-interest guards,
  * department isolation, formal issue state machine transitions, optimistic
  * version locking, mandatory repair completion evidence, verifier rejection ->
  * reopen -> second attempt -> verified approval, recurrence petitions,
@@ -10,11 +12,13 @@
  */
 
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
 
 const BASE = (process.argv[2] || "http://127.0.0.1:3099").replace(/\/$/, "");
+const DEMO_PASSWORD = process.env.CITYTRACE_DEMO_PASSWORD || "";
+if (!DEMO_PASSWORD) {
+  console.error("Set CITYTRACE_DEMO_PASSWORD (the same value the server uses).");
+  process.exit(1);
+}
 
 // Minimal 1x1 PNG data URL for valid image attachment checks
 const SAMPLE_PNG =
@@ -459,24 +463,34 @@ async function main() {
   });
   assert.equal(crossDeptExtend.status, 403);
 
-  // Register a Lighting & Waste Official (tests /api/auth/register + department assignment)
-  const lightingOfficial = new AgentClient("lightingOfficial");
-  const regLighting = await lightingOfficial.request("/api/auth/register", {
+  // Signing up can't choose a role: a role sent with the form is ignored.
+  const selfMade = new AgentClient("selfMade");
+  const regSelf = await selfMade.request("/api/auth/register", {
     method: "POST",
     body: JSON.stringify({
-      name: "Engr. Tariqul Haque",
-      email: "tariqul.lighting@citytrace.demo",
-      password: "citytrace123",
+      name: "Self Declared Official",
+      email: `role-test-${Date.now()}@example.com`,
+      password: "rolecheck2026",
       role: "official",
-      sectorId: "S03",
       departmentId: "DEPT-LIGHTING",
+      sectorId: "S03",
     }),
   });
-  assert.equal(
-    regLighting.status,
-    201,
-    `Official registration failed: ${regLighting.status} ${regLighting.text}`
-  );
+  assert.ok([200, 201, 429].includes(regSelf.status), `Registration failed: ${regSelf.status} ${regSelf.text}`);
+  if (regSelf.json?.status === "signed_in") {
+    const selfMe = await selfMade.request("/api/auth/me");
+    assert.equal(selfMe.json.user?.role, "citizen", "A new account must be a citizen whatever the form says");
+    assert.ok(!selfMe.json.user?.departmentId, "A new account must have no department");
+  }
+
+  // Lighting & Waste official (made by setup-demo-accounts) signs in with a password
+  const lightingOfficial = new AgentClient("lightingOfficial");
+  const lightLogin = await lightingOfficial.request("/api/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email: "tariqul@citytrace.demo", password: DEMO_PASSWORD }),
+  });
+  assert.equal(lightLogin.status, 200, `Lighting official sign-in failed: ${lightLogin.text}`);
+  assert.equal(lightLogin.json.user.departmentId, "DEPT-LIGHTING");
 
   const extendRes = await lightingOfficial.request("/api/issues/ISS-006", {
     method: "PATCH",
@@ -524,68 +538,53 @@ async function main() {
     "Mutated issue record must persist across SSR page render"
   );
 
-  // 19. Serverless cold-start / isolated-/tmp simulation (Vercel parity check)
-  const authTempFile = path.join(os.tmpdir(), "citytrace-runtime-auth.json");
-  if (fs.existsSync(authTempFile)) {
-    fs.unlinkSync(authTempFile);
-  }
+  // 19. Sessions: Supabase Auth cookies, sign out, sign back in, forged cookies
+  const meBefore = await lightingOfficial.request("/api/auth/me");
+  assert.equal(meBefore.json.user?.email, "tariqul@citytrace.demo");
 
-  // Existing demo user session stays authenticated across cold serverless container
-  const coldDemoMe = await citizen.request("/api/auth/me");
-  assert.equal(coldDemoMe.status, 200);
-  assert.equal(
-    coldDemoMe.json.user?.id,
-    "USR-001",
-    "Signed ct_session cookie must survive missing runtime /tmp auth file"
-  );
-
-  // Newly registered user session ALSO stays authenticated after /tmp wiped
-  const coldRegMe = await lightingOfficial.request("/api/auth/me");
-  assert.equal(coldRegMe.status, 200);
-  assert.equal(
-    coldRegMe.json.user?.email,
-    "tariqul.lighting@citytrace.demo",
-    "Registered user signed ct_session cookie must survive serverless cold start"
-  );
-  assert.equal(coldRegMe.json.user?.departmentId, "DEPT-LIGHTING");
-
-  // Logout clears cookie, and newly registered user can log back in via signed ct_reg cookie
-  const logoutRes = await lightingOfficial.request("/api/auth/logout", {
-    method: "POST",
-  });
+  const logoutRes = await lightingOfficial.request("/api/auth/logout", { method: "POST" });
   assert.equal(logoutRes.status, 200);
-  if (fs.existsSync(authTempFile)) {
-    fs.unlinkSync(authTempFile);
-  }
   const afterLogoutMe = await lightingOfficial.request("/api/auth/me");
-  assert.equal(
-    afterLogoutMe.json.user,
-    null,
-    "User must be null after logout clears ct_session"
-  );
+  assert.equal(afterLogoutMe.json.user, null, "User must be null after signing out");
 
-  const reloginRes = await lightingOfficial.request("/api/auth/login", {
+  const wrongPassword = await lightingOfficial.request("/api/auth/login", {
     method: "POST",
-    body: JSON.stringify({
-      email: "tariqul.lighting@citytrace.demo",
-      password: "citytrace123",
-    }),
+    body: JSON.stringify({ email: "tariqul@citytrace.demo", password: "wrong-password-1" }),
   });
-  assert.equal(
-    reloginRes.status,
-    200,
-    `Newly registered user must be able to re-login after cold start: ${reloginRes.text}`
-  );
-  assert.equal(reloginRes.json.user.email, "tariqul.lighting@citytrace.demo");
+  assert.equal(wrongPassword.status, 401, "A wrong password must be refused");
 
-  // Tampered session token must be rejected cleanly
+  const relogin = await lightingOfficial.request("/api/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email: "tariqul@citytrace.demo", password: DEMO_PASSWORD }),
+  });
+  assert.equal(relogin.status, 200, `Signing back in failed: ${relogin.text}`);
+
+  // A made-up session cookie must not sign anyone in
   const tamperedClient = new AgentClient("tampered");
-  tamperedClient.cookies.set("ct_session", "v2.eyJ1c2VyIjp7ImlkIjoiVVNSLTAwMyJ9fQ.invalidsig");
+  const projectRef = (() => {
+    try {
+      return new URL(process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").hostname.split(".")[0];
+    } catch {
+      return "project";
+    }
+  })();
+  tamperedClient.cookies.set(
+    `sb-${projectRef}-auth-token`,
+    "base64-" + Buffer.from(JSON.stringify({ access_token: "forged.token.value", refresh_token: "forged" })).toString("base64")
+  );
   const tamperedMe = await tamperedClient.request("/api/auth/me");
   assert.equal(tamperedMe.status, 200);
-  assert.equal(tamperedMe.json.user, null, "Tampered ct_session cookie must return null");
+  assert.equal(tamperedMe.json.user, null, "A forged session cookie must return no user");
 
-  console.log("ALL 19 GOVERNANCE & VERCEL-SERVERLESS AUTH CHECKS PASSED");
+  // Requests sent from another website are refused
+  const crossSite = await guest.request("/api/auth/login", {
+    method: "POST",
+    headers: { Origin: "https://evil.example" },
+    body: JSON.stringify({ email: "farhana@citytrace.demo", password: DEMO_PASSWORD }),
+  });
+  assert.equal(crossSite.status, 403, "Sign-in from another site must be refused");
+
+  console.log("ALL 19 GOVERNANCE & SUPABASE AUTH CHECKS PASSED");
 }
 
 main().catch((err) => {

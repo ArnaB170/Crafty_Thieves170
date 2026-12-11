@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import AuthForm from "@/components/auth/AuthForm";
-import { getCurrentUser } from "@/lib/auth-store";
+import AuthForm, { type DemoAccountOption } from "@/components/auth/AuthForm";
+import { DEMO_SWITCH_ACCOUNTS, getCurrentUser, isDemoModeEnabled } from "@/lib/auth-store";
+import { getDepartment } from "@/lib/departments";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,26 @@ export default async function LoginPage({
   const params = await searchParams;
   const next = typeof params.next === "string" ? params.next : undefined;
   const currentUser = await getCurrentUser();
-
-  return <AuthForm mode="login" initialNext={next} currentUser={currentUser} />;
+  const demoAccounts: DemoAccountOption[] = isDemoModeEnabled()
+    ? DEMO_SWITCH_ACCOUNTS.map((u) => ({
+        id: u.id,
+        name: u.name,
+        role: u.role,
+        detail:
+          u.role === "official"
+            ? (u.designation ?? getDepartment(u.departmentId)?.shortName ?? "City official")
+            : u.role === "verifier"
+              ? (u.organization ?? "Civic organisation")
+              : "Lives in the area and reports problems",
+      }))
+    : [];
+  return (
+    <AuthForm
+      mode="login"
+      initialNext={next}
+      currentUser={currentUser}
+      demoAccounts={demoAccounts}
+      linkError={params.error === "link"}
+    />
+  );
 }

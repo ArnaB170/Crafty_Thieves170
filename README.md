@@ -50,12 +50,32 @@ shared by every user. Without Supabase credentials the app falls back to local
 temp files — fine for `npm run dev` or an offline laptop demo, but data is lost
 on Vercel.
 
-1. Create a Supabase project (free tier) and run [`supabase/setup.sql`](supabase/setup.sql)
-   in its SQL Editor. It creates the `app_state` table and the `issue-photos` bucket.
-2. In `.env.local` (and in Vercel → Environment Variables), set:
-   - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` — Settings → API. Server-only; never commit.
-   - `CITYTRACE_AUTH_SECRET` — signs session cookies (`openssl rand -base64 32`).
-     **Required on Vercel**: sign-in refuses to run there without it.
+1. Create a Supabase project (free tier). In its SQL Editor run, in this order:
+   - [`supabase/setup.sql`](supabase/setup.sql) — the `app_state` table and the `issue-photos` bucket.
+   - [`supabase/migrations/20261212_01_auth_profiles_rbac.sql`](supabase/migrations/20261212_01_auth_profiles_rbac.sql)
+     — accounts and roles (see *Accounts and roles* below).
+2. In `.env.local` (and in Vercel → Environment Variables), set the values in
+   [`.env.example`](.env.example): the four Supabase values (Settings → API),
+   `NEXT_PUBLIC_SITE_URL`, and `CITYTRACE_DEMO_PASSWORD` if you want the demo buttons.
+3. In Supabase → Authentication → URL Configuration, set **Site URL** to the site's
+   address and add `<site>/auth/callback` to **Redirect URLs** (for example
+   `https://crafty-thieves.vercel.app/auth/callback` and `http://localhost:3000/auth/callback`).
+4. Create the demo accounts: `node scripts/setup-demo-accounts.mjs`
+   (add `--env=.env.prod` for another environment).
+5. Make yourself the first administrator: sign up on the site, confirm your email, then run
+   `node scripts/setup-demo-accounts.mjs --no-demo --admin=you@example.com`.
+
+### Accounts and roles
+
+Sign-in uses Supabase Auth. Every new account is a **citizen**; the sign-up form
+has no role choice, and a role sent to the server is ignored. Roles live in the
+`profiles` table and can't be changed from the browser: a database trigger blocks
+any change to role, department, organisation or sectors unless it comes from the
+logged admin functions (`review_role_request`, `admin_update_user_profile`) or the
+operator script. Every role change is written to `admin_audit_logs`, which nobody
+can edit or delete. Verifiers and officials apply through `role_requests`; an
+administrator approves. Nobody can make another account an administrator from the
+app, and the last administrator can't be removed.
 
 Photos are resized in the browser (max 1600 px JPEG), which also strips GPS
 location and other metadata, then validated by file signature on the server

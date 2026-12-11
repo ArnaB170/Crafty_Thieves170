@@ -138,6 +138,8 @@ export interface PublicUser {
   designation?: string;
   /** Verifiers: sectors this verifier is assigned to inspect. Defaults to the home sector. */
   assignedSectorIds?: string[];
+  /** Administrators manage accounts in the admin console; elsewhere they act as citizens. */
+  isAdmin?: boolean;
   initials: string;
   avatarColor: string;
   joinedAt: string;

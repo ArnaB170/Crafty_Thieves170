@@ -299,7 +299,7 @@ export interface DispatchNotificationInput {
 export async function dispatchAccountabilityNotifications(
   input: DispatchNotificationInput
 ): Promise<void> {
-  const users = listPublicUsers();
+  const users = await listPublicUsers();
   const timestamp = input.at ?? DEMO_NOW;
 
   await updateGovernanceStore((store) => {
