@@ -22,10 +22,21 @@ describe("server-only code stays out of the browser", () => {
     expect(clientFiles.length).toBeGreaterThan(5);
   });
 
-  it.each(["@/lib/supabase/server", "@/lib/auth-store", "@/lib/supabase-store", "@/lib/security"])(
+  it.each([
+    "@/lib/supabase/server",
+    "@/lib/auth-store",
+    "@/lib/supabase-store",
+    "@/lib/security",
+    "@/lib/admin-auth",
+    "@/lib/role-requests",
+    "@/lib/audit-log",
+    "@/lib/issue-store",
+  ])(
     "no client component imports %s",
     (mod) => {
-      const offenders = clientFiles.filter((file) => fs.readFileSync(file, "utf8").includes(`from "${mod}"`));
+      // `import type` is erased at build time, so only real imports count.
+      const realImport = new RegExp(`^import (?!type )[^;]*from "${mod.replace(/[/@-]/g, "\\$&")}"`, "m");
+      const offenders = clientFiles.filter((file) => realImport.test(fs.readFileSync(file, "utf8")));
       expect(offenders.map((f) => path.relative(SRC, f))).toEqual([]);
     }
   );

@@ -54,6 +54,8 @@ on Vercel.
    - [`supabase/setup.sql`](supabase/setup.sql) — the `app_state` table and the `issue-photos` bucket.
    - [`supabase/migrations/20261212_01_auth_profiles_rbac.sql`](supabase/migrations/20261212_01_auth_profiles_rbac.sql)
      — accounts and roles (see *Accounts and roles* below).
+   - [`supabase/migrations/20261212_02_admin_security.sql`](supabase/migrations/20261212_02_admin_security.sql)
+     — the shared rate limiter used by sign-in, two-factor codes and the AI endpoints.
 2. In `.env.local` (and in Vercel → Environment Variables), set the values in
    [`.env.example`](.env.example): the four Supabase values (Settings → API),
    `NEXT_PUBLIC_SITE_URL`, and `CITYTRACE_DEMO_PASSWORD` if you want the demo buttons.
@@ -64,6 +66,8 @@ on Vercel.
    (add `--env=.env.prod` for another environment).
 5. Make yourself the first administrator: sign up on the site, confirm your email, then run
    `node scripts/setup-demo-accounts.mjs --no-demo --admin=you@example.com`.
+6. Open `/admin/login`, sign in, and scan the QR code with an authenticator app. The admin
+   console needs that 6-digit code every time.
 
 ### Accounts and roles
 
@@ -76,6 +80,13 @@ operator script. Every role change is written to `admin_audit_logs`, which nobod
 can edit or delete. Verifiers and officials apply through `role_requests`; an
 administrator approves. Nobody can make another account an administrator from the
 app, and the last administrator can't be removed.
+
+The admin console (`/admin`) needs a password and an authenticator code, checked on
+every request. It has: applications to approve or reject, people (role, department,
+sectors, suspend), report moderation, the audit log, and system health. People apply
+for a role and change their name, neighbourhood and password on their profile page.
+The full rule list, compared with the reference implementation, is in
+[`docs/roles-and-security.md`](docs/roles-and-security.md).
 
 Photos are resized in the browser (max 1600 px JPEG), which also strips GPS
 location and other metadata, then validated by file signature on the server

@@ -227,7 +227,7 @@ export default async function AboutPage() {
           />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <p className="mb-2 text-[12px] font-semibold text-ink">What's offered (aggregates only)</p>
+              <p className="mb-2 text-[12px] font-semibold text-ink">What&apos;s offered (aggregates only)</p>
               <Checklist items={DATA_SHARED} tone="ok" />
             </div>
             <div>
