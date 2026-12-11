@@ -85,4 +85,11 @@ $$;
 revoke all on function public.hit_rate_limit(text, integer, integer) from public, anon, authenticated;
 grant execute on function public.hit_rate_limit(text, integer, integer) to service_role;
 
+-- Trigger functions are never meant to be called through the API (Postgres
+-- refuses anyway); revoking EXECUTE clears Supabase's security warnings.
+-- Triggers still fire: EXECUTE is checked when a trigger is created, not run.
+revoke all on function public.prevent_audit_log_mutation() from public, anon, authenticated;
+revoke all on function public.prevent_last_admin_removal() from public, anon, authenticated;
+revoke all on function public.protect_profile_security_fields() from public, anon, authenticated;
+
 notify pgrst, 'reload schema';
