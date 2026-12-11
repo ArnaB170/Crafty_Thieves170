@@ -21,7 +21,9 @@ import { RolePill, UserAvatar } from "@/components/ui/UserAvatar";
 import SignOutButton from "@/components/auth/SignOutButton";
 import FollowButton from "@/components/governance/FollowButton";
 import { PROJECTS, SECTORS, getSector } from "@/data";
-import { getCurrentUser } from "@/lib/auth-store";
+import { getCurrentSession } from "@/lib/auth-store";
+import { listUserRoleRequests } from "@/lib/role-requests";
+import AccountPanel from "@/components/account/AccountPanel";
 import { getDepartment } from "@/lib/departments";
 import { getUserWatchlist } from "@/lib/governance-store";
 import { listIssues } from "@/lib/issue-store";
@@ -36,7 +38,20 @@ export const metadata: Metadata = {
 };
 
 export default async function ProfilePage() {
-  const user = await getCurrentUser();
+  const session = await getCurrentSession();
+  const user = session && !session.suspended ? session.user : null;
+
+  if (session?.suspended) {
+    return (
+      <div className="plain max-w-2xl border-2 border-ink bg-surface p-7">
+        <h1 className="font-display text-[2rem] leading-tight font-medium">This account is suspended</h1>
+        <p className="mt-3 text-[1.0625rem] text-ink-2">
+          An administrator suspended {session.user.name}&apos;s account. Your reports stay on the record, but you can&apos;t report, confirm or change anything while it is suspended.
+        </p>
+        <div className="mt-6"><SignOutButton redirectTo="/" /></div>
+      </div>
+    );
+  }
 
   if (!user) {
     return (
@@ -115,7 +130,7 @@ export default async function ProfilePage() {
     );
   }
 
-  const issues = await listIssues();
+  const [issues, roleRequests] = await Promise.all([listIssues(), listUserRoleRequests(session!.authUserId)]);
   const sector = getSector(user.sectorId);
   const dept = getDepartment(user.departmentId);
   const watchlist = await getUserWatchlist(user.id);
@@ -201,6 +216,15 @@ export default async function ProfilePage() {
           </div>
         </div>
       </Panel>
+
+      <AccountPanel
+        name={user.name}
+        sectorId={user.sectorId}
+        role={user.role}
+        isAdmin={Boolean(user.isAdmin)}
+        emailConfirmed={session!.emailConfirmed}
+        requests={roleRequests}
+      />
 
       {/* Summary KPIs */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

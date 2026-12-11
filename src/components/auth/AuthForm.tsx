@@ -263,6 +263,11 @@ export default function AuthForm({
               </button>
             </div>
             <FieldError id="auth-password-error" message={fieldErrors.password} />
+            {mode === "login" ? (
+              <Link href="/forgot-password" className="ct-link mt-2 inline-block text-[15px]">
+                Forgot your password?
+              </Link>
+            ) : null}
           </div>
 
           {mode === "register" ? (
