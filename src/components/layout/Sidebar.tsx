@@ -231,7 +231,7 @@ export default function Sidebar({
                 {currentUser.name}
               </p>
               <p className="truncate text-[11px] text-ink-2">
-                {USER_ROLE_LABELS[currentUser.role]}
+                {currentUser.isAdmin ? "Administrator" : USER_ROLE_LABELS[currentUser.role]}
               </p>
             </div>
           </Link>

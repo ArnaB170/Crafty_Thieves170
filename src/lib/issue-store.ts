@@ -1,5 +1,6 @@
 ﻿import { EVIDENCE, ISSUES, PROJECTS, SECTORS } from "@/data";
 import type {
+  IssueModerationStatus,
   AccountabilityEvent,
   Evidence,
   EvidenceVerificationStatus,
@@ -771,6 +772,87 @@ function checkVersion(issue: Issue, expectedVersion?: number): MutationError | n
     };
   }
   return null;
+}
+
+/**
+ * Administrator moderation: mark a report spam, duplicate, flagged or archived
+ * (or back to active), or move it to another department. Separate from the
+ * verifier and official steps, and recorded on the issue's permanent history.
+ */
+export async function moderateIssueByAdmin(
+  id: string,
+  adminUser: PublicUser,
+  payload: {
+    moderationStatus?: IssueModerationStatus;
+    departmentId?: string;
+    duplicateOfIssueId?: string;
+    reason: string;
+    expectedVersion?: number;
+  }
+): Promise<IssueMutationSuccess | MutationError> {
+  return withIssueStore<IssueMutationSuccess | MutationError>((store) => {
+    const base = findIssueIn(store, id);
+    if (!base) return { ok: false, status: 404, error: `Unknown issue "${id}".` };
+
+    const perm = canUserPerform(adminUser, "moderate_issues", { issue: base });
+    if (!perm.allowed) return { ok: false, status: 403, error: perm.reason ?? "Forbidden." };
+
+    const stale = checkVersion(base, payload.expectedVersion);
+    if (stale) return stale;
+
+    const reason = payload.reason.trim();
+    if (reason.length < 5 || reason.length > 500) {
+      return { ok: false, status: 422, error: "Give a reason of 5 to 500 characters." };
+    }
+    const nextDept = payload.departmentId ? getDepartment(payload.departmentId) : undefined;
+    if (payload.departmentId && !nextDept) return { ok: false, status: 422, error: "Unknown department." };
+
+    if (payload.moderationStatus === "duplicate") {
+      const original = payload.duplicateOfIssueId ? findIssueIn(store, payload.duplicateOfIssueId) : undefined;
+      if (!original || original.id === base.id) {
+        return { ok: false, status: 422, error: "Name the original report this one duplicates." };
+      }
+    }
+
+    const currentMod = base.moderation?.status ?? "active";
+    const changes: string[] = [];
+    if (payload.moderationStatus && payload.moderationStatus !== currentMod) {
+      changes.push(`moderation: ${currentMod} → ${payload.moderationStatus}`);
+    }
+    const currentDept = getDepartmentForIssue(base);
+    if (nextDept && nextDept.id !== currentDept.id) changes.push(`department: ${currentDept.shortName} → ${nextDept.shortName}`);
+    if (changes.length === 0) return { ok: false, status: 422, error: "Nothing to change." };
+
+    const summary = `Administrator ${changes.join("; ")}. Reason: ${reason}`;
+    const updated: Issue = {
+      ...base,
+      version: (base.version ?? 1) + 1,
+      ...(nextDept ? { departmentId: nextDept.id } : {}),
+      ...(payload.moderationStatus
+        ? {
+            moderation: {
+              status: payload.moderationStatus,
+              moderatedBy: toUserRef(adminUser),
+              moderatedAt: DEMO_NOW,
+              reason,
+              ...(payload.moderationStatus === "duplicate" && payload.duplicateOfIssueId
+                ? { duplicateOfIssueId: payload.duplicateOfIssueId }
+                : {}),
+            },
+          }
+        : {}),
+      history: [...base.history, makeHistoryEvent(base, adminUser, base.status, summary)],
+      accountabilityTimeline: [
+        ...(base.accountabilityTimeline ?? []),
+        makeAccountabilityEvent(base, adminUser, nextDept && !payload.moderationStatus ? "department_assigned" : "status_changed", summary, {
+          previousValue: payload.moderationStatus ? currentMod : currentDept.id,
+          newValue: payload.moderationStatus ?? nextDept?.id,
+        }),
+      ],
+    };
+    saveUpdatedIssueIn(store, updated);
+    return { ok: true, issue: updated };
+  });
 }
 
 /* ------------------------------------------------------------------ */

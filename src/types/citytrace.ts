@@ -293,6 +293,17 @@ export interface IssueEvent {
   actorAvatarColor?: string;
 }
 
+/** Set by an administrator; "active" means no moderation applies. */
+export type IssueModerationStatus = "active" | "flagged" | "spam" | "duplicate" | "archived";
+
+export interface IssueModerationRecord {
+  status: IssueModerationStatus;
+  moderatedBy: UserRef;
+  moderatedAt: string;
+  reason: string;
+  duplicateOfIssueId?: string;
+}
+
 export interface Issue {
   id: string;
   code: string;
@@ -336,6 +347,8 @@ export interface Issue {
   resolutionVerification?: "verified" | "legacy_unverified";
   recurrenceRequests?: RecurrenceRequest[];
   accountabilityTimeline?: AccountabilityEvent[];
+  /** Administrator moderation (spam, duplicate, flagged, archived). Shown on the issue page. */
+  moderation?: IssueModerationRecord;
   /**
    * Set when the citizen wrote the report in a language other than English.
    * `title` and `description` above then hold the English version used

@@ -122,6 +122,33 @@ export default async function IssueDetailPage({
         </div>
       </div>
 
+      {issue.moderation && issue.moderation.status !== "active" ? (
+        <aside role="note" className="border-l-4 border-gap bg-gap-soft px-4 py-3 text-[15px] text-ink">
+          <p className="font-semibold">
+            {issue.moderation.status === "spam"
+              ? "An administrator marked this report as spam."
+              : issue.moderation.status === "duplicate"
+                ? "An administrator marked this report as a duplicate."
+                : issue.moderation.status === "archived"
+                  ? "An administrator archived this report."
+                  : "An administrator flagged this report for checking."}
+          </p>
+          <p className="mt-1 text-ink-2">
+            Reason: {issue.moderation.reason}
+            {issue.moderation.duplicateOfIssueId ? (
+              <>
+                {" "}
+                See the{" "}
+                <Link href={`/civic-issues/${issue.moderation.duplicateOfIssueId}`} className="ct-link">
+                  original report
+                </Link>
+                .
+              </>
+            ) : null}
+          </p>
+        </aside>
+      ) : null}
+
       <PageHeader
         eyebrow={`${issue.code} · ${dept.shortName}`}
         title={issue.original ? issue.original.title : issue.title}

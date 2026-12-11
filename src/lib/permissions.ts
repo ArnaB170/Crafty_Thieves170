@@ -25,7 +25,8 @@ export type PermissionAction =
   | "review_recurrence"
   | "verify_evidence"
   | "flag_evidence"
-  | "revoke_evidence";
+  | "revoke_evidence"
+  | "moderate_issues";
 
 export interface PermissionContext {
   issue?: Issue;
@@ -266,6 +267,13 @@ export function canUserPerform(
           reason:
             "Self-verification blocked: a Verifier cannot verify or moderate their own uploaded evidence.",
         };
+      }
+      return { allowed: true };
+
+    case "moderate_issues":
+      // The API route also requires the two-factor check (see admin-auth.ts).
+      if (!user.isAdmin) {
+        return { allowed: false, reason: "Only administrators can moderate reports." };
       }
       return { allowed: true };
   }

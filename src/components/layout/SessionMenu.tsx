@@ -232,6 +232,16 @@ export default function SessionMenu({
                 My Civic Profile &amp; Watchlist
               </Link>
             ) : null}
+            {user?.isAdmin ? (
+              <Link
+                href="/admin"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2.5 rounded-card px-2.5 py-1.5 text-[12.5px] font-medium text-ink transition-colors hover:bg-black/[0.045]"
+              >
+                <UserCheck className="h-4 w-4 text-ink" />
+                Admin console
+              </Link>
+            ) : null}
             <Link
               href="/civic-issues/report"
               onClick={() => setOpen(false)}
