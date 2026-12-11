@@ -1,4 +1,5 @@
 import { NextResponse, after } from "next/server";
+import { limitAiRequest } from "@/lib/security";
 import {
   analyzeProject,
   buildPromptContext,
@@ -87,6 +88,8 @@ const SYSTEM_INSTRUCTION = [
 ].join(" ");
 
 export async function POST(request: Request) {
+  const limited = await limitAiRequest(request, "investigate", 10);
+  if (limited) return limited;
   let projectId = "";
   try {
     const body = (await request.json()) as { projectId?: unknown };

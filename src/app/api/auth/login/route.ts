@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentSession } from "@/lib/auth-store";
-import { assertSameOrigin, checkRateLimit, getClientIp } from "@/lib/security";
+import { assertSameOrigin, checkSharedRateLimit, getClientIp } from "@/lib/security";
 import { noStoreHeaders } from "@/lib/supabase/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -22,7 +22,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Enter both email and password." }, { status: 422, headers: noStoreHeaders() });
   }
 
-  const limit = checkRateLimit(`login:${getClientIp(request)}:${email}`, 8, 15 * 60_000);
+  // Per network and email, plus per email from anywhere (stops one account
+  // being guessed from many addresses). Counted in the database.
+  const perIp = await checkSharedRateLimit(`login:${getClientIp(request)}:${email}`, 8, 15 * 60_000);
+  const perEmail = perIp.allowed ? await checkSharedRateLimit(`login-email:${email}`, 20, 15 * 60_000) : perIp;
+  const limit = perIp.allowed ? perEmail : perIp;
   if (!limit.allowed) {
     return NextResponse.json(
       { error: `Too many sign-in attempts. Try again in ${Math.ceil(limit.retryAfterSeconds / 60)} minutes.` },

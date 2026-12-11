@@ -1,4 +1,5 @@
 import { NextResponse, after } from "next/server";
+import { limitAiRequest } from "@/lib/security";
 import {
   answerQuestion,
   auditRefs,
@@ -60,6 +61,8 @@ const BANGLA_FALLBACK_NOTICE =
   "এই মুহূর্তে এআই উত্তর পাওয়া যাচ্ছে না, তাই নিয়মভিত্তিক ইঞ্জিনের উত্তরটি ইংরেজিতে দেওয়া হলো।";
 
 export async function POST(request: Request) {
+  const limited = await limitAiRequest(request, "ask", 20);
+  if (limited) return limited;
   let question = "";
   try {
     const body = (await request.json()) as { question?: unknown };

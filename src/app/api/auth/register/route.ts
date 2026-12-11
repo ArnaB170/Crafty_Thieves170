@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { SECTORS } from "@/data";
 import {
   assertSameOrigin,
-  checkRateLimit,
+  checkSharedRateLimit,
   getClientIp,
   isPlausibleEmail,
   sanitizeErrorMessage,
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   const origin = assertSameOrigin(request);
   if (!origin.ok) return NextResponse.json({ error: origin.reason }, { status: 403, headers: noStoreHeaders() });
 
-  const limit = checkRateLimit(`register:${getClientIp(request)}`, 5, 60 * 60_000);
+  const limit = await checkSharedRateLimit(`register:${getClientIp(request)}`, 5, 60 * 60_000);
   if (!limit.allowed) {
     return NextResponse.json(
       { error: `Too many sign-ups from this network. Try again in ${Math.ceil(limit.retryAfterSeconds / 60)} minutes.` },

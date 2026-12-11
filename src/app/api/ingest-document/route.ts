@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { limitAiRequest } from "@/lib/security";
 import { NextResponse, after } from "next/server";
 import { PROJECTS } from "@/data";
 import { createAiCallRecord, readTokenUsage, recordAiCall } from "@/lib/ai-audit";
@@ -110,6 +111,8 @@ function fail(status: number, error: string) {
 }
 
 export async function POST(request: Request) {
+  const limited = await limitAiRequest(request, "ingest-document", 10);
+  if (limited) return limited;
   const startedAt = Date.now();
 
   let form: FormData;

@@ -1,4 +1,5 @@
 import { NextResponse, after } from "next/server";
+import { limitAiRequest } from "@/lib/security";
 import { getProject } from "@/data";
 import { listAllEvidence, listIssues } from "@/lib/issue-store";
 import { createAiCallRecord, readTokenUsage, recordAiCall } from "@/lib/ai-audit";
@@ -63,6 +64,8 @@ function asProjectId(value: unknown): string | null {
 }
 
 export async function POST(request: Request) {
+  const limited = await limitAiRequest(request, "compare", 10);
+  if (limited) return limited;
   const startedAt = Date.now();
   let body: { projectA?: unknown; projectB?: unknown };
   try {
